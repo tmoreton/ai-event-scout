@@ -1974,5 +1974,45 @@
     "url": "https://www.meetup.com/denver-mlops-community/events/ical/",
     "format": "ical",
     "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "Keep Indiana Learning AI Calendar",
+    "url": "https://keepindianalearning.org/upcoming-events/?_sft_big_topics=ai",
+    "requireAiTopic": true,
+    "eventLinkTargets": {
+      "https://www.eventbrite.com": "^/e/(?:[a-z0-9-]+-)?tickets-\\d+/?$"
+    }
+  },
+  {
+    "city": "raleigh",
+    "name": "Triangle Tech Community Calendar",
+    "url": "https://triangletech.org/",
+    "requireAiTopic": true,
+    "eventLinkTargets": {
+      "https://www.meetup.com": "^/triangle-startup-collective/events/\\d+/?$"
+    }
+  },
+  {
+    "city": "new-york",
+    "name": "AI in NYC Events",
+    "url": "https://aiinnyc.org/events",
+    "requireAiTopic": true,
+    "eventLinkTargets": {
+      "https://luma.com": "^/[A-Za-z0-9][A-Za-z0-9-]{1,99}/?$"
+    },
+    "excludedEvents": [
+      "https://luma.com/i11zvyxo"
+    ]
+  },
+  {
+    "city": "boston",
+    "name": "Cerebral Valley Boston Events",
+    "url": "https://cerebralvalley.ai/events/boston",
+    "requireAiTopic": true,
+    "eventLinkTargets": {
+      "https://www.meetup.com": "^/gdgcambridgema/events/\\d+/?$",
+      "https://www.eventbrite.com": "^/e/(?:[a-z0-9-]+-)?tickets-\\d+/?$"
+    }
   }
 ]

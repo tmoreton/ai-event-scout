@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:45:29.630Z",
+  "generatedAt": "2026-12-21T22:13:18.661Z",
   "events": [
     {
       "id": "0c8a7c0634712e937878",
@@ -39,11 +39,11 @@
       },
       "organizer": "Claude Community Events",
       "url": "https://luma.com/claude-9b23",
-      "description": null,
+      "description": "Wrap up the year with Claude Community NYC! This celebration brings together people working in real-world data (RWD), quantitative analytics and AI. Expect an evening of networking, conversation and a look back at how Claude is changing the way we analyze data and make evidence-based decisions. Speakers: Jon Bosco Managing Partner, eDelta Consulting Michael Fajardo Co-Founder & CEO, Porter David Goldberg Speaking Analyst; Voice Directo…",
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T21:42:53.714Z"
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "eef64534792d137d28d8",
@@ -308,7 +308,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T21:42:53.714Z"
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "2910e5dbe433bf7c9a04",
@@ -352,7 +352,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T21:42:53.714Z"
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "61e06e139e6d68b3d9d6",
@@ -369,6 +369,28 @@
       "status": "scheduled",
       "price": null,
       "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "cc37f5bbc8db1d10446f",
+      "title": "Startup Tech & AI Networking in Boston",
+      "start": "2026-12-23T00:00:00.000Z",
+      "end": "2026-12-23T03:00:00.000Z",
+      "city": "boston",
+      "format": "in-person",
+      "venue": "Bar Moxy",
+      "address": {
+        "streetAddress": "240 Tremont Street, Boston, MA 02116",
+        "addressLocality": "Boston",
+        "addressRegion": "MA",
+        "addressCountry": "US"
+      },
+      "organizer": "Startup Ascent",
+      "url": "https://www.eventbrite.com/e/startup-tech-ai-networking-in-boston-tickets-2004470896410",
+      "description": "Dive into tech with other professionals! Network and build strong relationships with investors, tech experts, and entrepreneurs in Boston.",
+      "category": "Meetup",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "cb918c3739d9802d1143",
@@ -530,7 +552,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "462d9cae241c01da78f5",
@@ -1795,28 +1817,6 @@
       "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
-      "id": "73bfd8ac791d5652deae",
-      "title": "Product Management in the Age of AI",
-      "start": "2027-01-07T23:00:00.000Z",
-      "end": "2027-01-08T01:00:00.000Z",
-      "city": "new-york",
-      "format": "in-person",
-      "venue": "215 Park Ave S suite 2001",
-      "address": {
-        "streetAddress": "215 Park Ave S suite 2001",
-        "addressLocality": "New York",
-        "addressRegion": "NY",
-        "addressCountry": "US"
-      },
-      "organizer": "Aboard",
-      "url": "https://luma.com/aog5yevn",
-      "description": null,
-      "category": "Other",
-      "status": "scheduled",
-      "price": "Free",
-      "checkedAt": "2026-12-21T21:42:53.714Z"
-    },
-    {
       "id": "dc4f0d6cc93f90f8f469",
       "title": "Superintelligent AI and Loss of Control",
       "start": "2027-01-07T23:00:00.000Z",
@@ -2076,6 +2076,28 @@
       "status": "scheduled",
       "price": "$120",
       "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "a195d624baaacba74f78",
+      "title": "The AI Briefing by Startup Grind: Measuring Enterprise AI ROI",
+      "start": "2027-01-08T15:00:00.000Z",
+      "end": "2027-01-08T17:00:00.000Z",
+      "city": "new-york",
+      "format": "in-person",
+      "venue": "Civic Hall",
+      "address": {
+        "streetAddress": "Civic Hall",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "organizer": "Startup Grind NYC",
+      "url": "https://luma.com/3ap2jf5l",
+      "description": "The AI Briefing is a recurring AI deep-dive for decision-makers. Each month, we select one high-signal industry report, circulate it in advance, and meet to cut through the noise. 📜 Source: The state of AI in 2026: On the road to ROI (McKinsey, Aug 2026), read alongside the AI Value Survey Report (Harmonic Security, Dec 2026). In December, we discussed who signs off on AI. But the room kept coming back to who owns the case that it's a…",
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "3ad7465134e1fe143850",
@@ -2363,6 +2385,28 @@
       "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
+      "id": "433584bb52cea8924657",
+      "title": "Security in the AI World with Andrew Parker",
+      "start": "2027-01-11T23:00:00.000Z",
+      "end": "2027-01-12T01:00:00.000Z",
+      "city": "raleigh",
+      "format": "in-person",
+      "venue": "Raleigh Founded",
+      "address": {
+        "streetAddress": "509 W North St Suite 224, Raleigh, NC",
+        "addressLocality": "Raleigh",
+        "addressRegion": "NC",
+        "addressCountry": "US"
+      },
+      "organizer": "Triangle Startup Collective",
+      "url": "https://www.meetup.com/triangle-startup-collective/events/317319900/",
+      "description": "AI has made it faster and cheaper to build software than ever, and it has also changed what it takes to keep the products and applications we ship secure.",
+      "category": "Other",
+      "status": "scheduled",
+      "price": null,
+      "checkedAt": "2026-12-21T22:13:18.661Z"
+    },
+    {
       "id": "7206bbb6656f0ef60116",
       "title": "Women Applying AI Live - Boston",
       "start": "2027-01-11T23:00:00.000Z",
@@ -2399,11 +2443,11 @@
       },
       "organizer": "NYC B2B: Startup Events",
       "url": "https://luma.com/tmnqykb5",
-      "description": null,
+      "description": "A mixer for B2B AI founders and investors in New York. Drinks and conversation with founders building AI for businesses and the investors backing them. No panels, no pitches. Just a good room to kick off 2027. Who it's for Founders building B2B AI companies Investors backing B2B AI startups Approval required. Add your LinkedIn to your Luma profile so we know who you are. Good to know 21+ No unregistered +1s. Bringing a cofounder? Have…",
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T21:42:53.714Z"
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "a0c9aa86b72af44c3acc",
@@ -2611,6 +2655,28 @@
       "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
+      "id": "ad0d2aa9ce025ecc7b6d",
+      "title": "Camp AI: Personal Agents at NRF",
+      "start": "2027-01-12T22:30:00.000Z",
+      "end": "2027-01-13T01:30:00.000Z",
+      "city": "new-york",
+      "format": "in-person",
+      "venue": "Okta",
+      "address": {
+        "streetAddress": "Okta",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "organizer": "Auth0 Events - East Coast",
+      "url": "https://luma.com/CampAINRF",
+      "description": "About this event AI agents now browse, sign in, and buy on behalf of people. For retailers, that raises practical questions. Who is the agent acting for? What is it allowed to do? When does the shopper approve a purchase? Camp AI: Personal Agents is an evening for developers building for and with these agents. Four retail startups show what they have built. Auth0 demos the Personal Agent Protocol (Poppy) live, and a short panel covers…",
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T22:13:18.661Z"
+    },
+    {
       "id": "dded63aa38f6d60ee7c4",
       "title": "AI Tinkerers Houston: January 12, 2027",
       "start": "2027-01-12T23:00:00.000Z",
@@ -2630,6 +2696,28 @@
       "status": "scheduled",
       "price": "Free",
       "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "de19407faf6479b76b35",
+      "title": "Cambridge GDG Study Group: Agentic AI & Tools",
+      "start": "2027-01-12T23:00:00.000Z",
+      "end": "2027-01-13T01:00:00.000Z",
+      "city": "boston",
+      "format": "in-person",
+      "venue": "Cambridge Public Library",
+      "address": {
+        "streetAddress": "449 Broadway, Cambridge, MA",
+        "addressLocality": "Cambridge",
+        "addressRegion": "MA",
+        "addressCountry": "US"
+      },
+      "organizer": "GDG Cambridge",
+      "url": "https://www.meetup.com/gdgcambridgema/events/317610618/",
+      "description": "\"Cambridge GDG Study Group: Gemini vs. Claude CLI and how to get the best from both!\" Claude CLI is a popular terminal CLI for development tasks. Since Cla",
+      "category": "Other",
+      "status": "scheduled",
+      "price": null,
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "e1382dbf211ef2096e0b",
@@ -2782,6 +2870,28 @@
       "status": "scheduled",
       "price": null,
       "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "ce89dc77a2c048bd696c",
+      "title": "AI & Tech Networking Event in Boston by Ascent Valley",
+      "start": "2027-01-13T00:00:00.000Z",
+      "end": "2027-01-13T03:00:00.000Z",
+      "city": "boston",
+      "format": "in-person",
+      "venue": "Bar Moxy",
+      "address": {
+        "streetAddress": "240 Tremont Street, Boston, MA 02116",
+        "addressLocality": "Boston",
+        "addressRegion": "MA",
+        "addressCountry": "US"
+      },
+      "organizer": "Ascent Valley",
+      "url": "https://www.eventbrite.com/e/ai-tech-networking-event-in-boston-by-ascent-valley-tickets-2004819100899",
+      "description": "Dive into tech with other professionals! Network and build strong relationships with investors, tech experts, and entrepreneurs in Boston",
+      "category": "Meetup",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "dc2f86bc25a57ddca608",
@@ -3895,6 +4005,22 @@
       "status": "scheduled",
       "price": "Free",
       "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "e2a48b4053e8550dbae8",
+      "title": "Cognitive Offload: Helping or Replacing Thinking?",
+      "start": "2027-01-21T14:00:00.000Z",
+      "end": "2027-01-21T16:00:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "Keep Indiana Learning",
+      "url": "https://www.eventbrite.com/e/cognitive-offload-helping-or-replacing-thinking-tickets-2003298351296",
+      "description": "Some AI use makes students better thinkers. Some does the thinking for them. Two hours on where that line sits.",
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "$52",
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "3750047e381003e10999",
@@ -5842,6 +5968,22 @@
       "status": "scheduled",
       "price": null,
       "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "6d0094df1f8949c70d4d",
+      "title": "Show Me Your Thinking: Math After AI",
+      "start": "2027-02-24T14:00:00.000Z",
+      "end": "2027-02-24T16:00:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "Keep Indiana Learning",
+      "url": "https://www.eventbrite.com/e/show-me-your-thinking-math-after-ai-tickets-2003782625774",
+      "description": "AI can solve the math task in seconds. Bring one, figure out what students still need to show, and rebuild it so the reasoning counts.",
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "$52",
+      "checkedAt": "2026-12-21T22:13:18.661Z"
     },
     {
       "id": "e4c6c8754f6d1f3ff628",

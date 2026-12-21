@@ -259,12 +259,15 @@ export function makeCrawler({ cooldowns = {}, onCooldown, request = getPublicPag
     const { body } = await robots.get(destination.origin);
     if (!robotsAllows(body, destination)) throw new Error("Destination disallowed by robots.txt");
   };
-  return async (url, format = "html") => {
+  return async (url, format = "html", allowsDestination) => {
     if (!Object.hasOwn(crawlFormats, format)) throw new Error("Unsupported source format");
     const result = await fetchText(url, {
       ...crawlFormats[format],
       limit: maxBytes,
-      beforeRequest: check,
+      beforeRequest: async destination => {
+        if (allowsDestination && !allowsDestination(destination)) throw new Error("Destination outside configured event links");
+        await check(destination);
+      },
       request: pacedRequest,
     });
     return format === "html" ? { url: result.url, html: result.body } : result;

@@ -101,6 +101,8 @@ Add `format` to a source for an iCalendar feed (`ical`), an RSS or Atom feed (`r
 
 The source registry also supports selected organizer indexes that link to their event pages and specific conference editions whose dates and location are verified against visible organizer text. Those dated entries expire after their editions. `excludedEvents` records exact event pages already reviewed as closed, private, or duplicate listings. The [source audit](SOURCE-AUDIT.md) records the live crawl and remaining gaps for every city.
 
+For an HTML calendar that links to another registration site, set `eventLinkTargets` to an object mapping exact HTTPS origins to anchored detail-path expressions. For example, `https://www.eventbrite.com` can map to `^/e/(?:[a-z0-9-]+-)?tickets-[0-9]+/?$`. Scout checks each registration redirect against those rules and verifies the AI topic, date, location, and any visible registration restrictions on the linked event page. Same-origin and outbound links share the eight-link limit for each source check.
+
 Cities without a dedicated calendar use web discovery. An explicit list of nearby municipalities in `data/cities.json` lets a city board cover its metro area. Event pages and structured addresses show the organizer's actual venue municipality. City pages with no confirmed upcoming listings are still browsable and gain sitemap coverage once they have an upcoming event. Online and hybrid listings also appear at `/online/`. The service keeps past event detail records for 30 days.
 
 ## Credits

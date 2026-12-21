@@ -1,5 +1,14 @@
 # AI Event Scout source audit
 
+## Calendar links to registration sites
+
+The first pass followed approved Eventbrite, Luma, and Meetup links from four calendars. It added eight verified listings to the bundled snapshot, including six local events across Boston, New York, and Raleigh, plus two online education workshops. The pass used public pages without Brave or X API queries.
+
+- [Keep Indiana Learning](https://keepindianalearning.org/upcoming-events/?_sft_big_topics=ai) added two online workshops.
+- [Triangle Tech](https://triangletech.org/) added a Jan 11 event in Raleigh.
+- [AI in NYC](https://aiinnyc.org/events) added two New York events, including the Jan 8 Startup Grind briefing.
+- [Cerebral Valley Boston](https://cerebralvalley.ai/events/boston) added three events, including the Jan 12 Cambridge GDG study group.
+
 ## 36-city expansion
 
 Dec 21, 2026

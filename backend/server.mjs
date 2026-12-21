@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import { runCrawl, socialQuery } from "./discover.mjs";
+import { outboundEventLinkRules, runCrawl, socialQuery } from "./discover.mjs";
 import { crawlFormats, eventUrl } from "./http.mjs";
 import { publicEvents } from "./public-events.mjs";
 import { makeSubmissionHandler, moderateSubmissions, readApprovedSubmissions, submissionOrigins } from "./submissions.mjs";
@@ -102,11 +102,12 @@ const sources = await readJson(new URL("./sources.json", import.meta.url));
 const xOrganizers = await readJson(new URL("./x-organizers.json", import.meta.url));
 for (const source of sources) {
   if (source.eventLinkPath) new RegExp(source.eventLinkPath);
+  outboundEventLinkRules(source);
   if (!eventUrl(source.url) || !source.name ||
       (source.format !== undefined && !Object.hasOwn(crawlFormats, source.format)) ||
       (source.excludedEvents !== undefined && (!Array.isArray(source.excludedEvents) || source.excludedEvents.some(url => !eventUrl(url)))) ||
       (source.replaces && (!Array.isArray(source.replaces) || source.replaces.some(url => !eventUrl(url)) ||
-        !source.confirmedEvent || source.eventLinkPath || (source.format && source.format !== "html"))) ||
+        !source.confirmedEvent || source.eventLinkPath || source.eventLinkTargets || (source.format && source.format !== "html"))) ||
       (source.city !== null && !cities.some(city => city.slug === source.city)) ||
       (source.alsoCovers && (!Array.isArray(source.alsoCovers) || source.alsoCovers.some(slug => !cities.some(city => city.slug === slug)))) ||
       (source.confirmedEvent && (!Array.isArray(source.confirmedEvent.evidence) || source.confirmedEvent.evidence.length < 2 ||

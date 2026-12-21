@@ -12,6 +12,7 @@ const coverageDays = 30;
 const minimumCoverage = 3;
 const activeStatuses = new Set(["scheduled", "rescheduled"]);
 const restrictedSubmission = /\b(?:invit(?:e|ation)[ -]only|by invitation|invitation required|private event|not open to the public|(?:members|employees|students|faculty|staff)[ -]only)\b/i;
+const closedRegistration = /\b(?:registration (?:is )?closed|join (?:the )?waitlist|this event is (?:invit(?:e|ation)[ -]only|private)|this is an? (?:invit(?:e|ation)[ -]only|private) event)\b/i;
 
 const webStrategies = [
   { name: "events", query: place => `${place} ("AI meetup" OR "AI workshop" OR "AI hackathon" OR "AI conference")` },
@@ -215,8 +216,47 @@ function recordStrategyYield(history, checks) {
   }
 }
 
-async function readDetails(url, context) {
-  if (context.excludedEventUrls.has(url)) return [];
+export function outboundEventLinkRules(source) {
+  const targets = source.eventLinkTargets;
+  if (targets === undefined) return new Map();
+  const invalid = () => new Error(`Invalid eventLinkTargets for ${source.name}`);
+  if ((source.format ?? "html") !== "html" || !targets || typeof targets !== "object" || Array.isArray(targets)) throw invalid();
+  const entries = Object.entries(targets);
+  if (!entries.length) throw invalid();
+  return new Map(entries.map(([origin, path]) => {
+    const url = eventUrl(origin);
+    if (!url || new URL(url).origin !== origin || typeof path !== "string" ||
+        !path.startsWith("^/") || !path.endsWith("$")) throw invalid();
+    return [origin, new RegExp(`^(?:${path})$`)];
+  }));
+}
+
+function matchesEventPage(event, destination) {
+  const canonical = new URL(event.url);
+  return canonical.origin === destination.origin &&
+    canonical.pathname.replace(/\/$/, "") === destination.pathname.replace(/\/$/, "") &&
+    (!canonical.search || canonical.search === destination.search);
+}
+
+function outboundDetails(page, url, context) {
+  if (!context.publishableUrl(page) || isDirectMeetingUrl(page.url)) return [];
+  const destination = new URL(page.url);
+  const events = extractEvents(page, { ...context, source: undefined, detail: true })
+    .filter(event => matchesEventPage(event, destination) && Date.parse(event.end ?? event.start) >= context.now);
+  const visible = page.html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const closed = closedRegistration.test(visible);
+  const restricted = events.filter(event => activeStatuses.has(event.status) &&
+    (closed || restrictedSubmission.test(`${event.title} ${event.description ?? ""}`)));
+  if (restricted.length || (closed && !events.length)) {
+    for (const address of [url, page.url, ...restricted.map(event => event.url)]) context.restrictedRegistrations.add(address);
+  }
+  return events.filter(context.publishableUrl);
+}
+
+async function readDetails(url, context, allowsDestination) {
+  if (context.excludedEventUrls.has(url) || context.restrictedRegistrations.has(url)) return [];
+  if (allowsDestination) return outboundDetails(await context.fetchPage(url, "html", allowsDestination), url, context);
   const preferred = context.preferredSources.get(eventUrl(url));
   if (preferred) return readSource(preferred, context);
   const page = await context.fetchPage(url);
@@ -227,10 +267,10 @@ async function readDetails(url, context) {
   return unique.size === 1 ? [...unique.values()] : [];
 }
 
-async function readLinkedEvents(urls, context) {
+async function readLinkedEvents(urls, context, allowsDestination) {
   const events = [];
   for (const url of urls) {
-    const linked = await withSource(`${context.source.name} event link at ${new URL(url).hostname}`, () => readDetails(url, context));
+    const linked = await withSource(`${context.source.name} event link at ${new URL(url).hostname}`, () => readDetails(url, context, allowsDestination));
     if (linked) events.push(...linked);
   }
   return events;
@@ -250,19 +290,24 @@ async function readSource(source, context) {
   if (source.confirmedEvent && !events.some(event => event.url === page.url && Date.parse(event.end ?? event.start) >= context.now)) {
     events.push(...extractConfirmedEvent(page, sourceContext));
   }
-  if (!source.eventLinkPath) return events;
+  const targets = outboundEventLinkRules(source);
+  if (!source.eventLinkPath && !targets.size) return events;
 
-  const path = new RegExp(source.eventLinkPath);
+  const path = source.eventLinkPath ? new RegExp(source.eventLinkPath) : null;
   const origin = new URL(page.url).origin;
   const urls = new Set();
+  const outbound = new Set();
+  const allowsDestination = url => targets.get(url.origin)?.test(url.pathname) === true;
   for (const anchor of page.html.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)) {
-    const candidate = eventUrl(anchor[1], page.url);
-    if (!candidate) continue;
+    const candidate = eventUrl(anchor[1].replace(/&amp;/gi, "&"), page.url);
+    if (!candidate || context.excludedEventUrls.has(candidate) || isDirectMeetingUrl(candidate)) continue;
     const url = new URL(candidate);
-    if (url.origin === origin && path.test(url.pathname)) urls.add(url.href);
-    if (urls.size >= sourceLinkLimit) break;
+    if (allowsDestination(url)) outbound.add(candidate);
+    else if (url.origin === origin && path?.test(url.pathname)) urls.add(candidate);
+    if (urls.size + outbound.size >= sourceLinkLimit) break;
   }
   events.push(...await readLinkedEvents(urls, sourceContext));
+  events.push(...await readLinkedEvents(outbound, sourceContext, allowsDestination));
   return events;
 }
 
@@ -296,15 +341,12 @@ async function readSubmission(submission, context, formatDay) {
   const page = await context.fetchPage(submission.url);
   if (!context.publishableUrl(page) || isDirectMeetingUrl(page.url)) return [];
   const destination = new URL(page.url);
-  const path = destination.pathname.replace(/\/$/, "");
   const matches = new Map();
   // The registration page itself must describe the event. A calendar's links,
   // organizer defaults, and manually confirmed dates are insufficient here.
   for (const event of extractEvents(page, { ...context, detail: true })) {
     const city = event.city ?? "online";
-    const canonical = new URL(event.url);
-    if (canonical.origin !== destination.origin || canonical.pathname.replace(/\/$/, "") !== path ||
-        (canonical.search && canonical.search !== destination.search) || !context.publishableUrl(event) || city !== submission.city ||
+    if (!matchesEventPage(event, destination) || !context.publishableUrl(event) || city !== submission.city ||
         !activeStatuses.has(event.status) || Date.parse(event.end ?? event.start) < context.now ||
         (event.startDate ?? formatDay(city, Date.parse(event.start))) !== submission.startDate ||
         restrictedSubmission.test(`${event.title} ${event.description ?? ""}`)) continue;
@@ -368,8 +410,9 @@ export async function runCrawl(previous, config) {
   const preferredSources = new Map(activeSources.flatMap(source => (source.replaces ?? []).map(url => [eventUrl(url), source])));
   const excludedEventUrls = new Set(activeSources.flatMap(source => (source.excludedEvents ?? []).map(url => eventUrl(url))));
   const sourceUrls = new Set([...activeSources.map(source => eventUrl(source.url)), ...excludedEventUrls]);
-  const publishableUrl = event => !excludedEventUrls.has(event.url) && !preferredSources.has(event.url);
-  const context = { cities: config.cities, now, preferredSources, excludedEventUrls, sourceUrls, publishableUrl, fetchPage: makeCrawler(config.crawlerOptions) };
+  const restrictedRegistrations = new Set();
+  const publishableUrl = event => !excludedEventUrls.has(event.url) && !preferredSources.has(event.url) && !restrictedRegistrations.has(event.url);
+  const context = { cities: config.cities, now, preferredSources, excludedEventUrls, restrictedRegistrations, sourceUrls, publishableUrl, fetchPage: makeCrawler(config.crawlerOptions) };
   const interval = config.discoveryIntervalMinutes * 60_000;
   const due = (config.braveKey || config.xToken) &&
     (!previous.lastDiscoveryAt || now - Date.parse(previous.lastDiscoveryAt) >= interval);
@@ -411,7 +454,7 @@ export async function runCrawl(previous, config) {
     return Date.parse(event.end ?? event.start) < now;
   });
   const retained = approvalRetained.filter(event => publishableUrl(event) && !missingConfirmations.has(event.confirmationSource));
-  const calendarEvents = calendars.flatMap(result => result ?? []);
+  const calendarEvents = calendars.flatMap(result => result ?? []).filter(event => !restrictedRegistrations.has(event.url));
   const knownEvents = due ? mergeEvents(retained, [...calendarEvents, ...submissionEvents], now, config.cities) : null;
   const strategyYield = loadStrategyYield(previous.braveStrategyYield, config.cities);
   const discovered = due
@@ -449,7 +492,8 @@ export async function runCrawl(previous, config) {
   const priorSources = new Map((previous.sourceChecks ?? []).map(check => [check.sourceId, check]));
   const sourceChecks = activeSources.map((source, index) => ({
     city: source.city, alsoCovers: source.alsoCovers, name: source.name, url: source.url, format: source.format ?? "html",
-    sourceId: JSON.stringify([source.url, source.city, source.name, source.format ?? "html", source.eventLinkPath ?? null]),
+    sourceId: JSON.stringify([source.url, source.city, source.name, source.format ?? "html", source.eventLinkPath ?? null,
+      ...(source.eventLinkTargets ? [source.eventLinkTargets] : [])]),
     available: calendars[index] !== null,
     upcoming: calendars[index] ? new Set(calendars[index].filter(event => Date.parse(event.end ?? event.start) >= now).map(event => event.id)).size : 0,
     netNew: 0, netNewByCity: {},
