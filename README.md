@@ -15,6 +15,8 @@ npm run preview
 
 Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Set `PREVIEW_PORT` to an available port if needed. The preview starts with the organizer data captured in `data/snapshot.json`. The build filters the upcoming board against the current time.
 
+The **This Week** page shows the current Monday–Sunday window. Use **Free** to show events the source marked free. Each upcoming event has a calendar download.
+
 To refresh from public organizer pages locally, run a one-time collection, then build from the resulting snapshot.
 
 ```sh
@@ -24,7 +26,7 @@ EVENT_SNAPSHOT_FILE=backend/.state/snapshot.json npm run build
 
 ## Deploy the backend
 
-Deploy `backend/Dockerfile` from the project root on an always-on container host. Run a single instance and attach a persistent volume for the snapshot and collection state. Give the read-only endpoint a public HTTPS URL so GitHub Actions can fetch it. The service includes `GET /healthz` for host health checks and `GET /api/snapshot` for builds.
+Deploy `backend/Dockerfile` from the project root on an always-on container host. Run a single instance and attach a persistent volume at `/data` for the snapshot and collection state. The container includes the last bundled snapshot as a starting point for an empty volume. Give the read-only endpoint a public HTTPS URL so GitHub Actions can fetch it. The service includes `GET /healthz` for host health checks and `GET /api/snapshot` for builds. The public snapshot contains the same event fields used by the static site.
 
 ```sh
 docker build -f backend/Dockerfile -t ai-event-scout-backend .
@@ -44,16 +46,24 @@ Wait for the first collection, then confirm that the hosted snapshot returns JSO
 1. Push the project files to a GitHub repository with `main` as the default branch. Include the `.github` directory.
 2. In **Settings → Pages**, set the source to **GitHub Actions**.
 3. Run **Publish event board** from the Actions tab. The workflow also runs on pushes to `main`. The first publish can use the checked-in snapshot in `data/snapshot.json`.
-4. For automatic updates, deploy the backend and create an Actions repository variable named `EVENT_API_URL` with its complete HTTPS snapshot URL, such as `https://your-backend.example/api/snapshot`. The workflow then rebuilds once an hour. A failed fetch stops the deployment before it replaces the previous site.
+4. For automatic updates, deploy the backend and create an Actions repository variable named `EVENT_API_URL` with its complete HTTPS snapshot URL, such as `https://your-backend.example/api/snapshot`. The workflow rebuilds hourly with that variable and daily from the bundled snapshot otherwise, so the week window and upcoming boards roll forward. A failed fetch stops the deployment before it replaces the previous site.
 
 The workflow reads the actual Pages URL, including a repository path such as `/ai-event-scout/`, and uses it for asset links, canonical URLs, and `sitemap.xml`. Submit that sitemap in Search Console after deployment. For a Pages project under `username.github.io/repo/`, crawler policy is controlled by `username.github.io/robots.txt`. A root or custom-domain build generates its own `robots.txt`.
+
+GitHub Pages support for private repositories depends on the account plan. Another static host can publish the generated `dist/` directory while this source repository stays private. Set `PUBLIC_SITE_URL` to the final public site URL and `EVENT_API_URL` to the backend snapshot URL in the host's build environment. Configure an hourly scheduled build there to publish new listings automatically. [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 
 ## Discovery and coverage
 
 `backend/sources.json` lists organizer calendars and `data/cities.json` defines the city coverage. Collection reads Schema.org `Event` data on public HTML pages that permit the crawler. When web or social discovery is enabled, candidate links are checked against the destination for a valid event date and location before publishing. Pages with ambiguous dates or missing structured data can be skipped. Existing listings stay available through brief source outages, and the public board leaves out events with cancelled or postponed status.
 
+Daily Brave discovery rotates through general AI event, Meetup, Luma, and organizer calendar searches. It prioritizes event details, skips URLs already watched or listed, and checks up to 80 candidate pages by default. Set `SCOUT_MAX_DISCOVERY_PAGES` to adjust the page budget. Identical online sessions posted by several chapters are grouped using their title, schedule, and description.
+
+Cities with fewer than three verified events starting in the next 30 days are eligible for an extra search. Up to four eligible cities receive that pass in each daily round, with a rotating selection. Set `SCOUT_LOW_COVERAGE_QUERIES` to adjust the daily extra-query budget. The extra pass can favor a search pattern that has previously produced more new events in that city, while the regular pass continues rotating. The private snapshot records successful checks and unique new listings by source so operators can compare yield over time.
+
+When a source asks the crawler to retry later, the crawler saves its deadline in `origin-cooldowns.json` in the persistent volume. The next crawl respects that deadline, including after a restart. Previously verified listings remain available while the origin is on cooldown.
+
 Add `format` to a source for an iCalendar feed (`ical`), an RSS or Atom feed (`rss`), or a public Localist event endpoint (`localist`). Feed entries lead to individual event pages for verification. Localist discovery requires a public audience signal, and the registry can prefer an organizer’s own page when its details differ from an aggregator listing. Luma and Meetup registrations use the same detail checks as other public event pages.
 
-The source registry also supports selected organizer indexes that link to their event pages and specific conference editions whose dates and location are verified against visible organizer text. Those dated entries expire after their editions. The [source audit](SOURCE-AUDIT.md) records the live crawl and remaining gaps for every city.
+The source registry also supports selected organizer indexes that link to their event pages and specific conference editions whose dates and location are verified against visible organizer text. Those dated entries expire after their editions. `excludedEvents` records exact event pages already reviewed as closed, private, or duplicate listings. The [source audit](SOURCE-AUDIT.md) records the live crawl and remaining gaps for every city.
 
-Cities without a dedicated calendar use web discovery. City pages with no confirmed upcoming listings are still browsable and gain sitemap coverage once they have an upcoming event. Online and hybrid listings also appear at `/online/`. The service keeps past event detail records for 30 days.
+Cities without a dedicated calendar use web discovery. An explicit list of nearby municipalities in `data/cities.json` lets a city board cover its metro area. Event pages and structured addresses show the organizer's actual venue municipality. City pages with no confirmed upcoming listings are still browsable and gain sitemap coverage once they have an upcoming event. Online and hybrid listings also appear at `/online/`. The service keeps past event detail records for 30 days.

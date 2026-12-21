@@ -1,12 +1,77 @@
 # AI Event Scout source audit
 
+## Metro coverage update
+
+The next live refresh checked all 187 watched sources and ran four supplemental city searches. After checking registration status and merging known copies, the board grew from 317 to 335 upcoming events. It now includes metro venues while showing their published municipality.
+
+- Miami lists eMerge Americas Conference + Expo on March 3–4, 2027 at the Miami Beach Convention Center. Its February AI hackathon is a separate listing. [Official conference dates](https://emergeamericas.com/conference-expo/frequently-asked-questions/)
+- The Dallas board picked up events in Farmers Branch, Frisco, and Irving. Boston added Cambridge listings, and San Jose added Santa Clara listings.
+
+## December coverage audit
+
+Dec 21, 2026
+
+The board grew from **124 to 317 upcoming events** across all 32 cities and online. The backend watchlist grew from 115 to 182 sources. The audit ran 132 Brave searches across the 32 cities and online, using four query types, and checked 805 candidate pages. A follow-up crawl with the updated search and watchlist answered 157 of 182 source checks.
+
+- Luma AI topic calendars and Meetup chapter pages yielded much of the new local coverage. New watches also include official organizer calendars, public university calendars and dated conference pages. The backend limits request frequency per origin and defers a host for the rest of a crawl if it returns HTTP 429.
+- Search now rotates through general events, Meetup, Luma and organizer calendars. It prioritizes event pages and skips URLs already on the board or in the watchlist. Online chapter copies with the same title, times and agenda are merged.
+- The audit removed registration mirrors, private or closed listings, and dates or cities that conflicted with the organizer’s page. Recurring listings need a usable date for each occurrence.
+- Luma rate limits left 25 watchlist URLs unavailable in follow-up checks. Listings confirmed earlier during the audit are included. Pittsburgh has one listing, and Fort Worth, Jacksonville, Nashville and New Orleans each have two.
+
+### Newly covered cities
+
+- Charlotte gained three listings including the Jan 7 House Jam and the May 12 UNC Charlotte AI Summit. [CLT Startup House](https://cltstartuphouse.com/) · [UNC Charlotte](https://teaching.charlotte.edu/2027-ai-summit-for-smarter-learning/)
+- New Orleans gained two listings including AI & Your Agency on Mar 22–23 and the optional Mar 24 workshop. [The Bureau](https://thebureau.community/ai-your-agency-new-orleans) · [Info-Tech LIVE](https://www.infotech.com/events/new-orleans-live)
+
+### Coverage by city
+
+The count reflects scheduled and rescheduled events on the published board. A shared calendar can appear in more than one city’s watchlist.
+
+| City | Before | After | Next 90 days | Watched sources |
+| --- | ---: | ---: | ---: | ---: |
+| Atlanta, GA | 9 | 12 | 10 | 4 |
+| Austin, TX | 5 | 16 | 15 | 7 |
+| Boston, MA | 2 | 6 | 2 | 8 |
+| Charlotte, NC | 0 | 3 | 2 | 5 |
+| Chicago, IL | 5 | 9 | 8 | 5 |
+| Columbus, OH | 5 | 6 | 3 | 4 |
+| Dallas, TX | 2 | 4 | 4 | 5 |
+| Denver, CO | 3 | 5 | 4 | 6 |
+| Detroit, MI | 2 | 6 | 3 | 5 |
+| Fort Worth, TX | 1 | 2 | 1 | 4 |
+| Houston, TX | 6 | 9 | 8 | 6 |
+| Indianapolis, IN | 2 | 3 | 3 | 4 |
+| Jacksonville, FL | 1 | 2 | 2 | 4 |
+| Las Vegas, NV | 6 | 16 | 15 | 7 |
+| Los Angeles, CA | 3 | 8 | 6 | 4 |
+| Miami, FL | 6 | 18 | 16 | 11 |
+| Minneapolis, MN | 14 | 16 | 7 | 6 |
+| Nashville, TN | 1 | 2 | 2 | 3 |
+| New Orleans, LA | 0 | 2 | 1 | 3 |
+| New York, NY | 5 | 19 | 17 | 4 |
+| Philadelphia, PA | 2 | 4 | 4 | 5 |
+| Phoenix, AZ | 3 | 13 | 13 | 6 |
+| Pittsburgh, PA | 1 | 1 | 1 | 2 |
+| Portland, OR | 2 | 3 | 2 | 5 |
+| Raleigh, NC | 3 | 3 | 1 | 3 |
+| Salt Lake City, UT | 1 | 4 | 4 | 5 |
+| San Antonio, TX | 2 | 3 | 2 | 4 |
+| San Diego, CA | 5 | 11 | 9 | 8 |
+| San Francisco, CA | 12 | 29 | 21 | 8 |
+| San Jose, CA | 4 | 7 | 5 | 4 |
+| Seattle, WA | 7 | 18 | 16 | 10 |
+| Washington, DC | 3 | 12 | 8 | 8 |
+| Online | 1 | 45 | 43 | 10 |
+
+## Earlier coverage audit
+
 Last live crawl Dec 21, 2026. The audit covered all 32 configured cities and the online watchlist.
 
 The watchlist grew from 36 to 115 entries. The final crawl read 115 of 115 sources and produced 120 upcoming listings across 30 cities plus online. Each source count below is before cross-source deduplication.
 
 No upcoming event met the publication checks in Charlotte and New Orleans. The city pages and applicable monitors remain active.
 
-## What changed
+### What changed
 
 - Added four Meetup iCalendar groups, Portland’s Calagator iCalendar feed, Penn Engineering’s AI RSS feed, and public Localist endpoints at TCU and UNC Charlotte. The live crawl verified the Portland Enterprise AI Summit and the Fort Worth TCU AI program from the organizers’ own pages. The UNC Charlotte calendar returned no eligible AI event.
 - Added recurring Luma calendars from Voxel51, LangChain, Intuit, AI Anonymous, Frontier Creatives, GeekWire, and Mission Robotics. Matching registration listings are deduplicated across providers when the organizer, schedule, and physical location evidence agree.
@@ -17,9 +82,9 @@ No upcoming event met the publication checks in Charlotte and New Orleans. The c
 - Dated, manually verified entries are tied to a specific edition. The crawler checks that the published evidence is still present and stops polling those editions after their expiry. New editions need fresh dates or structured organizer listings.
 - This crawl used public sources. Brave and X search coverage is available when the backend has credentials.
 
-## City-by-city results
+### City-by-city results
 
-### Atlanta, GA
+#### Atlanta, GA
 
 8 upcoming listings and 2 sources read.
 
@@ -39,7 +104,7 @@ Additional sources reviewed
 - Official visible heading gives Aug 17–20, 2027. No individual AI track times or exact venues verified yet. [Atlanta Tech Week](https://www.atl.tech/)
 - Current upcoming item is a Jan 7 institute executive-director search vision talk, not a general AI development event. Richer repeat events present historically. Use same-origin detail links with a topical and public-access filter. [Georgia Tech Machine Learning Events](https://ml.gatech.edu/events)
 
-### Austin, TX
+#### Austin, TX
 
 5 upcoming listings and 6 sources read.
 
@@ -58,7 +123,7 @@ Monitored sources
 - Verified organizer date. 1 upcoming record. [SXSW 2027](https://sxsw.com/)
 - iCalendar feed. 0 upcoming records. [Austin Python Meetup](https://www.meetup.com/austinpython/events/ical/)
 
-### Boston, MA
+#### Boston, MA
 
 2 upcoming listings and 4 sources read.
 
@@ -79,7 +144,7 @@ Additional sources reviewed
 - Confirmed upcoming, exact city, and accepted by makeCrawler plus extractEvents. [ODSC AI for Work Summit](https://www.eventbrite.com/e/ai-for-work-summit-odsc-ai-east-2027-tickets-2006917288635)
 - Confirmed planned during Boston AI Week 2027. The organizer says its date and venue will be announced soon. [Mission Control at Boston AI Week](https://missioncontrolconference.com/boston)
 
-### Charlotte, NC
+#### Charlotte, NC
 
 0 upcoming listings and 2 sources read.
 
@@ -94,7 +159,7 @@ Additional sources reviewed
 - Eventbrite title confirms Jan 13, 2027, but current parser did not assign Charlotte. [AI in Action: Practical Skills for Everyday Use](https://www.eventbrite.com/e/ai-in-action-practical-skills-for-everyday-use-tickets-2003019593524)
 - Eventbrite title confirms Feb 3, 2027, but current parser did not assign Charlotte. [Hybrid Day: Artificial Intelligence](https://www.eventbrite.com/e/hybrid-day-artificial-intelligence-tickets-2005307092495)
 
-### Chicago, IL
+#### Chicago, IL
 
 5 upcoming listings and 4 sources read.
 
@@ -115,7 +180,7 @@ Additional sources reviewed
 
 - The official event site has no 2027 schedule at the audit date. [Chicago AI Week](https://chicagoaiweek.com/)
 
-### Columbus, OH
+#### Columbus, OH
 
 4 upcoming listings and 3 sources read.
 
@@ -131,7 +196,7 @@ Monitored sources
 - Verified organizer date. 1 upcoming record. [DataConnect Conference 2027](https://www.dataconnectconf.com/)
 - Verified organizer date. 1 upcoming record. [Stir Trek 2027](https://stirtrek.com/)
 
-### Dallas, TX
+#### Dallas, TX
 
 2 upcoming listings and 4 sources read.
 
@@ -147,7 +212,7 @@ Monitored sources
 - Organizer listing. 1 upcoming record. [Lamplight AI Office Hours](https://www.eventbrite.com/e/free-ai-office-hours-11-help-for-small-business-dallas-tickets-2006237306791)
 - Calendar. 0 upcoming records. [Luma Dallas](https://luma.com/dallas)
 
-### Denver, CO
+#### Denver, CO
 
 3 upcoming listings and 3 sources read.
 
@@ -169,7 +234,7 @@ Additional sources reviewed
 - AI For Good workshop November 19, 2026. Current chapter calendar specifically states no upcoming events. [GDG Denver](https://gdg.community.dev/gdg-denver/)
 - Formerly Denver Startup Week and hosted downtown. No 2027 dates confirmed. [Colorado Startup Week](https://www.costartupweek.com/)
 
-### Detroit, MI
+#### Detroit, MI
 
 2 upcoming listings and 3 sources read.
 
@@ -188,7 +253,7 @@ Additional sources reviewed
 
 - Exact Detroit TechTown venue Jan 30, youth workshop. Preserve eligibility if manually using this listing. [Black Boys Code Detroit: Artificial Intelligence Unleashed](https://www.eventbrite.ca/e/black-boys-code-detroit-artificial-intelligence-unleashed-tickets-2007171632384)
 
-### Fort Worth, TX
+#### Fort Worth, TX
 
 1 upcoming listing and 3 sources read.
 
@@ -209,7 +274,7 @@ Additional sources reviewed
 - Parser confirms Jan 14 at the same Fort Worth campus pop-up. Public attendee scope unconfirmed. [TCU AI Allowed or Not](https://calendar.tcu.edu/event/ai-expectations-clear-S27)
 - The regional title says Dallas, but the organizer registration address is in Fort Worth. General tech-focused format. Include only if adjacent technology networking is in scope. [Unplugged: Dallas Tech Edition](https://www.eventbrite.com/e/unplugged-dallas-tech-edition-tickets-2006055877130)
 
-### Houston, TX
+#### Houston, TX
 
 5 upcoming listings and 4 sources read.
 
@@ -230,7 +295,7 @@ Additional sources reviewed
 
 - Official local ecosystem calendar with structured addresses and past AI events. Broad descriptions can also trigger AI keyword matches, so spot-check classification before enabling. [Ion District](https://iondistrict.com/events/)
 
-### Indianapolis, IN
+#### Indianapolis, IN
 
 2 upcoming listings and 3 sources read.
 
@@ -249,7 +314,7 @@ Additional sources reviewed
 
 - Official Indiana ecosystem calendar, statewide scope. Resolved URL /tech-events/ has no Event JSON-LD. Filter topic and exact location before ingesting. [TechPoint Tech Events](https://techpoint.org/events/)
 
-### Jacksonville, FL
+#### Jacksonville, FL
 
 1 upcoming listing and 3 sources read.
 
@@ -267,7 +332,7 @@ Additional sources reviewed
 
 - Official group Dallas-style generic /jacksonville-ai really is Jacksonville AI Agent Academy. Past local community event history is visible. The dedicated upcoming page has zero confirmed future events. Check group links or future direct Meetup pages later. [Jacksonville AI Agent Academy](https://www.meetup.com/jacksonville-ai/events/)
 
-### Las Vegas, NV
+#### Las Vegas, NV
 
 6 upcoming listings and 5 sources read.
 
@@ -290,7 +355,7 @@ Additional sources reviewed
 - Official 2026 replay page announces 2027 dates but does not attach a 2027 Las Vegas venue to those dates. Wait for official location before publishing. [AWS re:Invent 2027](https://aws.amazon.com/events/reinvent/)
 - Official redirect is the 2027 Google Cloud Next Vegas registration flow, but page exceeds current 3 MB limit and visible HTML did not supply event dates. Seek a smaller first-party date announcement. [Google Cloud Next 2027](https://cloud.withgoogle.com/next/)
 
-### Los Angeles, CA
+#### Los Angeles, CA
 
 3 upcoming listings and 2 sources read.
 
@@ -310,7 +375,7 @@ Additional sources reviewed
 - The Jan 6 Policy Meetup appears in the same host’s Luma feed. Jan 30 AI and the Human Advantage and Feb 10 policy forum are both in Santa Monica. [AI LA official calendar](https://www.joinai.la/events)
 - Broad LA region includes Santa Monica, so use AI topic filtering and retain actual city attribution. No relevant city-proper output from the original crawl. [Luma Los Angeles](https://luma.com/la)
 
-### Miami, FL
+#### Miami, FL
 
 6 upcoming listings and 9 sources read.
 
@@ -336,7 +401,7 @@ Monitored sources
 - Organizer listing. 1 upcoming record. [AI Builders × Base44 Buildathon](https://www.eventbrite.nl/e/ai-builders-x-base44-buildathon-jan-14-tickets-2004954176915)
 - Organizer listing. 1 upcoming record. [AI Builders Miami February](https://www.eventbrite.nl/e/ai-builders-miami-feb-18-tickets-2004954226062)
 
-### Minneapolis, MN
+#### Minneapolis, MN
 
 14 upcoming listings and 3 sources read.
 
@@ -356,7 +421,7 @@ Additional sources reviewed
 
 - Organizer metadata places May 20 at Minneapolis city level. Exact building unpublished. Consider city-level listing only after reconciling multi-day schedule visible on organizer page. [TECHSPO Twin Cities](https://www.eventbrite.com/e/techspo-twin-cities-2027-technology-expo-minneapolis-ai-saas-martech-tickets-2002188161689)
 
-### Nashville, TN
+#### Nashville, TN
 
 1 upcoming listing and 2 sources read.
 
@@ -374,7 +439,7 @@ Additional sources reviewed
 - Official event hub uses an external embedded calendar. Linked member calendar responded HTTP 403 to crawler. Official top-level page exposes no current importable Event. No date invented. [Greater Nashville Technology Council](https://technologycouncil.com/events/)
 - Active dates and official ticket links visible. Sample upcoming listings concern general business networking. Filter topical detail links before considering import. [Nashville Entrepreneur Center Events](https://ec.co/events/)
 
-### New Orleans, LA
+#### New Orleans, LA
 
 0 upcoming listings and 1 source read.
 
@@ -387,7 +452,7 @@ Additional sources reviewed
 - First-party event week dates and summit ticket JSON-LD corroborate. Luma encodes venue name as the string address, so parser cannot confirm city using that field as delivered. 2027 AI sessions not yet verified from first-party agenda. Track for AI-specific listing without passing all entrepreneurship as AI. [New Orleans Entrepreneur Week](https://www.noew.org/)
 - Active AI hub but no public structured upcoming event URLs from this page. Good institution source to monitor after dedicated recurring program is announced. [Artificial Intelligence at Tulane University](https://ai.tulane.edu/)
 
-### New York, NY
+#### New York, NY
 
 5 upcoming listings and 3 sources read.
 
@@ -403,7 +468,7 @@ Monitored sources
 - Verified organizer date. 1 upcoming record. [The AI Summit New York 2027](https://newyork.theaisummit.com/)
 - Calendar. 2 upcoming records. [Luma New York](https://luma.com/nyc)
 
-### Philadelphia, PA
+#### Philadelphia, PA
 
 2 upcoming listings and 3 sources read.
 
@@ -423,7 +488,7 @@ Additional sources reviewed
 - Calendar has one confirmed event, Axiomatic AI on Mar 2 at 2 PM EST. Same-origin detail parses. Machine-readable official alternative: https://events.engineering.upenn.edu/wp-json/tribe/events/v1/events/?tags=ai or https://events.engineering.upenn.edu/calendar/tag/ai/list/?ical=1. [Penn Engineering AI Events](https://events.engineering.upenn.edu/calendar/tag/ai/list/)
 - Visible organizer hero heading is May 3–8, 2027. Stale meta description still says May 4–8, 2026. No 2027 AI-specific sessions verified yet. [Philly Tech Week](https://www.phillytechweek.com/)
 
-### Phoenix, AZ
+#### Phoenix, AZ
 
 3 upcoming listings and 3 sources read.
 
@@ -444,7 +509,7 @@ Additional sources reviewed
 - Last listed Dec 18 event covered AI light shows with Gemini. No upcoming at time of crawl. Some event venues are outside city proper. [GDG Phoenix](https://gdg.community.dev/gdg-phoenix/)
 - First-party statewide calendar. Phoenix Jan 20 mixer broadly tech, Feb 25 Smart City + Digital Transformation is at ASU SkySong in Scottsdale, not Phoenix proper. [Arizona Technology Council](https://www.aztechcouncil.org/events/)
 
-### Pittsburgh, PA
+#### Pittsburgh, PA
 
 1 upcoming listing and 2 sources read.
 
@@ -462,7 +527,7 @@ Additional sources reviewed
 - Official first-party business/technology calendar with no Event JSON-LD. Narrow to AI or developer topics and exact Pittsburgh venues. [Pittsburgh Technology Council](https://www.pghtech.org/events)
 - Official event homepage displays September 17–18, 2026, with future edition unannounced. [AI Horizons Pittsburgh](https://aihorizonspgh.com/)
 
-### Portland, OR
+#### Portland, OR
 
 2 upcoming listings and 3 sources read.
 
@@ -483,7 +548,7 @@ Additional sources reviewed
 - Active 2027 listings, statewide rather than Portland-only. Webflow HTML date markup but zero Event JSON-LD on list. Only use for leads or an AI-filtered, location-verified adapter. [Technology Association of Oregon](https://www.techoregon.org/events)
 - Organizer page still advertises its Portland Oct 12–14, 2026 edition. [Pacific Northwest Software Quality Conference](https://pnsqc.org/)
 
-### Raleigh, NC
+#### Raleigh, NC
 
 2 upcoming listings and 3 sources read.
 
@@ -502,7 +567,7 @@ Additional sources reviewed
 
 - Official hub active. /events/ returned 403. Main page links to Localist campus events but no dedicated current date/location verified as AI. Search AI-tagged calendar or upcoming detail pages with exact Raleigh venue. [NC State AI Hub](https://ai.ncsu.edu/)
 
-### Salt Lake City, UT
+#### Salt Lake City, UT
 
 1 upcoming listing and 2 sources read.
 
@@ -521,7 +586,7 @@ Additional sources reviewed
 - Latest AI event Dec 15, 2026. Upcoming section explicitly empty. [GDG Salt Lake City](https://gdg.community.dev/gdg-salt-lake-city/)
 - Official WordPress calendar. Event detail adapter and topic filter would be needed. [University of Utah Kahlert School of Computing](https://www.cs.utah.edu/calendar/)
 
-### San Antonio, TX
+#### San Antonio, TX
 
 2 upcoming listings and 3 sources read.
 
@@ -540,7 +605,7 @@ Additional sources reviewed
 
 - Official organizer path redirects to luma.com/geekdom with no current Event JSON-LD. San Antonio startup community, broad topic. [Geekdom](https://geekdom.com/events/)
 
-### San Diego, CA
+#### San Diego, CA
 
 5 upcoming listings and 5 sources read.
 
@@ -563,7 +628,7 @@ Additional sources reviewed
 - Official events calendar has only past events through September 2026 today. Campus mailing addresses use La Jolla, a district of San Diego, requiring alias support where relevant. [UC San Diego Halıcıoğlu Data Science Institute](https://datascience.ucsd.edu/events/)
 - Established organizer. 2026 page links its Eventship schedule. No 2027 edition confirmed here. [San Diego Startup Week](https://startupsd.org/san-diego-startup-week/)
 
-### San Francisco, CA
+#### San Francisco, CA
 
 12 upcoming listings and 6 sources read.
 
@@ -582,7 +647,7 @@ Monitored sources
 - Calendar. 5 upcoming records. [Luma San Francisco](https://luma.com/sf)
 - Calendar. 1 upcoming record. [Mission Robotics](https://luma.com/mission-robotics)
 
-### San Jose, CA
+#### San Jose, CA
 
 4 upcoming listings and 3 sources read.
 
@@ -602,7 +667,7 @@ Additional sources reviewed
 
 - Co-located DeveloperWeek and AI DevWorld run Feb 9–11 at Santa Clara Convention Center. Santa Clara is a separate city, not San Jose. [AI DevWorld / DeveloperWeek](https://aidevworld.com/)
 
-### Seattle, WA
+#### Seattle, WA
 
 7 upcoming listings and 7 sources read.
 
@@ -622,7 +687,7 @@ Monitored sources
 - Calendar. 1 upcoming record. [Frontier Creatives](https://luma.com/FrontierCreatives)
 - Calendar. 1 upcoming record. [GeekWire Events](https://luma.com/geekwire)
 
-### Washington, DC
+#### Washington, DC
 
 3 upcoming listings and 4 sources read.
 
@@ -644,7 +709,7 @@ Additional sources reviewed
 - Current official homepage remains 2026. Earlier Eventbrite tours observed, no verified 2027 dates. [DC Startup & Tech Week](https://www.dcstw.com/)
 - Current first-party event body and title still 2026. No verified 2027 date. [AWS Summit Washington, DC](https://aws.amazon.com/events/summits/washington-dc/)
 
-## Online and cross-city sources
+### Online and cross-city sources
 
 1 upcoming online listing. Cross-city organizer listings appear under their verified event location.
 

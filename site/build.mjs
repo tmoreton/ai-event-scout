@@ -1,5 +1,6 @@
 import { access, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { currentWeek, makeCalendar, occursInWeek } from './calendar.mjs';
 import { renderPage } from './view.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -72,6 +73,7 @@ function validateSnapshot(snapshot, citiesBySlug) {
         (event.city === null ? event.format !== 'online' : !citiesBySlug.has(event.city)) ||
         (event.description != null && typeof event.description !== 'string') ||
         [event.startDate, event.endDate, event.previousDate].some(date => date != null && !isDateOnly(date)) ||
+        (event.startDate && event.endDate && event.endDate < event.startDate) ||
         (event.previousStart != null && !isTimestamp(event.previousStart)) ||
         (event.end != null && (!isTimestamp(event.end) || Date.parse(event.end) < Date.parse(event.start)))) {
       throw new Error(`Invalid fields for snapshot event ${event.id}`);
@@ -121,11 +123,13 @@ const siteUrl = readSiteUrl();
 const snapshot = await readSnapshot();
 validateSnapshot(snapshot, citiesBySlug);
 const ongoing = event => Date.parse(event.end || event.start) >= now.getTime();
-const upcoming = snapshot.events.filter(event => ongoing(event) && activeStatuses.has(event.status));
+const listed = event => ongoing(event) && activeStatuses.has(event.status);
+const upcoming = snapshot.events.filter(listed);
 upcoming.sort((first, second) => Date.parse(first.start) - Date.parse(second.start) || first.title.localeCompare(second.title));
 
 const assets = [
-  'styles.css', 'client.js', 'fonts/scout-pixel.woff', 'fonts/OFL-Bitcount.txt',
+  'styles.css', 'client.js', 'favicon.ico', 'favicon-32.png', 'apple-touch-icon.png',
+  'fonts/scout-pixel.woff', 'fonts/OFL-Bitcount.txt',
   ...cities.map(city => `cities/${city.slug}.png`),
 ];
 await Promise.all(assets.map(file => access(new URL(file, import.meta.url))));
@@ -135,13 +139,14 @@ await mkdir(join(output, 'fonts'), { recursive: true });
 
 const sitemap = [];
 
-async function writePage(route, { title, description, kind, events = [], city = null, event = null, indexable = true }) {
+async function writePage(route, { title, description, kind, events = [], city = null, event = null, week = null, indexable = true }) {
   const canonical = siteUrl && kind !== '404' ? new URL(route, siteUrl).href : null;
   const file = route.endsWith('.html') ? join(output, route) : join(output, route, 'index.html');
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, renderPage({
     base: siteUrl?.pathname || '/', title, description, kind, canonical,
-    robots: indexable ? null : 'noindex, follow', city, cities, event, events, now,
+    robots: indexable ? null : 'noindex, follow', city, cities, event, events, now, week,
+    calendar: event && listed(event),
     updatedAt: snapshot.generatedAt,
     jsonLd: event && ongoing(event) ? eventMarkup(event, canonical) : null,
   }));
@@ -152,6 +157,14 @@ await writePage('', {
   kind: 'home', events: upcoming,
   title: 'Upcoming AI Events, Meetups & Hackathons | AI Event Scout',
   description: `Find upcoming AI meetups, workshops, hackathons, and conferences across ${cities.length} U.S. cities. Check dates and follow official registration links.`,
+});
+
+const week = currentWeek(now);
+const thisWeek = upcoming.filter(event => occursInWeek(event, citiesBySlug.get(event.city)?.timeZone ?? 'UTC', week));
+await writePage('this-week/', {
+  kind: 'week', events: thisWeek, week,
+  title: 'AI Events This Week | AI Event Scout',
+  description: 'Find upcoming AI meetups, workshops, hackathons, and conferences this week in U.S. cities and online.',
 });
 
 const online = upcoming.filter(event => event.format === 'online' || event.format === 'hybrid');
@@ -172,12 +185,15 @@ for (const city of cities) {
 
 for (const event of snapshot.events) {
   const city = citiesBySlug.get(event.city) || null;
-  const location = event.format === 'online' ? 'online' : `in ${city.name}, ${city.state}`;
+  const locality = event.address?.addressLocality ?? city?.name;
+  const region = event.address?.addressRegion ?? city?.state;
+  const location = event.format === 'online' ? 'online' : `in ${locality}, ${region}`;
   await writePage(`events/${event.id}/`, {
     kind: 'event', event, city, indexable: ongoing(event),
     title: `${event.title} | AI Event Scout`,
     description: `Event details for ${event.title} ${location}. See the date, current status, organizer, and official event link.`,
   });
+  if (listed(event)) await writeFile(join(output, 'events', event.id, 'event.ics'), makeCalendar(event, city));
 }
 
 await writePage('404.html', {

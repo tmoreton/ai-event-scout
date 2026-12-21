@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '37 * * * *'
+    - cron: '37 0-5,7-23 * * *'
+    - cron: '37 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ github.event_name != 'schedule' || vars.EVENT_API_URL != '' }}
+    if: ${{ github.event_name != 'schedule' || vars.EVENT_API_URL != '' || github.event.schedule == '37 6 * * *' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

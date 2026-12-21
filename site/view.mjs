@@ -35,7 +35,7 @@ function cityImageUrl(base, slug) {
 }
 
 function brand(base) {
-  return `<a class="brand" href="${escapeHtml(base)}"><span class="brand-mark" aria-hidden="true"><i></i></span><span>AI Event Scout</span></a>`;
+  return `<a class="brand" href="${escapeHtml(base)}"><img class="brand-mark" src="${escapeHtml(base)}favicon-32.png" width="32" height="32" alt=""><span>AI Event Scout</span></a>`;
 }
 
 function header(base, kind) {
@@ -45,6 +45,7 @@ function header(base, kind) {
     ${brand(base)}
     <nav class="nav" aria-label="Main navigation">
       <a href="${escapeHtml(base)}#events"${kind === "home" ? ' aria-current="page"' : ""}>Events</a>
+      <a href="${escapeHtml(base)}this-week/"${kind === "week" ? ' aria-current="page"' : ""}>This Week</a>
       <a href="${escapeHtml(base)}online/"${kind === "online" ? ' aria-current="page"' : ""}>Online</a>
       <a href="${escapeHtml(base)}#cities"${kind === "city" ? ' aria-current="page"' : ""}>Cities</a>
     </nav>
@@ -127,15 +128,23 @@ function statusBadge(event, now) {
 
 function eventPlace(event, city) {
   if (event.format === "online") return "Online";
-  const cityLine = city ? `${city.name}, ${city.state}` : "";
+  const locality = event.address?.addressLocality ?? city?.name;
+  const region = event.address?.addressRegion ?? city?.state;
+  const cityLine = [locality, region].filter(Boolean).join(", ");
   return [...new Set([event.venue, cityLine].filter(Boolean))].join(" · ") || "See organizer";
+}
+
+function calendarLink(event, base, inList = false) {
+  const label = inList ? `<span class="sr-only"> for ${escapeHtml(event.title)}</span>` : "";
+  return `<a class="text-link calendar-link" href="${escapeHtml(base)}events/${escapeHtml(event.id)}/event.ics" download="ai-event-scout-${escapeHtml(event.id)}.ics">Add to calendar${label}</a>`;
 }
 
 function eventCard(event, cities, base, now) {
   const city = cities.find(({ slug }) => slug === event.city);
   const zone = city?.timeZone ?? "UTC";
   const href = `${base}events/${event.id}/`;
-  const searchValue = [event.title, event.organizer, event.category, formats[event.format], event.venue, city?.name, city?.state]
+  const searchValue = [event.title, event.organizer, event.category, formats[event.format], event.venue,
+    event.address?.addressLocality, event.address?.addressRegion, city?.name, city?.state]
     .filter(Boolean).join(" ");
   const place = eventPlace(event, city);
   const dateLabel = event.status === "postponed" ? "Original date " : "";
@@ -144,7 +153,7 @@ function eventCard(event, cities, base, now) {
   const timing = !event.startDate ? dateMarkup(event.start, zone, timeOptions)
     : event.endDate && event.endDate !== event.startDate ? `Through ${dateMarkup(event.endDate, "UTC", { month: "short", day: "numeric" })}` : "";
 
-  return `<li class="event-card" data-event data-city="${escapeHtml(event.city ?? "online")}" data-format="${escapeHtml(event.format)}" data-search="${escapeHtml(searchValue)}">
+  return `<li class="event-card" data-event data-city="${escapeHtml(event.city ?? "online")}" data-format="${escapeHtml(event.format)}" data-free="${event.price === "Free"}" data-search="${escapeHtml(searchValue)}">
     <time class="event-date" datetime="${escapeHtml(calendarDate)}" aria-label="${escapeHtml(dateLabel + formatDate(calendarDate, calendarZone, dateOptions))}">
       <span>${formatDate(calendarDate, calendarZone, { month: "short" })}</span>
       <strong>${formatDate(calendarDate, calendarZone, { day: "numeric" })}</strong>
@@ -154,6 +163,7 @@ function eventCard(event, cities, base, now) {
       <h3><a href="${escapeHtml(href)}">${escapeHtml(event.title)}</a></h3>
       <p class="event-meta">${timing ? `${timing} <span aria-hidden="true">·</span> ` : ""}${escapeHtml(place)}</p>
       ${event.organizer ? `<p class="event-organizer">${escapeHtml(event.organizer)}</p>` : ""}
+      ${calendarLink(event, base, true)}
     </div>
     <div class="event-side">
       ${event.status === "scheduled" ? "" : statusBadge(event, now)}
@@ -182,16 +192,20 @@ function filters(events, cities, currentCity) {
       <select name="city"><option value="">All cities</option>${cityOptions}${eventCitySlugs.has(null) ? '<option value="online">Online</option>' : ""}</select></label>` : ""}
     ${involvedFormats.size > 1 ? `<label class="select-field"><span class="sr-only">Format</span>
       <select name="format"><option value="">All formats</option>${formatOptions}</select></label>` : ""}
+    <label class="select-field"><span class="sr-only">Price</span>
+      <select name="price"><option value="">All prices</option><option value="free">Free</option></select></label>
   </form>`;
 }
 
 function emptyState(city, base, kind) {
   const online = kind === "online";
+  const weekly = kind === "week";
+  const focused = city || online || weekly;
+  const place = city ? ` in the ${escapeHtml(city.name)} area` : "";
   return `<div class="empty-state">
     <span class="empty-icon" aria-hidden="true"><i></i></span>
-    <div><h3>No verified upcoming ${online ? "online " : ""}events${city ? ` in ${escapeHtml(city.name)}` : ""} yet</h3>
-    <p>${city || online ? "Browse all upcoming listings." : "Discover the cities we cover."}</p>
-    <a class="text-link" href="${escapeHtml(city || online ? `${base}#events` : "#cities")}">${city || online ? "See all events" : "Browse cities"} <span aria-hidden="true">↗</span></a></div>
+    <div><h3>No verified upcoming ${online ? "online " : ""}events${place}${weekly ? " this week" : " yet"}</h3>
+    <a class="text-link" href="${escapeHtml(focused ? `${base}#events` : "#cities")}">${focused ? "See all events" : "Browse cities"} <span aria-hidden="true">↗</span></a></div>
   </div>`;
 }
 
@@ -199,7 +213,10 @@ function eventBoard({ kind, events, cities, base, city, updatedAt, now }) {
   return `<section class="event-board" id="events" aria-labelledby="events-heading">
   <div class="section-heading">
     <h2 id="events-heading"><span class="section-icon" aria-hidden="true"></span>Upcoming events</h2>
-    ${updatedAt ? `<p>Updated ${dateMarkup(updatedAt, "UTC", refreshOptions)}</p>` : ""}
+    <div class="section-meta">
+      ${kind === "home" ? `<a class="text-link" href="${escapeHtml(base)}this-week/">This week <span aria-hidden="true">↗</span></a>` : ""}
+      ${updatedAt ? `<p>Updated ${dateMarkup(updatedAt, "UTC", refreshOptions)}</p>` : ""}
+    </div>
   </div>
   ${events.length ? `${filters(events, cities, city)}
     <p class="filter-count" data-filter-count aria-live="polite" hidden></p>
@@ -220,6 +237,7 @@ function boardLayout(props) {
 function cityPage(props) {
   const { city, base } = props;
   const place = city ? `${city.name}, ${city.state}` : "Online";
+  const cityHeading = city?.state === "DC" ? place : city?.name;
   return `<section class="city-hero${city ? " city-hero--illustrated" : ""}" aria-labelledby="city-heading">
     ${city ? `<figure class="city-visual"><img src="${escapeHtml(cityImageUrl(base, city.slug))}" alt="Pixel-art illustration of ${escapeHtml(city.name)}" width="320" height="188" fetchpriority="high"></figure>` : ""}
     <div class="wrap city-hero-inner">
@@ -227,8 +245,26 @@ function cityPage(props) {
         <a href="${escapeHtml(base)}">All events</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(place)}</span>
       </nav>
       <div class="city-intro">
-        <h1 id="city-heading">${city ? `AI events in <em>${escapeHtml(city.name)}</em>` : "<em>Online</em> AI events"}</h1>
-        <p>Upcoming meetups, workshops, hackathons, and conferences ${city ? `in ${escapeHtml(place)}` : "you can attend remotely"}.</p>
+        <h1 id="city-heading">${city ? `AI events in <em>${escapeHtml(cityHeading)}</em>` : "<em>Online</em> AI events"}</h1>
+        <p>Upcoming meetups, workshops, hackathons, and conferences ${city ? `in and around ${escapeHtml(place)}` : "you can attend remotely"}.</p>
+      </div>
+    </div>
+  </section>
+  ${boardLayout(props)}`;
+}
+
+function weekPage(props) {
+  const { base, week } = props;
+  const range = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })
+    .formatRange(new Date(week.start), new Date(week.end));
+  return `<section class="city-hero" aria-labelledby="week-heading">
+    <div class="wrap city-hero-inner">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="${escapeHtml(base)}">All events</a><span aria-hidden="true">/</span><span aria-current="page">This Week</span>
+      </nav>
+      <div class="city-intro">
+        <h1 id="week-heading">AI events <em>this week</em></h1>
+        <p>${escapeHtml(range)}</p>
       </div>
     </div>
   </section>
@@ -258,7 +294,7 @@ function eventWhere(event, city) {
   return [...lines].map(escapeHtml).join("<br>") || "See organizer";
 }
 
-function eventDetail({ event, cities, base, now }) {
+function eventDetail({ event, cities, base, now, calendar }) {
   const city = cities.find(({ slug }) => slug === event.city);
   const zone = city?.timeZone ?? "UTC";
   const source = externalUrl(event.url);
@@ -290,14 +326,15 @@ function eventDetail({ event, cities, base, now }) {
         <h2 id="registration-heading">Organizer's listing</h2>
         <p>${escapeHtml(sourceName)}</p>
         <a class="button" href="${escapeHtml(source)}" rel="noreferrer">${registrationOpen ? "Check registration" : "View official listing"} <span aria-hidden="true">↗</span></a>
+        ${calendar ? calendarLink(event, base) : ""}
       </aside>` : ""}
     </div>
   </article>`;
 }
 
-export function renderPage({ kind, base, title, description, canonical, robots, jsonLd, events = [], cities = [], city = null, event = null, updatedAt = null, now = new Date() }) {
+export function renderPage({ kind, base, title, description, canonical, robots, jsonLd, events = [], cities = [], city = null, event = null, updatedAt = null, now = new Date(), week = null, calendar = false }) {
   const sortedCities = cities.toSorted((first, second) => first.name.localeCompare(second.name));
-  const props = { kind, base, events, cities: sortedCities, city, event, updatedAt, now };
+  const props = { kind, base, events, cities: sortedCities, city, event, updatedAt, now, week, calendar };
   const shareCity = city ?? (kind === "home" ? cities.find(item => item.slug === "miami") : null);
   const shareImage = shareCity && canonical ? new URL(cityImageUrl(base, shareCity.slug), canonical).href : null;
   let content;
@@ -308,6 +345,9 @@ export function renderPage({ kind, base, title, description, canonical, robots, 
     case "city":
     case "online":
       content = cityPage(props);
+      break;
+    case "week":
+      content = weekPage(props);
       break;
     case "event":
       content = eventDetail(props);
@@ -330,9 +370,12 @@ export function renderPage({ kind, base, title, description, canonical, robots, 
   <meta property="og:site_name" content="AI Event Scout">
   <meta property="og:type" content="website">
   ${shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">` : ""}
+  <link rel="icon" type="image/x-icon" href="${escapeHtml(base)}favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="${escapeHtml(base)}favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="${escapeHtml(base)}apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  ${kind === "home" ? `<link rel="preload" href="${escapeHtml(base)}fonts/scout-pixel.woff" as="font" type="font/woff" crossorigin>` : ""}
+  ${(kind === "home" || kind === "city") ? `<link rel="preload" href="${escapeHtml(base)}fonts/scout-pixel.woff" as="font" type="font/woff" crossorigin>` : ""}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${escapeHtml(base)}styles.css">
   ${jsonLd ? `<script type="application/ld+json">${escapeJson(jsonLd)}</script>` : ""}

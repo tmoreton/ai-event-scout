@@ -17,27 +17,39 @@ function integer(name, fallback, min, max) {
 
 const workingDirectory = fileURLToPath(new URL(".", import.meta.url));
 const statePath = join(process.env.SCOUT_DATA_DIR || join(workingDirectory, ".state"), "snapshot.json");
+const seedPath = new URL("../data/snapshot.json", import.meta.url);
 const empty = { generatedAt: null, events: [] };
 const readJson = async path => JSON.parse(await readFile(path, "utf8"));
 
 async function readState() {
-  try {
-    const state = await readJson(statePath);
-    if (!state || !Array.isArray(state.events)) throw new Error("Invalid saved snapshot");
-    return state;
-  } catch (error) {
-    if (error.code === "ENOENT") return empty;
-    throw error;
+  for (const path of [statePath, seedPath]) {
+    try {
+      const state = await readJson(path);
+      if (!state || !Array.isArray(state.events)) throw new Error("Invalid snapshot");
+      return state;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
   }
+  return empty;
 }
 
-async function saveState(path, state) {
+async function saveState(path, state, mode = 0o644) {
   const temp = `${path}.${randomUUID()}.tmp`;
   try {
-    await writeFile(temp, `${JSON.stringify(state, null, 2)}\n`, { flag: "wx", mode: 0o644 });
+    await writeFile(temp, `${JSON.stringify(state, null, 2)}\n`, { flag: "wx", mode });
     await rename(temp, path);
   } finally {
     await rm(temp, { force: true });
+  }
+}
+
+async function readCooldowns(path) {
+  try {
+    return await readJson(path);
+  } catch (error) {
+    if (error.code !== "ENOENT") console.warn("[scout] Could not read origin cooldowns");
+    return {};
   }
 }
 
@@ -54,8 +66,16 @@ async function lockedRefresh(config) {
       console.info("[scout] A refresh already owns the state directory");
       return;
     }
-    const state = await readState();
-    const run = await runCrawl(state, config);
+    const cooldownPath = join(directory, "origin-cooldowns.json");
+    const [state, cooldowns] = await Promise.all([readState(), readCooldowns(cooldownPath)]);
+    let cooldownWrites = Promise.resolve();
+    const onCooldown = deadlines => {
+      // A restart can interrupt a crawl. Record the limit before attempting more work.
+      cooldownWrites = cooldownWrites.then(() => saveState(cooldownPath, deadlines, 0o600))
+        .catch(() => console.warn("[scout] Could not save origin cooldowns"));
+      return cooldownWrites;
+    };
+    const run = await runCrawl(state, { ...config, crawlerOptions: { cooldowns, onCooldown } });
     if (run.checked) await saveState(statePath, run.state);
     console.info(run.checked
       ? `[scout] ${run.state.events.length} events · ${run.calendarCount} sources · ${run.recheckCount} rechecks · ${run.candidates} search candidates`
@@ -81,6 +101,7 @@ for (const source of sources) {
   if (source.eventLinkPath) new RegExp(source.eventLinkPath);
   if (!eventUrl(source.url) || !source.name ||
       (source.format !== undefined && !Object.hasOwn(crawlFormats, source.format)) ||
+      (source.excludedEvents !== undefined && (!Array.isArray(source.excludedEvents) || source.excludedEvents.some(url => !eventUrl(url)))) ||
       (source.replaces && (!Array.isArray(source.replaces) || source.replaces.some(url => !eventUrl(url)) ||
         !source.confirmedEvent || source.eventLinkPath || (source.format && source.format !== "html"))) ||
       (source.city !== null && !cities.some(city => city.slug === source.city)) ||
@@ -110,7 +131,8 @@ const config = {
   concurrency: integer("SCOUT_CONCURRENCY", 4, 1, 16),
   intervalMinutes: integer("SCOUT_INTERVAL_MINUTES", 180, 1, 10_080),
   discoveryIntervalMinutes: integer("SCOUT_DISCOVERY_INTERVAL_MINUTES", 1440, 1, 10_080),
-  maxDiscoveryPages: integer("SCOUT_MAX_DISCOVERY_PAGES", 40, 1, 120),
+  lowCoverageQueries: integer("SCOUT_LOW_COVERAGE_QUERIES", 4, 0, 32),
+  maxDiscoveryPages: integer("SCOUT_MAX_DISCOVERY_PAGES", 80, 1, 120),
   maxRecheckPages: integer("SCOUT_MAX_RECHECK_PAGES", 24, 1, 120),
 };
 

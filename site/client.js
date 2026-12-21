@@ -16,12 +16,14 @@ if (filters) {
     const terms = searchTerms(search.value);
     const city = filters.elements.namedItem("city")?.value;
     const format = filters.elements.namedItem("format")?.value;
+    const freeOnly = filters.elements.namedItem("price").value === "free";
     let visible = 0;
 
     cards.forEach((card, index) => {
       const matches = terms.every((term) => names[index].includes(term))
         && (!city || card.dataset.city === city)
-        && (!format || card.dataset.format === format);
+        && (!format || card.dataset.format === format)
+        && (!freeOnly || card.dataset.free === "true");
       card.hidden = !matches;
       if (matches) visible++;
     });

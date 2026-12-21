@@ -67,6 +67,7 @@
     "slug": "dallas",
     "name": "Dallas",
     "state": "TX",
+    "metroLocalities": ["Farmers Branch", "Frisco", "Irving"],
     "rank": 9,
     "population": 1329491,
     "timeZone": "America/Chicago"
@@ -99,6 +100,7 @@
     "slug": "san-jose",
     "name": "San Jose",
     "state": "CA",
+    "metroLocalities": ["Santa Clara"],
     "rank": 13,
     "population": 989814,
     "timeZone": "America/Los_Angeles"
@@ -163,6 +165,7 @@
     "slug": "miami",
     "name": "Miami",
     "state": "FL",
+    "metroLocalities": ["Miami Beach"],
     "timeZone": "America/New_York"
   },
   {
@@ -175,6 +178,7 @@
     "slug": "boston",
     "name": "Boston",
     "state": "MA",
+    "metroLocalities": ["Cambridge"],
     "timeZone": "America/New_York"
   },
   {

@@ -9,6 +9,8 @@ const port = Number(process.env.PREVIEW_PORT || 4173);
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
+  '.ics': 'text/calendar; charset=utf-8',
+  '.ico': 'image/x-icon',
   '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
   '.txt': 'text/plain; charset=utf-8',

@@ -190,10 +190,10 @@
     "url": "https://paperclub.aitinkerers.org/"
   },
   {
-    "city": "miami",
-    "name": "AI Engineer Miami editions",
+    "city": "san-francisco",
+    "name": "AI Engineer World’s Fair editions",
     "url": "https://ai.engineer/",
-    "eventLinkPath": "^/miami/20\\d{2}/?$",
+    "eventLinkPath": "^/worldsfair/20\\d{2}/?$",
     "category": "Conference"
   },
   {
@@ -201,6 +201,35 @@
     "name": "React Miami",
     "url": "https://www.reactmiami.com/",
     "category": "Conference"
+  },
+  {
+    "city": "miami",
+    "name": "eMerge Americas Conference + Expo 2027",
+    "url": "https://emergeamericas.com/conference-expo/frequently-asked-questions/",
+    "category": "Conference",
+    "expiresAt": "2027-03-05T05:00:00.000Z",
+    "replaces": [
+      "https://emergeamericas.com/",
+      "https://emergeamericas.com/register/",
+      "https://refreshmiami.com/event/emerge-americas/"
+    ],
+    "confirmedEvent": {
+      "startDate": "2027-03-03",
+      "endDate": "2027-03-04",
+      "evidence": [
+        "March 3–4, 2027",
+        "Miami Beach Convention Center",
+        "1901 Convention Center Drive, Miami Beach, FL"
+      ],
+      "address": {
+        "streetAddress": "1901 Convention Center Drive",
+        "addressLocality": "Miami Beach",
+        "addressRegion": "FL"
+      },
+      "venue": "Miami Beach Convention Center",
+      "organizer": "eMerge Americas",
+      "description": "Main eMerge Americas conference and expo, with AI and deep tech among its focus areas. March 2 programming and badge pickup precede the main conference."
+    }
   },
   {
     "city": "miami",
@@ -243,13 +272,6 @@
     "expiresAt": "2027-03-22T22:00:00.000Z",
     "category": "Workshop",
     "occurrenceLink": true
-  },
-  {
-    "city": "san-francisco",
-    "name": "AI Engineer World’s Fair editions",
-    "url": "https://ai.engineer/",
-    "eventLinkPath": "^/worldsfair/20\\d{2}/?$",
-    "category": "Conference"
   },
   {
     "category": "Conference",
@@ -907,6 +929,674 @@
         "Fort Worth, TX",
         "Register for the Program"
       ]
+    }
+  },
+  {
+    "city": "charlotte",
+    "name": "UNC Charlotte AI Summit for Smarter Learning 2027",
+    "url": "https://teaching.charlotte.edu/2027-ai-summit-for-smarter-learning/",
+    "category": "Conference",
+    "expiresAt": "2027-05-13T02:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-05-12T08:00:00-04:00",
+      "endDate": "2027-05-12T17:00:00-04:00",
+      "evidence": [
+        "Wednesday, May 12, 2027",
+        "Dubois Center",
+        "320 E 9th St"
+      ],
+      "address": "320 E 9th St, Charlotte, NC 28202",
+      "venue": "The Dubois Center at UNC Charlotte Center City",
+      "organizer": "UNC Charlotte Center for Teaching and Learning",
+      "description": "Full-day summit on AI in teaching and learning, with hands-on examples, presentations, and structured discussion. Open to UNC Charlotte faculty, staff, students, regional partners, and industry members."
+    }
+  },
+  {
+    "city": "new-orleans",
+    "name": "AI & Your Agency New Orleans",
+    "url": "https://thebureau.community/ai-your-agency-new-orleans",
+    "category": "Conference",
+    "expiresAt": "2027-03-25T12:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-24",
+      "evidence": [
+        "Monday, March 22 - Tuesday, March 23, 2027",
+        "March 24, 2027",
+        "601 Poydras Street"
+      ],
+      "address": "601 Poydras Street, New Orleans, LA 70130",
+      "venue": "The Conference Centre on 11, Pan American Life Center",
+      "organizer": "The Bureau",
+      "description": "AI conference focused on practical applications for agencies. March 22–23 is the main conference, with an optional workshop day March 24."
+    }
+  },
+  {
+    "city": "fort-worth",
+    "name": "AI Profit Con 2027",
+    "url": "https://aiprofitcon.com/",
+    "category": "Conference",
+    "expiresAt": "2027-10-22T12:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-10-19",
+      "endDate": "2027-10-21",
+      "evidence": [
+        "October 19-21, 2027",
+        "Golf Club at Champions Circle in Fort Worth"
+      ],
+      "address": {
+        "addressLocality": "Fort Worth",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "venue": "Dallas/Fort Worth Marriott Hotel & Golf Club at Champions Circle",
+      "organizer": "AI Profit Con",
+      "description": "Three-day conference about practical AI adoption for entrepreneurs and business owners."
+    }
+  },
+  {
+    "city": "jacksonville",
+    "name": "AI Connect Jax",
+    "url": "https://www.meetup.com/aiconnect/events/ical/",
+    "format": "ical"
+  },
+  {
+    "city": "nashville",
+    "name": "DataTune Conference",
+    "url": "https://datatuneconf.com/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "detroit",
+    "name": "Google Developer Group Detroit",
+    "url": "https://gdg.community.dev/gdg-detroit/",
+    "eventLinkPath": "^/events/details/google-gdg-detroit-presents-[a-z0-9-]+(?:/cohost-gdg-detroit)?/?$",
+    "requireAiTopic": true
+  },
+  {
+    "city": "philadelphia",
+    "name": "AI Philly",
+    "url": "https://www.meetup.com/ai-philly/events/ical/",
+    "format": "ical"
+  },
+  {
+    "city": "salt-lake-city",
+    "name": "Luma Salt Lake City AI",
+    "url": "https://luma.com/discover/salt-lake-city/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "salt-lake-city",
+    "name": "EDGE OF AI: Quantum Conversations",
+    "url": "https://www.eventbrite.com/e/edge-of-ai-quantum-conversations-registration-2003315617941",
+    "expiresAt": "2027-01-21T18:00:00.000Z"
+  },
+  {
+    "city": "salt-lake-city",
+    "name": "Robotics & AI Bootcamp Season 4",
+    "url": "https://www.eventbrite.com/e/robotics-ai-bootcamp-season-4-tickets-2006052627410",
+    "expiresAt": "2027-04-13T22:00:00.000Z"
+  },
+  {
+    "city": "indianapolis",
+    "name": "The State of the User 2027",
+    "url": "https://www.eventbrite.com/e/the-state-of-the-user-2027-will-people-use-what-ai-helps-you-build-tickets-2005979184741",
+    "expiresAt": "2027-02-09T23:30:00.000Z"
+  },
+  {
+    "city": "detroit",
+    "name": "Detroit Public Library: Good-bye AI",
+    "url": "https://www.eventbrite.com/e/good-bye-ai-tickets-2004325683073",
+    "expiresAt": "2027-02-22T21:00:00.000Z"
+  },
+  {
+    "city": "san-antonio",
+    "name": "AI x Odoo Academy San Antonio",
+    "url": "https://www.eventbrite.com/e/ai-x-odoo-academy-san-antonio-tx-tickets-2007019426131",
+    "expiresAt": "2027-01-29T22:00:00.000Z"
+  },
+  {
+    "city": "philadelphia",
+    "name": "What’s Education For in the Age of AI?",
+    "url": "https://www.eventbrite.com/e/whats-education-for-in-the-age-of-ai-tickets-2005419166712",
+    "expiresAt": "2027-01-20T01:00:00.000Z"
+  },
+  {
+    "city": "dallas",
+    "name": "Luma Dallas AI",
+    "url": "https://luma.com/discover/dallas/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "boston",
+    "name": "Luma AI Events in Boston",
+    "url": "https://luma.com/discover/boston/ai",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/odscai-7la9",
+      "https://luma.com/mzq2sleg"
+    ]
+  },
+  {
+    "city": "boston",
+    "name": "AI Safety Awareness Group Boston",
+    "url": "https://www.meetup.com/ai-safety-awareness-group-boston/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "boston",
+    "name": "ODSC AI for Work Summit",
+    "url": "https://www.eventbrite.com/e/ai-for-work-summit-odsc-ai-east-2027-tickets-2006917288635",
+    "requireAiTopic": true
+  },
+  {
+    "city": "portland",
+    "name": "AI Portland Meetup",
+    "url": "https://www.meetup.com/ai-portland/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "portland",
+    "name": "R Ladies PDX group",
+    "url": "https://www.meetup.com/rladies-pdx/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "los-angeles",
+    "name": "Luma Los Angeles AI",
+    "url": "https://luma.com/discover/la/ai",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/LADinnerJan",
+      "https://luma.com/qxv0f7p0"
+    ]
+  },
+  {
+    "city": "phoenix",
+    "name": "Ship AI Meetup",
+    "url": "https://www.meetup.com/shipai/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "phoenix",
+    "name": "Workuity AI Exchange Meetup",
+    "url": "https://www.meetup.com/phoenix-ai-for-business-workshops-networking-strategy/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "phoenix",
+    "name": "Arizona AI Hackathon",
+    "url": "https://www.meetup.com/shipai/events/317195212/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "denver",
+    "name": "AI Tinkerers Denver Boulder",
+    "url": "https://denver-boulder.aitinkerers.org/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "denver",
+    "name": "Denver AI Association",
+    "url": "https://www.meetup.com/denverai/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "washington-dc",
+    "name": "ODSC DC Data Science",
+    "url": "https://www.meetup.com/d-c-data-science-odsc/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "washington-dc",
+    "name": "Luma AI Events in DC",
+    "url": "https://luma.com/discover/dc/ai",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/gjri2l7n"
+    ]
+  },
+  {
+    "city": "new-york",
+    "name": "Luma NYC AI",
+    "url": "https://luma.com/discover/nyc/ai",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/spn5d3bh"
+    ]
+  },
+  {
+    "city": "chicago",
+    "name": "Luma Chicago AI Events",
+    "url": "https://luma.com/discover/chicago/ai",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/xifrocl9"
+    ]
+  },
+  {
+    "city": "washington-dc",
+    "category": "Conference",
+    "name": "Agentic AI Summit Washington D.C. 2027",
+    "url": "https://world.aiacceleratorinstitute.com/location/washington",
+    "expiresAt": "2027-01-29T05:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-01-28",
+      "evidence": [
+        "January 28, 2027",
+        "Convene Hamilton Square"
+      ],
+      "address": {
+        "addressLocality": "Washington",
+        "addressRegion": "DC",
+        "streetAddress": "600 14th Street Northwest"
+      },
+      "venue": "Convene Hamilton Square",
+      "organizer": "AI Accelerator Institute",
+      "description": "One-day summit for engineers and executives building production agentic AI systems."
+    }
+  },
+  {
+    "city": "los-angeles",
+    "category": "Conference",
+    "name": "AIAI Los Angeles: Generative and Agentic AI Summit 2027",
+    "url": "https://world.aiacceleratorinstitute.com/location/losangeles",
+    "expiresAt": "2027-08-26T07:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-08-25",
+      "evidence": [
+        "August 25, 2027",
+        "One pass unlocks both Generative & Agentic AI tracks."
+      ],
+      "address": {
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA"
+      },
+      "organizer": "AI Accelerator Institute",
+      "description": "One conference pass covers co-located engineering summits for generative AI and agentic AI."
+    }
+  },
+  {
+    "city": "denver",
+    "category": "Conference",
+    "name": "AI Engineering Summit Denver 2027",
+    "url": "https://www.testingmind.com/event/aiengineeringsummit-Denver/",
+    "expiresAt": "2027-04-15T06:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-04-14",
+      "evidence": [
+        "14 APR 2027",
+        "1400 Welton St, Denver, CO 80202"
+      ],
+      "address": {
+        "addressLocality": "Denver",
+        "addressRegion": "CO",
+        "streetAddress": "1400 Welton St",
+        "postalCode": "80202"
+      },
+      "venue": "Hilton Garden Inn Denver Downtown",
+      "organizer": "Testingmind",
+      "description": "One-day conference on engineering AI systems for production. Organizer lists early-bird passes and a Denver agenda."
+    }
+  },
+  {
+    "city": "san-jose",
+    "category": "Conference",
+    "name": "AI Infra Summit 10X 2027",
+    "url": "https://www.ai-infra-summit.com/",
+    "expiresAt": "2027-09-03T07:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-08-30",
+      "endDate": "2027-09-02",
+      "evidence": [
+        "Aug 30 - Sept 2, 2027",
+        "San Jose McEnery Convention Center"
+      ],
+      "address": {
+        "addressLocality": "San Jose",
+        "addressRegion": "CA"
+      },
+      "venue": "San Jose McEnery Convention Center",
+      "organizer": "Kisaco Research",
+      "description": "AI infrastructure conference at the San Jose McEnery Convention Center with talks on deployment, compute, and scaling."
+    }
+  },
+  {
+    "city": "washington-dc",
+    "category": "Conference",
+    "name": "US AI Congress 2027",
+    "url": "https://usaicongress.org/",
+    "expiresAt": "2027-03-26T04:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-03-24",
+      "endDate": "2027-03-25",
+      "evidence": [
+        "March 24 to 25, 2027",
+        "National Press Club",
+        "General Admission for both days"
+      ],
+      "address": {
+        "addressLocality": "Washington",
+        "addressRegion": "DC",
+        "streetAddress": "529 14th St NW"
+      },
+      "venue": "National Press Club",
+      "organizer": "Emerging Technology Alliance",
+      "description": "Public-ticketed national AI leadership summit with keynotes, roundtables and breakout sessions."
+    }
+  },
+  {
+    "city": "boston",
+    "category": "Conference",
+    "name": "AI & Data Transformation in Construction Summit Boston 2027",
+    "url": "https://www.amg-world.co.uk/ai-data-transformation-construction-boston/",
+    "expiresAt": "2027-09-29T04:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-09-28",
+      "evidence": [
+        "28 September 2027",
+        "Boston, MA, USA"
+      ],
+      "address": {
+        "addressLocality": "Boston",
+        "addressRegion": "MA"
+      },
+      "organizer": "AMG World",
+      "description": "AI and data transformation summit for construction teams in Boston. The organizer provides a registration link."
+    }
+  },
+  {
+    "city": "san-diego",
+    "name": "Luma San Diego AI Events",
+    "url": "https://luma.com/discover/sd/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "austin",
+    "name": "Luma Austin AI Events",
+    "url": "https://luma.com/discover/austin/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "houston",
+    "name": "Luma Houston AI Events",
+    "url": "https://luma.com/discover/houston/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "miami",
+    "name": "Luma Miami AI Events",
+    "url": "https://luma.com/discover/miami/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "seattle",
+    "name": "Luma Seattle AI Events",
+    "url": "https://luma.com/discover/seattle/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "minneapolis",
+    "name": "Luma Minneapolis AI Events",
+    "url": "https://luma.com/discover/minneapolis/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "san-diego",
+    "name": "MLcon San Diego",
+    "url": "https://mlconference.ai/san-diego/",
+    "category": "Conference"
+  },
+  {
+    "city": "san-diego",
+    "name": "DataHacks 2027",
+    "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-at-university-of-california-san-diego-united-states-presents-datahacks-2027/",
+    "category": "Hackathon",
+    "occurrenceLink": true,
+    "expiresAt": "2027-01-18T02:00:00.000Z"
+  },
+  {
+    "city": "columbus",
+    "name": "Columbus AI Week",
+    "url": "https://columbusaiweek.com/",
+    "category": "Conference"
+  },
+  {
+    "city": "houston",
+    "name": "Houston AI Club",
+    "url": "https://www.houstonaiclub.com/events",
+    "requireAiTopic": true
+  },
+  {
+    "city": "miami",
+    "name": "AI Business Implementation Lab | Miami",
+    "url": "https://www.eventbrite.com/e/ai-business-implementation-lab-miami-tickets-2006366068922",
+    "category": "Workshop",
+    "occurrenceLink": true,
+    "expiresAt": "2027-01-10T22:00:00.000Z"
+  },
+  {
+    "city": "las-vegas",
+    "name": "AI for Marketers Summit 2027",
+    "url": "https://artificialintelligencesummit.com/",
+    "category": "Conference",
+    "expiresAt": "2027-02-26T07:59:59.999Z",
+    "confirmedEvent": {
+      "startDate": "2027-02-23",
+      "endDate": "2027-02-25",
+      "evidence": [
+        "February 23-25, 2027",
+        "Rio Hotel & Casino"
+      ],
+      "venue": "Rio Hotel & Casino",
+      "address": {
+        "streetAddress": "3700 W Flamingo Rd",
+        "addressLocality": "Las Vegas",
+        "addressRegion": "NV",
+        "postalCode": "89103"
+      },
+      "description": "In-person summit on practical AI applications in marketing, including search, campaign planning, and brand strategy."
+    }
+  },
+  {
+    "city": "atlanta",
+    "name": "Dirty South AI",
+    "url": "https://www.meetup.com/atl-ai/"
+  },
+  {
+    "city": "atlanta",
+    "name": "Hacklytics 2027: Digital Bloom",
+    "url": "https://hacklytics.io/",
+    "category": "Hackathon",
+    "occurrenceLink": true,
+    "expiresAt": "2027-02-28T21:00:00.000Z"
+  },
+  {
+    "city": "seattle",
+    "name": "Seattle AI/ML Skills",
+    "url": "https://www.meetup.com/seattle-ai-ml-skills/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "seattle",
+    "name": "AI & Analytics over Ales Seattle Metro",
+    "url": "https://www.meetup.com/ai-analytics-over-ales/",
+    "eventLinkPath": "^/ai-analytics-over-ales/events/[0-9]+/?$",
+    "requireAiTopic": true
+  },
+  {
+    "city": "san-francisco",
+    "name": "Milo’s AI Meetups",
+    "url": "https://www.meetup.com/milos-ai-meetups/",
+    "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "AI Builders and Learners SF",
+    "url": "https://www.meetup.com/ai-builders-and-learners-sf/",
+    "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "Study Machine Learning",
+    "url": "https://www.meetup.com/study-machine-learning/",
+    "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "Lead With Tech AI workshops",
+    "url": "https://www.meetup.com/lead-with-tech-meetup-group/",
+    "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "Manifold AI Learning",
+    "url": "https://www.meetup.com/manifold-ai-learning-meetup-group/",
+    "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "AICamp",
+    "url": "https://luma.com/aicamp",
+    "requireAiTopic": true
+  },
+  {
+    "city": "las-vegas",
+    "name": "Luma Las Vegas AI Events",
+    "url": "https://luma.com/discover/las-vegas/ai",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/mj0qs3hg",
+      "https://luma.com/prem22sept",
+      "https://luma.com/bayarea-gmuj",
+      "https://luma.com/utxoco49",
+      "https://luma.com/6lkcdkmb"
+    ]
+  },
+  {
+    "city": "san-francisco",
+    "name": "Luma San Francisco AI Events",
+    "url": "https://luma.com/discover/sf/ai",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/l3hjobxa"
+    ]
+  },
+  {
+    "city": "miami",
+    "name": "Miami AI Security Engineers",
+    "url": "https://www.meetup.com/ai-security-engineers-miami/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "minneapolis",
+    "name": "University of Minnesota Code Freeze: AgenticSE",
+    "url": "https://www.meetup.com/university-of-minnesota-code-freeze-symposium/events/317569971/",
+    "category": "Conference",
+    "occurrenceLink": true,
+    "expiresAt": "2027-01-14T22:30:00.000Z"
+  },
+  {
+    "city": null,
+    "name": "Columbus AI Magnet Community",
+    "url": "https://www.meetup.com/columbus-social-media-enthusiasts/",
+    "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "Applied Machine Learning",
+    "url": "https://www.meetup.com/w-b-applied-machine-learning/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "charlotte",
+    "name": "Method Tech Talks Charlotte",
+    "url": "https://www.meetup.com/tech-talks-charlotte/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "minneapolis",
+    "name": "Wild AI",
+    "url": "https://www.meetup.com/wild-ai/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "new-orleans",
+    "name": "Infotech LIVE 2027 New Orleans",
+    "url": "https://www.infotech.com/events/new-orleans-live",
+    "category": "Conference",
+    "expiresAt": "2027-01-29T12:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-01-26",
+      "endDate": "2027-01-28",
+      "evidence": [
+        "January 26 - 28, 2027",
+        "Hyatt Regency, New Orleans, Louisiana, USA"
+      ],
+      "address": {
+        "addressLocality": "New Orleans",
+        "addressRegion": "LA",
+        "addressCountry": "US"
+      },
+      "venue": "Hyatt Regency New Orleans",
+      "organizer": "Info-Tech Research Group",
+      "description": "Technology leadership conference featuring AI strategy, data governance, and hands-on workshops."
+    }
+  },
+  {
+    "city": "dallas",
+    "name": "Dallas AI Meetup",
+    "url": "https://www.meetup.com/dal-ai/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "dallas",
+    "name": "Dallas Physical AI Workshop and Meetup",
+    "url": "https://luma.com/dallas-physical-ai-workshop-and-meetup-feb-2027",
+    "category": "Workshop",
+    "expiresAt": "2027-02-12T12:00:00.000Z"
+  },
+  {
+    "city": "dallas",
+    "name": "Intelligence Disrupt 2027",
+    "url": "https://intelligencedisrupt.com/ai-infrastructure-conference",
+    "category": "Conference",
+    "expiresAt": "2027-03-25T05:00:00.000Z"
+  },
+  {
+    "city": "san-jose",
+    "name": "AI DevWorld 2027",
+    "url": "https://aidevworld.com/",
+    "category": "Conference",
+    "expiresAt": "2027-02-12T08:00:00.000Z",
+    "occurrenceLink": true
+  },
+  {
+    "city": "charlotte",
+    "name": "CLT Startup House Jam VIII",
+    "url": "https://cltstartuphouse.com/",
+    "category": "Meetup",
+    "expiresAt": "2027-01-08T02:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-01-07T18:00:00-05:00",
+      "endDate": "2027-01-07T20:30:00-05:00",
+      "evidence": [
+        "House Jam VIII is Thursday, January 7, 2027",
+        "1717 Cleveland Avenue",
+        "AI builders"
+      ],
+      "address": "1717 Cleveland Avenue, Charlotte, NC 28203",
+      "venue": "CLT Startup House",
+      "organizer": "CLT Startup House",
+      "description": "Evening community gathering for Charlotte’s AI builders, founders, and people who want to meet other local builders."
     }
   }
 ]

@@ -89,12 +89,14 @@ function cityFor(address, cities, expectedCities) {
   const country = key(plain(address?.addressCountry?.name ?? address?.addressCountry));
   if (country && !["us", "usa", "united states", "united states of america"].includes(country)) return null;
   const region = key(plain(address?.addressRegion));
-  return cities.find(city => {
-    if (![key(city.name), ...(aliases[city.slug] ?? [])].includes(locality)) return false;
+  const candidates = cities.filter(city => {
     // A chapter URL confirms the state when the source provides only its city's name.
     const state = city.stateName ?? stateLabels[city.state] ?? city.state;
     return region ? region === key(city.state) || region === key(state) : expectedCities.includes(city.slug);
-  }) ?? null;
+  });
+  return candidates.find(city => key(city.name) === locality) ??
+    candidates.find(city => aliases[city.slug]?.includes(locality)) ??
+    (region ? candidates.find(city => city.metroLocalities?.some(name => key(name) === locality)) : null) ?? null;
 }
 
 const stateLabels = {
@@ -117,9 +119,11 @@ function eventPlace(raw, cities, source) {
     const rawAddress = postalAddress(location.address);
     const city = cityFor(rawAddress, cities, [source?.city, ...(source?.alsoCovers ?? [])]);
     if (!city) continue;
+    const streetAddress = plain(rawAddress.streetAddress);
+    if (/^https?:\/\//i.test(streetAddress ?? "")) continue;
     const address = Object.fromEntries(Object.entries({
-      streetAddress: plain(rawAddress.streetAddress),
-      addressLocality: city.name,
+      streetAddress,
+      addressLocality: plain(rawAddress.addressLocality),
       addressRegion: city.state,
       postalCode: plain(rawAddress.postalCode, 24),
       addressCountry: "US",
@@ -179,8 +183,9 @@ export function isAiTopic(value) {
 
 function normalize(raw, inheritedUrl, page, context) {
   const title = plain(raw.name);
+  if (!title || /\b(?:members[ -]only|invit(?:e|ation)[ -]only|private (?:dinner|event))\b|\(tentative\)/i.test(title)) return null;
   const place = eventPlace(raw, context.cities, context.source);
-  if (!title || !place) return null;
+  if (!place) return null;
   const startDate = dayOnly(raw.startDate);
   const endDate = dayOnly(raw.endDate);
   const previousDate = dayOnly(raw.previousStartDate);
@@ -189,6 +194,7 @@ function normalize(raw, inheritedUrl, page, context) {
   const end = (endDate || (startDate && !raw.endDate)) ? dayEnd(endDate || startDate, zone) : time(raw.endDate);
   if (!start || (raw.endDate && !end) || (end && end < start)) return null;
   if (Date.parse(end ?? start) < context.now - 30 * day || Date.parse(start) > context.now + 365 * day) return null;
+  if (Date.parse(start) < context.now - 30 * day && /\b(?:weekly|monthly|recurring)\b/i.test(title)) return null;
   if (context.source?.occurrenceLink && (page.url !== eventUrl(context.source.url) || Date.parse(end ?? start) - Date.parse(start) > 7 * day)) return null;
 
   const description = plain(raw.description, 440);
@@ -288,8 +294,20 @@ function streetKey(event) {
   return /^\d+\s/.test(street ?? "") ? key(street) : "";
 }
 
+function sameOnlineAgenda(first, second) {
+  return first.format === "online" && second.format === "online" && first.start === second.start &&
+    first.end && first.end === second.end && occurrenceTitle(first.title) === occurrenceTitle(second.title) &&
+    first.description?.length >= 120 && key(first.description) === key(second.description);
+}
+
 function sameOccurrence(first, second, cities) {
   if (first.city !== second.city || !sameStart(first, second, cities) || occurrenceTitle(first.title) !== occurrenceTitle(second.title)) return false;
+  if (sameOnlineAgenda(first, second)) return true;
+  const market = cities.find(city => city.slug === first.city);
+  const locality = key(first.address?.addressLocality);
+  const secondLocality = key(second.address?.addressLocality);
+  if (locality && secondLocality && locality !== secondLocality &&
+      market?.metroLocalities?.some(name => [locality, secondLocality].includes(key(name)))) return false;
   const organizer = key(first.organizer).replace(/ events$/, "");
   const sameOrganizer = organizer && organizer === key(second.organizer).replace(/ events$/, "");
   const venue = key(first.venue);
@@ -325,6 +343,10 @@ export function mergeEvents(previous, discovered, now, cities = []) {
     // Avoid allowing a secondary calendar's stale selected time to undo an explicit reschedule.
     if (old.status === "rescheduled" && old.previousStart === event.start && event.status === "scheduled") continue;
     const urls = [...new Set([...knownUrls(old), event.url])].slice(0, 6);
+    if (old.url !== event.url && sameOnlineAgenda(old, event)) {
+      merged[index] = { ...old, aliases: urls.slice(1) };
+      continue;
+    }
     if (old.url !== event.url && old.status === event.status && old.description && !event.description &&
         !(old.startDate && !event.startDate)) {
       merged[index] = { ...old, aliases: urls.slice(1) };
