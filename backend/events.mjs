@@ -103,7 +103,7 @@ function cityFor(address, cities, expectedCities) {
 const stateLabels = {
   AZ: "Arizona", CA: "California", CO: "Colorado", DC: "District of Columbia",
   FL: "Florida", GA: "Georgia", IL: "Illinois", IN: "Indiana", LA: "Louisiana",
-  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", NC: "North Carolina", NV: "Nevada",
+  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MO: "Missouri", NC: "North Carolina", NV: "Nevada",
   NY: "New York", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania",
   TN: "Tennessee", TX: "Texas", UT: "Utah", WA: "Washington",
 };

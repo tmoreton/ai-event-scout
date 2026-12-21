@@ -1,6 +1,6 @@
 # AI Event Scout
 
-AI Event Scout finds upcoming AI meetups, workshops, hackathons, and conferences across 32 U.S. cities and online. Coverage includes the 20 most populous incorporated places in the July 1, 2025 Census estimates plus 12 additional tech and conference hubs, including Miami, Boston, Atlanta, Washington, DC, and Las Vegas. [U.S. Census Bureau city population estimates](https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html)
+AI Event Scout finds upcoming AI meetups, workshops, hackathons, and conferences across 36 U.S. cities and online. Coverage includes the 20 most populous incorporated places in the July 1, 2025 Census estimates plus 16 additional tech and conference hubs, including Miami, Cincinnati, Kansas City, Sacramento, and St. Louis. [U.S. Census Bureau city population estimates](https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html)
 
 The public site is generated HTML. A separate Node.js service checks organizer pages, optionally discovers candidates through Brave and X, and publishes a read-only snapshot. GitHub Actions builds and deploys the site from that snapshot. Each city and event has a local page with visible dates and source links.
 
@@ -35,7 +35,7 @@ docker run --rm -p 127.0.0.1:8787:8787 -v ai-event-scout-data:/data ai-event-sco
 
 Keep discovery credentials in the backend host's environment. `BRAVE_SEARCH_API_KEY` enables web search across all configured cities. `X_BEARER_TOKEN` enables X recent search for a rotating set of cities. The organizer watchlist works without either key. [Brave Search API](https://api-dashboard.search.brave.com/documentation/services/web-search) · [X recent search](https://docs.x.com/x-api/posts/search/introduction)
 
-`backend/x-organizers.json` lists X accounts verified on organizer sites. The first daily X query also checks those accounts for announcements with event links. The default remains five queries across the 32 configured cities, with up to ten results per query.
+`backend/x-organizers.json` lists X accounts verified on organizer sites. The first daily X query also checks those accounts for announcements with event links. The default is five queries across the 36 configured cities, with up to ten results per query.
 
 The service checks calendars and events due for a recheck every three hours by default. Optional web and social discovery run once per day. Adjust these intervals with `SCOUT_INTERVAL_MINUTES` and `SCOUT_DISCOVERY_INTERVAL_MINUTES`. The Docker image stores its state under `/data`. For a direct Node deployment, set `SCOUT_DATA_DIR` to the persistent volume path and configure `HOST` and `PORT` for the host.
 

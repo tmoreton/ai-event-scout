@@ -1,5 +1,15 @@
 # AI Event Scout source audit
 
+## 36-city expansion
+
+Dec 21, 2026
+
+The expanded watchlist contains 240 sources, up from 187, with at least one new source covering each city. The public-source refresh and supplemental checks reached all 240 URLs. The board grew from 335 to 367 upcoming listings, including 314 in-person or hybrid events and 53 online-only events.
+
+- Cincinnati launched with two listings. Kansas City, Sacramento, and St. Louis each launched with one. The expanded Raleigh and Denver catchment areas found events in Durham and Boulder, respectively. Listings show the original venue city.
+- New sources include local AI and developer groups, campus feeds, and multi-city calendars. Fort Worth shares a new regional calendar with Dallas. Several recurring sources have yet to publish their next eligible events. [Global AI Dallas–Fort Worth calendar](https://www.meetup.com/amrobotics/events/ical/)
+- The final refresh excluded a course listed as 40 separate sessions, two members-only meetings, and an invite-only dinner. Source checks ran without Brave or X API requests.
+
 ## Metro coverage update
 
 The next live refresh checked all 187 watched sources and ran four supplemental city searches. After checking registration status and merging known copies, the board grew from 317 to 335 upcoming events. It now includes metro venues while showing their published municipality.

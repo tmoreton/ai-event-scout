@@ -1322,7 +1322,10 @@
     "city": "austin",
     "name": "Luma Austin AI Events",
     "url": "https://luma.com/discover/austin/ai",
-    "requireAiTopic": true
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/GILD33"
+    ]
   },
   {
     "city": "houston",
@@ -1598,5 +1601,378 @@
       "organizer": "CLT Startup House",
       "description": "Evening community gathering for Charlotte’s AI builders, founders, and people who want to meet other local builders."
     }
+  },
+  {
+    "city": "cincinnati",
+    "name": "AI Tinkerers Cincinnati",
+    "url": "https://cincinnati.aitinkerers.org/"
+  },
+  {
+    "city": "cincinnati",
+    "name": "Luma Cincinnati AI",
+    "url": "https://luma.com/discover/cincinnati/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "cincinnati",
+    "name": "University of Cincinnati AI Events",
+    "url": "https://ai.uc.edu/events",
+    "requireAiTopic": true
+  },
+  {
+    "city": "kansas-city",
+    "name": "AI Tinkerers Kansas City",
+    "url": "https://kansas-city.aitinkerers.org/"
+  },
+  {
+    "city": "kansas-city",
+    "name": "Kansas City AI Club Events",
+    "url": "https://www.kansascity.ai/ai-club-events",
+    "requireAiTopic": true
+  },
+  {
+    "city": "sacramento",
+    "name": "AI Tinkerers Sacramento",
+    "url": "https://sacramento.aitinkerers.org/"
+  },
+  {
+    "city": "sacramento",
+    "name": "Luma Sacramento AI",
+    "url": "https://luma.com/discover/sacramento/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "st-louis",
+    "name": "AI Tinkerers St. Louis",
+    "url": "https://st-louis.aitinkerers.org/"
+  },
+  {
+    "city": "st-louis",
+    "name": "WashU AI Events",
+    "url": "https://ai.washu.edu/events/",
+    "eventLinkPath": "^/calendar_event/[^/]+/?$",
+    "requireAiTopic": true
+  },
+  {
+    "city": "san-antonio",
+    "name": "DEVSA Events",
+    "url": "https://www.devsa.community/api/events/feed",
+    "format": "rss",
+    "requireAiTopic": true
+  },
+  {
+    "city": "raleigh",
+    "name": "Duke Health Data Science Poster Showcase",
+    "url": "https://aihealth.duke.edu/2027-poster-showcase-call-for-participation/",
+    "category": "Other",
+    "expiresAt": "2027-02-04T18:30:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-02-04T11:30:00-05:00",
+      "endDate": "2027-02-04T13:30:00-05:00",
+      "evidence": [
+        "Thursday, February 4, 2027 from 11:30 AM – 1:30 PM",
+        "Karsh Alumni and Visitors Center",
+        "free and open to the public"
+      ],
+      "address": {
+        "addressLocality": "Durham",
+        "addressRegion": "NC"
+      },
+      "venue": "Karsh Alumni and Visitors Center",
+      "organizer": "Duke AI Health",
+      "description": "Annual public poster showcase for health data science organized by Duke AI Health. Admission is free and advance registration is optional."
+    }
+  },
+  {
+    "city": "indianapolis",
+    "name": "AI Literacy in Any Class",
+    "url": "https://keepindianalearning.org/events/ai-literacy-in-any-class/",
+    "category": "Workshop",
+    "expiresAt": "2027-02-16T20:00:00.000Z",
+    "confirmedEvent": {
+      "startDate": "2027-02-16T09:00:00-05:00",
+      "endDate": "2027-02-16T15:00:00-05:00",
+      "evidence": [
+        "February 16, 2027",
+        "9:00 AM to 3:00 PM ET",
+        "3500 Depauw Blvd.",
+        "Indianapolis, IN 46268"
+      ],
+      "address": "3500 DePauw Blvd., Indianapolis, IN 46268",
+      "venue": "CIESC, Pyramid 3, Frontier Room",
+      "organizer": "Keep Indiana Learning",
+      "description": "A professional development workshop for educators on integrating AI literacy into classroom practice."
+    }
+  },
+  {
+    "city": "new-york",
+    "name": "NYC AI Developers Group",
+    "url": "https://www.meetup.com/aittg-nyc/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "boston",
+    "name": "Boston Generative AI Meetup",
+    "url": "https://www.meetup.com/boston-generative-ai-meetup/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "philadelphia",
+    "name": "Philly Data & AI",
+    "url": "https://www.meetup.com/philly-data-and-ai/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "philadelphia",
+    "name": "Luma Philadelphia AI Events",
+    "url": "https://luma.com/discover/philadelphia/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "washington-dc",
+    "name": "Generative AI DC",
+    "url": "https://www.meetup.com/genaidc/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "raleigh",
+    "name": "NC State Localist Public AI Events",
+    "url": "https://calendar.ncsu.edu/api/2/events?days=120&pp=100&search=artificial%20intelligence",
+    "format": "localist",
+    "excludedEvents": [
+      "https://calendar.ncsu.edu/event/computer-programming-with-python"
+    ]
+  },
+  {
+    "city": "raleigh",
+    "name": "Voxel51 Raleigh AI, ML and Computer Vision",
+    "url": "https://www.meetup.com/raleigh-ai-machine-learning-and-computer-vision-meetup/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "miami",
+    "name": "Miami AI Hub",
+    "url": "https://luma.com/miamiaihub",
+    "requireAiTopic": true
+  },
+  {
+    "city": "jacksonville",
+    "name": "Jax Tech Meetup",
+    "url": "https://www.meetup.com/jax-tech-meetup/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "atlanta",
+    "name": "Luma Atlanta AI Events",
+    "url": "https://luma.com/discover/atlanta/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "charlotte",
+    "name": "Charlotte Artificial Intelligence Meetup Group",
+    "url": "https://www.meetup.com/meetup-group-ufpdcpso/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "pittsburgh",
+    "name": "Data, Cloud and AI in Pittsburgh",
+    "url": "https://www.meetup.com/big-data-developers-in-pittsburgh/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "detroit",
+    "name": "Luma Detroit AI Events",
+    "url": "https://luma.com/discover/detroit/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "columbus",
+    "name": "Columbus AI Engineering Meetup",
+    "url": "https://www.meetup.com/columbus-ai-engineering-meetup/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "indianapolis",
+    "name": "Indianapolis AI Magnet Community",
+    "url": "https://www.meetup.com/indianapolis-social-media-enthusiasts/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "nashville",
+    "name": "Bitcoin Park Nashville",
+    "url": "https://www.meetup.com/bitcoinpark/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "nashville",
+    "name": "Mission Control Conference Nashville",
+    "url": "https://missioncontrolconference.com/nashville",
+    "category": "Conference",
+    "requireAiTopic": true
+  },
+  {
+    "city": "new-orleans",
+    "name": "AI Safety Awareness Group New Orleans",
+    "url": "https://www.meetup.com/ai-safety-awareness-group-new-orleans/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "chicago",
+    "name": "AI 2030 Chicago and Online Events",
+    "url": "https://luma.com/AI2030",
+    "requireAiTopic": true,
+    "excludedEvents": [
+      "https://luma.com/ai2030-klyv",
+      "https://luma.com/jovxbayf"
+    ]
+  },
+  {
+    "city": null,
+    "name": "Claude Community Events",
+    "url": "https://luma.com/claudecommunity"
+  },
+  {
+    "city": null,
+    "name": "Google DeepMind Events",
+    "url": "https://luma.com/deepmind",
+    "requireAiTopic": true
+  },
+  {
+    "city": null,
+    "name": "H2O AI & Deep Learning",
+    "url": "https://www.meetup.com/h2o-ai-deep-learning/",
+    "requireAiTopic": true
+  },
+  {
+    "city": "los-angeles",
+    "name": "LA AI Developers",
+    "url": "https://www.meetup.com/aittg-la/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "houston",
+    "name": "Ion District",
+    "url": "https://iondistrict.com/events/",
+    "requireAiTopic": true,
+    "eventLinkPath": "^/event/[^/]+/?$"
+  },
+  {
+    "city": "phoenix",
+    "name": "Luma Phoenix AI Events",
+    "url": "https://luma.com/discover/phoenix/ai",
+    "requireAiTopic": true
+  },
+  {
+    "city": "san-antonio",
+    "name": "San Antonio Datanauts",
+    "url": "https://www.meetup.com/datanauts/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "san-diego",
+    "name": "San Diego Machine Learning",
+    "url": "https://www.meetup.com/san-diego-machine-learning/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "dallas",
+    "name": "Dallas AI Developers Group",
+    "url": "https://www.meetup.com/dallas-ai-ml-data-developers-group/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "dallas",
+    "name": "Global AI Dallas–Fort Worth",
+    "url": "https://www.meetup.com/amrobotics/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true,
+    "alsoCovers": [
+      "fort-worth"
+    ]
+  },
+  {
+    "city": "austin",
+    "name": "Austin AI Developers",
+    "url": "https://www.meetup.com/aittg-austin/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "san-jose",
+    "name": "Silicon Valley AI Natives",
+    "url": "https://luma.com/sv01",
+    "requireAiTopic": true
+  },
+  {
+    "city": "san-francisco",
+    "name": "Bond AI Bay Area",
+    "url": "https://luma.com/genai-sf",
+    "requireAiTopic": true
+  },
+  {
+    "city": "seattle",
+    "name": "Bond AI Seattle",
+    "url": "https://luma.com/bond-seattle",
+    "requireAiTopic": true
+  },
+  {
+    "city": "denver",
+    "name": "Women in AI Colorado",
+    "url": "https://www.meetup.com/women-in-ai-colorado/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "las-vegas",
+    "name": "Las Vegas AI Meetup",
+    "url": "https://www.meetup.com/las-vegas-ai-meetup/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "minneapolis",
+    "name": "Minneapolis AI Engineer Meetup",
+    "url": "https://www.meetup.com/minneapolis-ai-engineer-meetup/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "portland",
+    "name": "Portland Data + AI",
+    "url": "https://www.meetup.com/portland-data-ai-meetup/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "salt-lake-city",
+    "name": "MLOps and AI Utah",
+    "url": "https://www.meetup.com/machine-learning-utah/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "portland",
+    "name": "Portland AI Engineers",
+    "url": "https://www.meetup.com/portland-ai-engineers/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
+  },
+  {
+    "city": "salt-lake-city",
+    "name": "GDG Salt Lake City",
+    "url": "https://gdg.community.dev/gdg-salt-lake-city/",
+    "requireAiTopic": true,
+    "eventLinkPath": "^/events/details/[^/]+/?$"
+  },
+  {
+    "city": "denver",
+    "name": "AAIF Denver",
+    "url": "https://www.meetup.com/denver-mlops-community/events/ical/",
+    "format": "ical",
+    "requireAiTopic": true
   }
 ]

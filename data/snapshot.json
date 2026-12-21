@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:21:15.132Z",
+  "generatedAt": "2026-12-21T21:45:29.630Z",
   "events": [
     {
       "id": "0c8a7c0634712e937878",
@@ -21,7 +21,29 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "c32ad4b9d173c15a8af5",
+      "title": "Year-End Claude RWD Quant Celebration",
+      "start": "2026-12-21T22:00:00.000Z",
+      "end": "2026-12-22T01:00:00.000Z",
+      "city": "new-york",
+      "format": "in-person",
+      "venue": "Edge Studio Voice Over",
+      "address": {
+        "streetAddress": "Edge Studio Voice Over",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "organizer": "Claude Community Events",
+      "url": "https://luma.com/claude-9b23",
+      "description": null,
+      "category": "Meetup",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "eef64534792d137d28d8",
@@ -37,7 +59,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "2a211d154dee6ed1b549",
@@ -58,7 +80,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "60eec3101b03c53820ce",
@@ -80,7 +102,28 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "7648ac9403a651f02f24",
+      "title": "CryptoMondays Philly - Discussion on Cryptography & AI Risks",
+      "start": "2026-12-21T23:30:00.000Z",
+      "end": "2026-12-22T01:30:00.000Z",
+      "city": "philadelphia",
+      "format": "in-person",
+      "venue": "Philadelphia, PA",
+      "address": {
+        "addressLocality": "Philadelphia",
+        "addressRegion": "PA",
+        "addressCountry": "US"
+      },
+      "organizer": "CryptoPhilly",
+      "url": "https://luma.com/3p3c5i08",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "89183a76d2b2a1e7ad4a",
@@ -102,7 +145,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$35",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e8bf426ce5d1a1764dee",
@@ -124,7 +167,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "53a9bac5e1dcc6dee663",
@@ -145,7 +188,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "9c930394dd2511869e27",
@@ -167,7 +210,29 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "117a36337991bd20df2b",
+      "title": "Miami | Claude & Coffee with We Create and Dreamaker",
+      "start": "2026-12-22T14:00:00.000Z",
+      "end": "2026-12-22T20:00:00.000Z",
+      "city": "miami",
+      "format": "in-person",
+      "venue": "The DOCK",
+      "address": {
+        "streetAddress": "The DOCK",
+        "addressLocality": "Miami",
+        "addressRegion": "FL",
+        "addressCountry": "US"
+      },
+      "organizer": "Claude Community Events",
+      "url": "https://luma.com/claude-il7j",
+      "description": null,
+      "category": "Meetup",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "38461b0daf9a6fada67c",
@@ -183,7 +248,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "96f163aaead9ee017dbb",
@@ -199,7 +264,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "be7f61524a369cea824a",
@@ -222,7 +287,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "233ba928960ae24039b5",
@@ -243,7 +308,29 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "2910e5dbe433bf7c9a04",
+      "title": "Agentic Mingle",
+      "start": "2026-12-23T00:00:00.000Z",
+      "end": "2026-12-23T02:00:00.000Z",
+      "city": "detroit",
+      "format": "in-person",
+      "venue": "Dragonfly",
+      "address": {
+        "streetAddress": "Dragonfly",
+        "addressLocality": "Detroit",
+        "addressRegion": "MI",
+        "addressCountry": "US"
+      },
+      "organizer": "David Baird",
+      "url": "https://luma.com/ymd44fhh",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "335168855cfea0af1d0c",
@@ -265,7 +352,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "61e06e139e6d68b3d9d6",
@@ -281,7 +368,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "cb918c3739d9802d1143",
@@ -303,7 +390,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0b7305fda00ad6c194bd",
@@ -319,7 +406,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "4fa9654c5c2416a47ba1",
@@ -335,7 +422,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "b49dee65f2089319cb22",
@@ -351,7 +438,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7f160205e71e0b72e597",
@@ -464,7 +551,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$29",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "545eb191e4167bd9608e",
@@ -485,7 +572,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:03:45.889Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "1e9da61abaadef13f709",
@@ -501,7 +588,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:03:45.889Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "3633d4e5579d2248fb3b",
@@ -518,11 +605,11 @@
       },
       "organizer": "Prince E.",
       "url": "https://luma.com/1zpw79rw",
-      "description": "Friendbanq ai is a brand new, emerging ai native social network, personal assistant and superapp. We are hosting a brief, informal meet and greet with the founder on 12/23 at 505 Howard, by open space courtyard!",
+      "description": "Friendbanq ai is a brand new, emerging ai native social network, personal assistant and superapp. It is a highly ambitious project with unlimited upside. We are hosting a brief, informal meet and greet with the community and the founder on 12/23 at 505 Howard, by open space courtyard! This is also a great opportunity to connect with other creators!",
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:03:45.889Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a50eb2a98bebdb9902db",
@@ -538,7 +625,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e6dcfb063c7f73350a6a",
@@ -554,7 +641,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:03:45.889Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7149bb741ef797061d8e",
@@ -591,7 +678,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "92da040f5781d6988429",
@@ -613,7 +700,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$10",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "00146ea87582029dd3be",
@@ -635,7 +722,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:03:45.889Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "d4d2a293103e91cbe77b",
@@ -657,7 +744,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a04a3dfa90b10313db0a",
@@ -669,11 +756,11 @@
       "venue": null,
       "organizer": "Los Angeles AI Founders & Startup Collective",
       "url": "https://www.meetup.com/los-angeles-ai-founders-startup-collective/events/317707405/",
-      "description": "Stop doing these yourself. In this session Shai picks 10 real tasks from a Los Angeles owner's week and hands each one to Claude on screen. What we'll cover: • 10 everyday business tasks Claude can do for you today • Emails, quotes, meeting notes, plans and research, live • Simple prompts you can copy and reuse • How to check the output so it is safe to send Format: Live online with business owners from Los Angeles and the Bridges Netw…",
+      "description": "Stop doing these yourself. In this session Shai picks 10 real tasks from a Los Angeles owner's week and hands each one to Claude on screen. **What we'll c",
       "category": "Workshop",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T18:59:09.466Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "035b5a7b0e7f9cc116d9",
@@ -689,7 +776,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T18:59:09.466Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "f0a9565003821f401acb",
@@ -711,7 +798,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7c62bb230cd092b24bed",
@@ -727,7 +814,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "93a698c3dfc914d4d56b",
@@ -749,7 +836,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c178dc477f9c1aaac5eb",
@@ -787,7 +874,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0ea59ff8c4685b106ba2",
@@ -808,7 +895,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "000362cc48c90a7eda32",
@@ -846,7 +933,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "8cf5ff3151e56f80b2b9",
@@ -867,7 +954,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "430704bb5fdbf441ae35",
@@ -889,7 +976,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "59fe4e3b1256934cadbc",
@@ -910,7 +997,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c2a3284289efaec227a1",
@@ -932,7 +1019,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "8a5e2dcd5e0e61f6fff4",
@@ -954,7 +1041,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "2b2fe4a819beb4b12ac5",
@@ -1014,7 +1101,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "126fc088aa3989c1b177",
@@ -1035,7 +1122,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "797329e4f10f7522e315",
@@ -1057,7 +1144,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "ec4b4f62aa008f001e03",
@@ -1079,7 +1166,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "352409c7a90491596feb",
@@ -1101,7 +1188,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "adde808327c5d051911a",
@@ -1117,7 +1204,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "276070182b37ffc63233",
@@ -1161,7 +1248,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-01-06",
       "endDate": "2027-01-09"
     },
@@ -1201,7 +1288,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "9a6f0d219b2a922fb460",
@@ -1223,7 +1310,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "00589773f6d0c27ef011",
@@ -1239,7 +1326,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "4081ee4e226ca1622ad3",
@@ -1261,7 +1348,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5b8829499381f839fb61",
@@ -1283,7 +1370,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "4a92d0026faa13335828",
@@ -1305,7 +1392,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "edfbfa41f6b55d6e9155",
@@ -1327,7 +1414,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0a3523f13a1ffe05bebe",
@@ -1348,7 +1435,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "4d6e6a9a0a816cda65d1",
@@ -1370,7 +1457,23 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "cf693440be9cae15a377",
+      "title": "Agentic Nights: Welcome to the New Year!!",
+      "start": "2027-01-07T00:00:00.000Z",
+      "end": "2027-01-07T01:30:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "Agentic Nights",
+      "url": "https://www.devsa.community/events/agentic-nights-welcome-to-the-new-year-jan-6",
+      "description": "Every model. One room. No agenda this week: bring what you're building, an idea you're stuck on, or a question about agents, and talk it through with people working on the same things. First meeting of the New Year. What do we want to build? What do we want to learn about? What do we want to share?",
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "2b1404320515d8bd318f",
@@ -1391,7 +1494,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "36bca5bca9686ef2f5f9",
@@ -1429,7 +1532,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "698a4e1c9dfa2265abc4",
@@ -1451,7 +1554,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "34fea105c40f07e648c2",
@@ -1472,7 +1575,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "d597246556b1695ddc15",
@@ -1493,7 +1596,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "d7906b015c3e39a63b32",
@@ -1514,7 +1617,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "ecbb91262fb8b6e8a49e",
@@ -1536,7 +1639,29 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "b32ff74ca84a4b55305d",
+      "title": "Agentic AI Foundation Dawn Wages: AI Coffee Chat in the Technical.ly newsroom",
+      "start": "2027-01-07T14:00:00.000Z",
+      "end": "2027-01-07T15:00:00.000Z",
+      "city": "philadelphia",
+      "format": "in-person",
+      "venue": "Technically Media",
+      "address": {
+        "streetAddress": "Technically Media",
+        "addressLocality": "Philadelphia",
+        "addressRegion": "PA",
+        "addressCountry": "US"
+      },
+      "organizer": "Technical.ly AI Coffee Chats",
+      "url": "https://luma.com/xjqgprm1",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e41f978e23c1deda2e87",
@@ -1558,7 +1683,23 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "7d7dc8ab7efc4a70a5b8",
+      "title": "AI 2030 Global Ambassadors Info Session (Virtual)",
+      "start": "2027-01-07T17:00:00.000Z",
+      "end": "2027-01-07T18:00:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "AI 2030 | Responsible AI",
+      "url": "https://luma.com/usiopp4z",
+      "description": null,
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "ca80468e1e9b82e9f1e5",
@@ -1575,6 +1716,22 @@
       "status": "scheduled",
       "price": null,
       "checkedAt": "2026-12-21T18:59:09.466Z"
+    },
+    {
+      "id": "f086dbff0099d60d6323",
+      "title": "AI2030 Global Women in AI Virtual Coffee",
+      "start": "2027-01-07T18:00:00.000Z",
+      "end": "2027-01-07T19:00:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "AI 2030 | Responsible AI",
+      "url": "https://luma.com/fa8mc9m8",
+      "description": null,
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "db5842cab64b617bf68c",
@@ -1612,7 +1769,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "154dfb97c7d475335a3d",
@@ -1635,7 +1792,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "73bfd8ac791d5652deae",
@@ -1657,7 +1814,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "dc4f0d6cc93f90f8f469",
@@ -1679,7 +1836,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0f8943b18ae1b38c87f8",
@@ -1701,7 +1858,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a16b317ac574d2a0b504",
@@ -1722,7 +1879,30 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "19d7419d6cd74b22a769",
+      "title": "AI Tinkerers Kansas City: Inaugural Meetup",
+      "start": "2027-01-08T00:00:00.000Z",
+      "end": "2027-01-08T02:00:00.000Z",
+      "city": "kansas-city",
+      "format": "in-person",
+      "venue": "Keystone CoLAB",
+      "address": {
+        "streetAddress": "800 East 18th Street",
+        "addressLocality": "Kansas City",
+        "addressRegion": "MO",
+        "postalCode": "64108",
+        "addressCountry": "US"
+      },
+      "organizer": "AI Tinkerers - Kansas City",
+      "url": "https://kansas-city.aitinkerers.org/p/ai-tinkerers-kansas-city-inaugural-meetup",
+      "description": "Kansas City’s first AI Tinkerers meetup is Thursday, January 7, 6–8 PM CT at Keystone CoLAB in the Crossroads. It’s a builder show-and-tell: short live demos of working (or still-messy) systems, then Open Demo Tables where you can walk up to ...",
+      "category": "Meetup",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "2242062c6c3b41200a46",
@@ -1744,7 +1924,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "40fa6c4ed4f110ecc6e3",
@@ -1765,7 +1945,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e68fd72c880c21131ec0",
@@ -1810,7 +1990,28 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "71e70c71a197ed731795",
+      "title": "Conversational AI & Physical AI Mixer @ CES 2027",
+      "start": "2027-01-08T01:30:00.000Z",
+      "end": "2027-01-08T04:30:00.000Z",
+      "city": "las-vegas",
+      "format": "in-person",
+      "venue": "Las Vegas, Nevada",
+      "address": {
+        "addressLocality": "Las Vegas",
+        "addressRegion": "NV",
+        "addressCountry": "US"
+      },
+      "organizer": "Agora",
+      "url": "https://luma.com/agora-conversational-ai-mixer-ces2027",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "8370f6b50cf5847f1ce6",
@@ -1831,7 +2032,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "80f74c78871b534fa7ab",
@@ -1852,7 +2053,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "bc0153f09b25b22cf9e4",
@@ -1874,7 +2075,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$120",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "3ad7465134e1fe143850",
@@ -1896,7 +2097,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "386b0ffe99657680b7c8",
@@ -1918,7 +2119,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "1acce0d032474062e06e",
@@ -1940,7 +2141,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$65",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "ac88ca0f5eca065bfbf4",
@@ -1962,7 +2163,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "483d3307e9951ec7a1da",
@@ -1984,7 +2185,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "716499eef5a41097785b",
@@ -2050,7 +2251,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "06b04c3dbe7fa312fa22",
@@ -2072,7 +2273,7 @@
       "category": "Hackathon",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "cee57348733e17728dad",
@@ -2097,6 +2298,27 @@
       "checkedAt": "2026-12-21T18:59:09.466Z"
     },
     {
+      "id": "73ba7338871eb861dfee",
+      "title": "Physical AI Supply Chain Showcase: CES Debrief",
+      "start": "2027-01-10T22:30:00.000Z",
+      "end": "2027-01-11T03:00:00.000Z",
+      "city": "san-jose",
+      "format": "in-person",
+      "venue": "Santa Clara, CA",
+      "address": {
+        "addressLocality": "Santa Clara",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "organizer": "Physical AI Builders",
+      "url": "https://luma.com/uuo7hrq8",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
       "id": "9926aa05c157cb0be95d",
       "title": "AI agents behind the counter: a Spree Commerce meetup during NRF week in NYC",
       "start": "2027-01-10T23:00:00.000Z",
@@ -2116,7 +2338,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "1c56bb5b1f14cc71f027",
@@ -2138,7 +2360,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7206bbb6656f0ef60116",
@@ -2160,7 +2382,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "88055e6c0080c1a29c2b",
@@ -2181,7 +2403,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a0c9aa86b72af44c3acc",
@@ -2203,7 +2425,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "1376e5c849851d33f9d9",
@@ -2224,7 +2446,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "14d6967598b1de9a2c9e",
@@ -2246,7 +2468,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5e50d6a844edc3b670f1",
@@ -2268,7 +2490,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c4b5b4da76e213517778",
@@ -2289,7 +2511,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a07d3326dc7b89bf0253",
@@ -2310,7 +2532,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "8ce59f15c7293d9d4538",
@@ -2326,7 +2548,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "9953fa9899711a3d1750",
@@ -2364,7 +2586,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "3dda49a839570543bb48",
@@ -2386,7 +2608,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "dded63aa38f6d60ee7c4",
@@ -2407,7 +2629,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e1382dbf211ef2096e0b",
@@ -2428,7 +2650,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "460c6ba9ceda5b2ea2c6",
@@ -2471,7 +2693,28 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "774e6bf933354c269a41",
+      "title": "AI For Startups - Silicon Valley Entrepreneurs",
+      "start": "2027-01-12T23:30:00.000Z",
+      "end": "2027-01-13T03:00:00.000Z",
+      "city": "san-jose",
+      "format": "in-person",
+      "venue": "San Jose, CA",
+      "address": {
+        "addressLocality": "San Jose",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "organizer": "Physical AI Builders",
+      "url": "https://luma.com/4c4kys1u",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c1c9aff6fb85211ce9c0",
@@ -2497,6 +2740,28 @@
       "checkedAt": "2026-12-21T19:03:45.889Z"
     },
     {
+      "id": "ff9692cbfd7e80f0b8e3",
+      "title": "Building AI Agents You Can Trust",
+      "start": "2027-01-12T23:30:00.000Z",
+      "end": "2027-01-13T01:30:00.000Z",
+      "city": "atlanta",
+      "format": "in-person",
+      "venue": "848 Spring St NW",
+      "address": {
+        "streetAddress": "848 Spring St NW",
+        "addressLocality": "Atlanta",
+        "addressRegion": "GA",
+        "addressCountry": "US"
+      },
+      "organizer": "REFACTR.TECH",
+      "url": "https://luma.com/2jr7ic52",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
       "id": "24d3cedede33aab92245",
       "title": "Founders Night: The Front Door",
       "start": "2027-01-13T00:00:00.000Z",
@@ -2516,7 +2781,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "dc2f86bc25a57ddca608",
@@ -2532,7 +2797,29 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "27e58b40c080b3f5636f",
+      "title": "Know When Your AI Should Stop and Ask: 15 Questions for Any AI Tool",
+      "start": "2027-01-13T00:30:00.000Z",
+      "end": "2027-01-13T02:30:00.000Z",
+      "city": "denver",
+      "format": "in-person",
+      "venue": "Kiln Co-Working Space",
+      "address": {
+        "streetAddress": "2101 Pearl Street, Boulder, CO",
+        "addressLocality": "Boulder",
+        "addressRegion": "CO",
+        "addressCountry": "US"
+      },
+      "organizer": "Women in AI Colorado",
+      "url": "https://www.meetup.com/women-in-ai-colorado/events/317840730/",
+      "description": "AI is evolving to act for us by sending, booking, and even buying. There are strategic ways to control your AI system that are important to have in your to",
+      "category": "Other",
+      "status": "scheduled",
+      "price": null,
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "75fe15ea87f189745e71",
@@ -2575,7 +2862,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5baa6dbfd7accdb24e19",
@@ -2598,7 +2885,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "f1abb29267f07c183a4f",
@@ -2619,7 +2906,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "14ec221e3c7edb833d7f",
@@ -2657,7 +2944,23 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$10",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "82b8ca65771ca7f8aded",
+      "title": "AI 2030 Global Town Hall & Happy Hour: AI Safety in 2027, with Matthew Versaggi (Virtual)",
+      "start": "2027-01-13T20:30:00.000Z",
+      "end": "2027-01-13T21:30:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "AI 2030 | Responsible AI",
+      "url": "https://luma.com/i5jse2o5",
+      "description": null,
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0cb73b858060b224eb05",
@@ -2678,7 +2981,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0f43f1162c5faad162a5",
@@ -2700,7 +3003,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "45b893bb0755a613ac15",
@@ -2721,7 +3024,28 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "7b79f3f4559669d4d7fe",
+      "title": "AI Tinkerers St. Louis: January 13, 2027",
+      "start": "2027-01-13T23:00:00.000Z",
+      "end": "2027-01-14T02:00:00.000Z",
+      "city": "st-louis",
+      "format": "in-person",
+      "venue": "Private venue",
+      "address": {
+        "addressLocality": "St. Louis",
+        "addressRegion": "MO",
+        "addressCountry": "US"
+      },
+      "organizer": "AI Tinkerers - St. Louis",
+      "url": "https://st-louis.aitinkerers.org/p/ai-tinkerers-st-louis-january-13-2027",
+      "description": "AI Tinkerers St. Louis: January 13, 2027 Join the St. Louis builder community for a focused evening of live demos, code walkthroughs, and practical discussion about agentic workflows, multimodal pipelines, and real-world deployment trade-offs. This is a technical show-and-tell for practitioners ...",
+      "category": "Meetup",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c3c062ba94881f325e95",
@@ -2743,7 +3067,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "d1e7c4a91e7488900914",
@@ -2765,7 +3089,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "fc4a055583657a3c4011",
@@ -2786,7 +3110,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "99971110708cfca5383f",
@@ -2803,6 +3127,28 @@
       "status": "scheduled",
       "price": null,
       "checkedAt": "2026-12-21T18:59:09.466Z"
+    },
+    {
+      "id": "23f34944914abf3e79f9",
+      "title": "AI Hot Topics: Network Science and Business Applications in Logistics, Supply Chain, and Optimization",
+      "start": "2027-01-14T13:45:00.000Z",
+      "end": "2027-01-14T14:45:00.000Z",
+      "city": "raleigh",
+      "format": "in-person",
+      "venue": "Partners I – NC State University",
+      "address": {
+        "streetAddress": "1017 Main Campus Dr",
+        "addressLocality": "Raleigh",
+        "addressRegion": "NC",
+        "addressCountry": "US"
+      },
+      "organizer": "NC State Localist Public AI Events",
+      "url": "https://calendar.ncsu.edu/event/ai-hot-topics-network-science-and-business-applications-in-logistics-supply-chain-and-optimization",
+      "description": "Please join the Data Science and AI Academy for the AI Hot Topics series, an opportunity for people curious about AI to network with experts, scholars and practitioners. Each month, a small group from industry and academia will explore a new topic in AI research, ethics and practice. Through these conversations, we will envision new opportunities to build industry-academia-government partnerships, collaborations and community. The topi…",
+      "category": "Other",
+      "status": "scheduled",
+      "price": null,
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "2aebde0c002872d2c137",
@@ -2846,7 +3192,7 @@
       "category": "Hackathon",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0df8611b4a7df7255a43",
@@ -2927,7 +3273,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "8d2d850bce4b18c54124",
@@ -2949,7 +3295,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "4e65e34fcc03c1babeeb",
@@ -2971,7 +3317,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "$37.89",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "27cc043654751746058a",
@@ -2989,11 +3335,11 @@
       },
       "organizer": "Dallas AI",
       "url": "https://www.meetup.com/dal-ai/events/317828355/",
-      "description": "Discover the future of AI-driven commerce with Dallas AI! Join Adnan Khan, Chief Architect at Visa, on January 14, 2027, at Dallas College Brookhaven for an insightful discussion on building trust, security, and scalability in the agentic economy. Enjoy networking, refreshments, and meaningful conversations with the North Texas AI community. *DIRECTIONS:* https://maps.app.goo.gl/1pRqcuMFg8dRoGUn6 - *Enter the campus from either:* - Val…",
+      "description": "Discover the future of AI-driven commerce with Dallas AI! Join Adnan Khan, Chief Architect at Visa, on January 14, 2027, at Dallas College Brookhaven for a",
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "da64d79b81889ee3e47a",
@@ -3014,7 +3360,28 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "345bf256b26040c86408",
+      "title": "Durable AI Meetup (January Edition)",
+      "start": "2027-01-15T01:30:00.000Z",
+      "end": "2027-01-15T04:00:00.000Z",
+      "city": "san-francisco",
+      "format": "in-person",
+      "venue": "San Francisco, CA",
+      "address": {
+        "addressLocality": "San Francisco",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "organizer": "Temporal Community",
+      "url": "https://luma.com/durable-ai-january",
+      "description": null,
+      "category": "Meetup",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a1a0900b0f33cab6a176",
@@ -3035,7 +3402,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e8fa7d2cea96c2e7a29f",
@@ -3056,7 +3423,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "05ab5845ae94cb8dfb41",
@@ -3077,7 +3444,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "49198a570286bfe73be9",
@@ -3116,6 +3483,22 @@
       "status": "scheduled",
       "price": "Free",
       "checkedAt": "2026-12-21T19:03:45.889Z"
+    },
+    {
+      "id": "b123f70fd07e456a2146",
+      "title": "AI 2030 Safety Lab #1 | Underwriting Trust: Safe AI in Insurance",
+      "start": "2027-01-15T16:00:00.000Z",
+      "end": "2027-01-15T18:00:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "AI 2030 | Responsible AI",
+      "url": "https://luma.com/ai2030-tfhu",
+      "description": null,
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "cd11cde550c946dd2aa0",
@@ -3168,7 +3551,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "933da4e23efbb23d05b4",
@@ -3210,6 +3593,49 @@
       "checkedAt": "2026-12-21T18:59:09.466Z"
     },
     {
+      "id": "9ef0f4a63191c7d060c5",
+      "title": "Devin 101: The AI Development Lifecycle",
+      "start": "2027-01-16T17:00:00.000Z",
+      "end": "2027-01-16T18:30:00.000Z",
+      "city": "atlanta",
+      "format": "in-person",
+      "venue": "Silicon South Group HQ & Tech Lounge",
+      "address": {
+        "streetAddress": "Silicon South Group HQ & Tech Lounge",
+        "addressLocality": "Atlanta",
+        "addressRegion": "GA",
+        "addressCountry": "US"
+      },
+      "organizer": "RenderATL Calendar",
+      "url": "https://luma.com/renderatl-6irb",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "2e65d32cb9bde4f9104e",
+      "title": "Physical AI Hack",
+      "start": "2027-01-16T17:30:00.000Z",
+      "end": "2027-01-17T03:30:00.000Z",
+      "city": "san-francisco",
+      "format": "in-person",
+      "venue": "San Francisco, CA",
+      "address": {
+        "addressLocality": "San Francisco",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "organizer": "tokens&",
+      "url": "https://luma.com/physicalhack",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
       "id": "3ca23b3304c11a36b047",
       "title": "Wild AI January Meetup",
       "start": "2027-01-19T00:00:00.000Z",
@@ -3229,7 +3655,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "eb158dae06f810fbf563",
@@ -3251,7 +3677,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "adebc5d888fce1ec6c52",
@@ -3273,7 +3699,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e118f243b9094bddd755",
@@ -3295,7 +3721,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$12.51",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "1f26ee37efb9b5818a23",
@@ -3316,7 +3742,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "22d428e7f952c2b4ac93",
@@ -3338,7 +3764,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c5dbe04e2eb299c35f57",
@@ -3359,7 +3785,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "d29537332dd75eeefebb",
@@ -3404,7 +3830,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e5a17802148c80f0960b",
@@ -3425,28 +3851,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$10",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
-    },
-    {
-      "id": "1e85fa372ecb5d587c86",
-      "title": "Austin GILD AI Forum: AI and Engineering Leaders Dinner",
-      "start": "2027-01-21T00:00:00.000Z",
-      "end": "2027-01-21T02:30:00.000Z",
-      "city": "austin",
-      "format": "in-person",
-      "venue": "Austin, TX",
-      "address": {
-        "addressLocality": "Austin",
-        "addressRegion": "TX",
-        "addressCountry": "US"
-      },
-      "organizer": "GILD",
-      "url": "https://luma.com/GILD33",
-      "description": null,
-      "category": "Other",
-      "status": "scheduled",
-      "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "86c3eb651292929d3261",
@@ -3468,7 +3873,28 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "fec7a858ae4d4340e8fe",
+      "title": "VentureBeat AI Impact Series - Argue Forever or Agree Too Fast: How Enterprises Get AI Agent Teams to the Right Answer",
+      "start": "2027-01-21T01:00:00.000Z",
+      "end": "2027-01-21T04:00:00.000Z",
+      "city": "san-francisco",
+      "format": "in-person",
+      "venue": "San Francisco, CA",
+      "address": {
+        "addressLocality": "San Francisco",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "organizer": "VentureBeat",
+      "url": "https://luma.com/p4njangj",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "3750047e381003e10999",
@@ -3490,7 +3916,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "59b734b0c25a2ae4c6bd",
@@ -3512,7 +3938,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$25.85",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a764f71634606cde4cce",
@@ -3550,7 +3976,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "4bad96aacd60d646079a",
@@ -3572,7 +3998,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "1bbe61a7870314d6afc1",
@@ -3594,7 +4020,28 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
+    },
+    {
+      "id": "b9fd16d0a887a76a5817",
+      "title": "Bullseye & Bots: An AI Engineers Night with Tembo × Kernel",
+      "start": "2027-01-21T23:00:00.000Z",
+      "end": "2027-01-22T01:00:00.000Z",
+      "city": "cincinnati",
+      "format": "in-person",
+      "venue": "Cincinnati, OH",
+      "address": {
+        "addressLocality": "Cincinnati",
+        "addressRegion": "OH",
+        "addressCountry": "US"
+      },
+      "organizer": "Tembo",
+      "url": "https://luma.com/tembo-aqj8",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "db5b6f14dc87dfc15d40",
@@ -3616,7 +4063,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "facb3b3b57b4a20fccac",
@@ -3638,7 +4085,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "deec99a6614cc04dedaa",
@@ -3659,7 +4106,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "f27d89adec8379df2e7a",
@@ -3681,7 +4128,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "de195771bfc7b1ed7f70",
@@ -3703,7 +4150,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "fb09902310b7ec36f7c2",
@@ -3725,7 +4172,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "447a9d23575a7bebdb21",
@@ -3747,7 +4194,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "f59fdde228b4b7cbc2ce",
@@ -3769,7 +4216,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "0bc1d45159fb12ef2dbc",
@@ -3791,7 +4238,29 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "dc73ecc996140c4ecca7",
+      "title": "Sacramento Physical AI Workshop and Meetup",
+      "start": "2027-01-26T01:30:00.000Z",
+      "end": "2027-01-26T04:30:00.000Z",
+      "city": "sacramento",
+      "format": "in-person",
+      "venue": "Aggie Square",
+      "address": {
+        "streetAddress": "Aggie Square",
+        "addressLocality": "Sacramento",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "organizer": "Voxel51 Events",
+      "url": "https://luma.com/sacramento-physical-ai-workshop-and-meetup-jan",
+      "description": null,
+      "category": "Workshop",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "358f900aec91a4fa6005",
@@ -3813,7 +4282,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-01-26",
       "endDate": "2027-01-28"
     },
@@ -3836,7 +4305,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "458ea84523f095fed65c",
@@ -3874,7 +4343,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "d92c795d9dc781fed249",
@@ -3896,7 +4365,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "6d08b0d6fc8270b561e2",
@@ -3917,7 +4386,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "b6c0cfbb171ecf3c3848",
@@ -3938,7 +4407,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "765d27cdd22408f8f2d5",
@@ -3961,7 +4430,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "6f0e611617db03e1b4cb",
@@ -3993,7 +4462,7 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e1ad9ad411c5f2d7c7da",
@@ -4014,7 +4483,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e6e9cf8451ecbb493236",
@@ -4036,7 +4505,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "ecc46941cf92522f44fa",
@@ -4058,7 +4527,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$55.2",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "47b3aa1aa60f56b8d3df",
@@ -4080,7 +4549,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5b762a3c089bbeb109c1",
@@ -4102,7 +4571,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7f05dd324e09554d2a08",
@@ -4124,7 +4593,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "64f43d1529d4bb92d7fd",
@@ -4146,7 +4615,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7846a44e7cf34ece3354",
@@ -4168,7 +4637,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-01-28"
     },
     {
@@ -4191,7 +4660,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "12f57b9000d40769b12e",
@@ -4213,7 +4682,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$19",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "b36cc3d56e2f3b697dae",
@@ -4235,7 +4704,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$45",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e9659c094510655539b7",
@@ -4257,7 +4726,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7a03759622f5ad820c93",
@@ -4278,7 +4747,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "967688f5de035b2fab2f",
@@ -4300,7 +4769,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "aa0b46402a08ca01457a",
@@ -4322,7 +4791,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e0293ad9d78b82f4bd23",
@@ -4344,7 +4813,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$28.52",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "bd584612da93a628e74b",
@@ -4382,7 +4851,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5b15c1d920b96d1f68e6",
@@ -4403,7 +4872,29 @@
       "category": "Hackathon",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "def36f36e4951a8b466b",
+      "title": "Agents Anonymous [RSVP with Luma Link Below]",
+      "start": "2027-01-30T15:00:00.000Z",
+      "end": "2027-01-30T16:30:00.000Z",
+      "city": "nashville",
+      "format": "in-person",
+      "venue": "AI Freedom Lab",
+      "address": {
+        "streetAddress": "1912 21st Ave S, Nashville, TN",
+        "addressLocality": "Nashville",
+        "addressRegion": "TN",
+        "addressCountry": "US"
+      },
+      "organizer": "Bitcoin Park Nashville",
+      "url": "https://www.meetup.com/bitcoinpark/events/317724549/",
+      "description": "Learn more and RSVP here: https://luma.com/413zio4u Join us on the last Saturday of each month at The AI Freedom Lab at Bitcoin Park for Agents Anonymous Agents Anonymous is a casual community gathering focused on AI, automation, and agent setups. This will have a focus on AI tools including Claude Code/Codex, OpenClaw or alternate agents, and open source best practices. We'll be set up in the back courtyard with cold brew, hot coffee,…",
+      "category": "Other",
+      "status": "scheduled",
+      "price": null,
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "0a3d1823d77415349ef0",
@@ -4470,7 +4961,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$1,282.33",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "bf0a4b01d3b7181f8a2f",
@@ -4491,7 +4982,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "13fd34445f8a91e6da73",
@@ -4536,7 +5027,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "f9968f2e7d50a6a86752",
@@ -4602,7 +5093,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "10d0fa8397f4301143f1",
@@ -4624,7 +5115,44 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
+    },
+    {
+      "id": "d5d915089ec7abfd9a00",
+      "title": "Duke Health Data Science Poster Showcase",
+      "start": "2027-02-04T16:30:00.000Z",
+      "end": "2027-02-04T18:30:00.000Z",
+      "city": "raleigh",
+      "format": "in-person",
+      "venue": "Karsh Alumni and Visitors Center",
+      "address": {
+        "addressLocality": "Durham",
+        "addressRegion": "NC",
+        "addressCountry": "US"
+      },
+      "organizer": "Duke AI Health",
+      "url": "https://aihealth.duke.edu/2027-poster-showcase-call-for-participation/",
+      "description": "Annual public poster showcase for health data science organized by Duke AI Health. Admission is free and advance registration is optional.",
+      "category": "Other",
+      "status": "scheduled",
+      "price": null,
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "2ea384446a3fb3c6a8d8",
+      "title": "AI2030 Global Women in AI Virtual Coffee",
+      "start": "2027-02-04T18:00:00.000Z",
+      "end": "2027-02-04T19:00:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "AI 2030 | Responsible AI",
+      "url": "https://luma.com/sfihwehc",
+      "description": null,
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5f774b0d851ac85bcfbf",
@@ -4661,7 +5189,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "1ee049ee43994c245953",
@@ -4683,7 +5211,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "702d846c104a1b8261e8",
@@ -4752,7 +5280,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "e11fe0d282b08eb60ac7",
@@ -4773,7 +5301,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5c899c607737f327886d",
@@ -4796,7 +5324,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "From $1,535",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "135072edcecb227329df",
@@ -4818,7 +5346,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "42d8d833cf4ef86b8849",
@@ -4863,7 +5391,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5a574ae11e8e2f64f5d4",
@@ -4900,7 +5428,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "51897d4241de2d790c36",
@@ -4922,7 +5450,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "1d07884df14972f557c0",
@@ -4944,7 +5472,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "cba8f980e5f8d430865e",
@@ -4966,7 +5494,23 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "9f33777ea203995ee371",
+      "title": "AI 2030 Safety Lab #2 | Counsel and Code: Managing AI Risk in Legal Practice",
+      "start": "2027-02-12T16:00:00.000Z",
+      "end": "2027-02-12T18:00:00.000Z",
+      "city": null,
+      "format": "online",
+      "venue": null,
+      "organizer": "AI 2030 | Responsible AI",
+      "url": "https://luma.com/ai2030-vuu7",
+      "description": null,
+      "category": "Webinar",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5de9b454ec1d3e6452e0",
@@ -5013,6 +5557,29 @@
       "checkedAt": "2026-12-21T18:59:09.466Z"
     },
     {
+      "id": "1d5f63b4d2fe65b6d201",
+      "title": "AI Literacy in Any Class",
+      "start": "2027-02-16T14:00:00.000Z",
+      "end": "2027-02-16T20:00:00.000Z",
+      "city": "indianapolis",
+      "format": "in-person",
+      "venue": "CIESC, Pyramid 3, Frontier Room",
+      "address": {
+        "streetAddress": "3500 DePauw Blvd.",
+        "addressLocality": "Indianapolis",
+        "addressRegion": "IN",
+        "postalCode": "46268",
+        "addressCountry": "US"
+      },
+      "organizer": "Keep Indiana Learning",
+      "url": "https://keepindianalearning.org/events/ai-literacy-in-any-class/",
+      "description": "A professional development workshop for educators on integrating AI literacy into classroom practice.",
+      "category": "Workshop",
+      "status": "scheduled",
+      "price": null,
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
       "id": "8123ebeae3bc68518f9a",
       "title": "2027 AI/ML Conference",
       "start": "2027-02-17T06:00:00.000Z",
@@ -5056,7 +5623,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a663fd7d3deee69a44d1",
@@ -5078,7 +5645,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "57e6a30afbc2b9197c2a",
@@ -5100,7 +5667,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "9baf34f8e77b8359507e",
@@ -5122,7 +5689,29 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$20",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "0474154487d41964cd86",
+      "title": "Revenue & Risk: A Night of AI Excellence (Atlanta)",
+      "start": "2027-02-18T22:30:00.000Z",
+      "end": "2027-02-19T02:00:00.000Z",
+      "city": "atlanta",
+      "format": "in-person",
+      "venue": "Mission + Market",
+      "address": {
+        "streetAddress": "Mission + Market",
+        "addressLocality": "Atlanta",
+        "addressRegion": "GA",
+        "addressCountry": "US"
+      },
+      "organizer": "Kamp",
+      "url": "https://luma.com/revenue-and-risk-atlanta",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c9310701a2c26b763614",
@@ -5144,7 +5733,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a0a55a2352d8195ac8ed",
@@ -5189,7 +5778,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "3a869a3f653c48e0c8d9",
@@ -5211,7 +5800,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c7a626926e222d3c23fd",
@@ -5234,7 +5823,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-02-23",
       "endDate": "2027-02-25"
     },
@@ -5252,7 +5841,29 @@
       "category": "Webinar",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "e4c6c8754f6d1f3ff628",
+      "title": "Cincinnati Physical AI Workshop and Meetup",
+      "start": "2027-02-24T22:30:00.000Z",
+      "end": "2027-02-25T01:30:00.000Z",
+      "city": "cincinnati",
+      "format": "in-person",
+      "venue": "Digital Futures",
+      "address": {
+        "streetAddress": "Digital Futures",
+        "addressLocality": "Cincinnati",
+        "addressRegion": "OH",
+        "addressCountry": "US"
+      },
+      "organizer": "Voxel51 Events",
+      "url": "https://luma.com/cincinnati-physical-ai-workshop-and-meetup-feb",
+      "description": null,
+      "category": "Workshop",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "698ac1fe29ada3cd2dab",
@@ -5274,7 +5885,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$150",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "f93b02c1a4a1db208551",
@@ -5295,7 +5906,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$50",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5a4f8da05cf7888bc346",
@@ -5318,7 +5929,7 @@
       "category": "Hackathon",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "aefd9fc5d9b01afc42aa",
@@ -5362,7 +5973,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "3b7e48cba704385f777f",
@@ -5407,7 +6018,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$595",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "994319d3d52e3641edeb",
@@ -5429,7 +6040,29 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$52",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "f846729954fc83cf23cb",
+      "title": "AI + Quantum MasterClasses by eMerge Americas",
+      "start": "2027-03-02T14:00:00.000Z",
+      "end": "2027-03-02T23:00:00.000Z",
+      "city": "miami",
+      "format": "in-person",
+      "venue": "Miami Beach Convention Center",
+      "address": {
+        "streetAddress": "Miami Beach Convention Center",
+        "addressLocality": "Miami Beach",
+        "addressRegion": "FL",
+        "addressCountry": "US"
+      },
+      "organizer": "Miami AI Hub",
+      "url": "https://luma.com/ema27masterclass",
+      "description": null,
+      "category": "Other",
+      "status": "scheduled",
+      "price": "$267.5",
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "b8c3368ec94aefbba67f",
@@ -5448,11 +6081,11 @@
       },
       "organizer": "Quantum Information, Engineering, Science and Technology (QUIEST) Center",
       "url": "https://events.engineering.upenn.edu/event/quiest-seminar-tbd-jake-taylor-axiomatic-ai/",
-      "description": "<p>Abstract TBD Zoom: </p>\\n",
+      "description": "<p>Abstract TBD Zoom:",
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "009c42c654e987c4029c",
@@ -5474,7 +6107,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-03",
       "endDate": "2027-03-04"
     },
@@ -5499,7 +6132,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "3e6337434d58bdcd7fb7",
@@ -5521,7 +6154,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "97ea7f138c05b9c4c600",
@@ -5543,7 +6176,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "aa3e1617e524d4394ec1",
@@ -5565,7 +6198,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$8,500",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "29f9b912ea5e43e4c960",
@@ -5587,7 +6220,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "fb58c682728d8ebf285e",
@@ -5610,7 +6243,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-08",
       "endDate": "2027-03-10"
     },
@@ -5635,7 +6268,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c7b3122ac4f30d74cc95",
@@ -5656,7 +6289,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$40",
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-12",
       "endDate": "2027-03-13"
     },
@@ -5679,7 +6312,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-15",
       "endDate": "2027-03-21"
     },
@@ -5702,7 +6335,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-15",
       "endDate": "2027-03-18"
     },
@@ -5726,7 +6359,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "4d4231c75c3d14a0831a",
@@ -5748,7 +6381,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$195",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "43d517df6e9f1d43ad12",
@@ -5769,7 +6402,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-20",
       "endDate": "2027-03-21"
     },
@@ -5794,7 +6427,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-22",
       "endDate": "2027-03-24"
     },
@@ -5818,7 +6451,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "ce2e12f519b7225b9e3c",
@@ -5841,7 +6474,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "From $199",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "2d1f88be6d1773829088",
@@ -5863,7 +6496,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "c25bf1cb61af507ab9c0",
@@ -5886,7 +6519,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-03-24",
       "endDate": "2027-03-25"
     },
@@ -5910,7 +6543,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5c8b5212ca35943846e5",
@@ -5965,7 +6598,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-04-14"
     },
     {
@@ -5988,7 +6621,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$86.14",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "8ad85ae5d1ac24ed4755",
@@ -6010,7 +6643,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$139",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "f54bd1a33d036e4887b1",
@@ -6033,7 +6666,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a026e4a8c3d2b518ed33",
@@ -6080,7 +6713,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "ff13e8bd0303f3a2d860",
@@ -6125,7 +6758,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "5855911b09999a47f66a",
@@ -6173,7 +6806,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-04-27",
       "endDate": "2027-04-28"
     },
@@ -6223,7 +6856,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-04-29",
       "endDate": "2027-04-30"
     },
@@ -6246,7 +6879,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-04-30"
     },
     {
@@ -6292,7 +6925,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "b1eb954a179f0c93f03c",
@@ -6315,7 +6948,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "From $1,600",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "2d04dc8e23019bfff66b",
@@ -6337,7 +6970,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "51168e25d66fe1e034c0",
@@ -6359,7 +6992,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$1,548.89",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "bc63876519bcd9c0b372",
@@ -6381,7 +7014,30 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
+    },
+    {
+      "id": "b83852505eede78091a0",
+      "title": "Mission Control Conference Nashville",
+      "start": "2027-05-12T05:00:00.000Z",
+      "end": "2027-05-14T04:59:59.999Z",
+      "city": "nashville",
+      "format": "in-person",
+      "venue": "The Factory at Franklin",
+      "address": {
+        "addressLocality": "Nashville",
+        "addressRegion": "TN",
+        "addressCountry": "US"
+      },
+      "organizer": "Enterprise Technology Association",
+      "url": "https://missioncontrolconference.com/nashville",
+      "description": "Two summits at Nashville AI Week: the AI Leadership Summit (strategy, governance, security, talent) and the AI for Business Summit (AI agents, AI for teams, operations, growth).",
+      "category": "Conference",
+      "status": "scheduled",
+      "price": "Free",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
+      "startDate": "2027-05-12",
+      "endDate": "2027-05-13"
     },
     {
       "id": "833204edd8666a85e1b9",
@@ -6404,7 +7060,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "9ab8b53e00a1de1ebc16",
@@ -6426,7 +7082,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7f8723a7c886f562fd9f",
@@ -6448,7 +7104,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": "$25",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:45:29.630Z"
     },
     {
       "id": "d16d31c008a85a2d50d4",
@@ -6471,7 +7127,7 @@
       "category": "Other",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "68c88f1134bfc7110cf5",
@@ -6493,7 +7149,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "83a186f105c04b52d787",
@@ -6516,7 +7172,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-05-18",
       "endDate": "2027-05-20"
     },
@@ -6541,7 +7197,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-05-24",
       "endDate": "2027-05-25"
     },
@@ -6566,7 +7222,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "From $539",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a525ff3299fa712552f6",
@@ -6588,7 +7244,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": "$399",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "bee7c4c7f70337c79d8c",
@@ -6609,7 +7265,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-06-21",
       "endDate": "2027-06-24"
     },
@@ -6633,7 +7289,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "7f9ad38a5556a8747854",
@@ -6656,7 +7312,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-06-29",
       "endDate": "2027-07-01"
     },
@@ -6680,7 +7336,7 @@
       "category": "Workshop",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "fbc25d7b5ec67a807360",
@@ -6702,7 +7358,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "b492491a2d12dab4c886",
@@ -6725,7 +7381,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-08-02",
       "endDate": "2027-08-05"
     },
@@ -6748,7 +7404,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-08-12",
       "endDate": "2027-08-13"
     },
@@ -6772,7 +7428,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a49338b9e9e937391942",
@@ -6793,7 +7449,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-08-25"
     },
     {
@@ -6815,7 +7471,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-08-30",
       "endDate": "2027-09-02"
     },
@@ -6839,7 +7495,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "747d0ffcc01107f42114",
@@ -6884,7 +7540,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "2ce97e5027c2937d29b8",
@@ -6905,7 +7561,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-09-28"
     },
     {
@@ -6927,7 +7583,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-10-04",
       "endDate": "2027-10-07"
     },
@@ -6974,7 +7630,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "15cb32145276ff522f1c",
@@ -6995,7 +7651,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-10-19",
       "endDate": "2027-10-21"
     },
@@ -7018,7 +7674,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-10-25",
       "endDate": "2027-10-29"
     },
@@ -7043,7 +7699,7 @@
       "category": "Hackathon",
       "status": "scheduled",
       "price": "From $20",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "a08975bfc3c9cd6eff1a",
@@ -7065,7 +7721,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     },
     {
       "id": "b761a681728e185508fe",
@@ -7109,7 +7765,7 @@
       "category": "Conference",
       "status": "scheduled",
       "price": null,
-      "checkedAt": "2026-12-21T19:21:15.132Z",
+      "checkedAt": "2026-12-21T21:42:53.714Z",
       "startDate": "2027-12-08",
       "endDate": "2027-12-09"
     },
@@ -7133,7 +7789,7 @@
       "category": "Meetup",
       "status": "scheduled",
       "price": "Free",
-      "checkedAt": "2026-12-21T19:21:15.132Z"
+      "checkedAt": "2026-12-21T21:42:53.714Z"
     }
   ]
 }

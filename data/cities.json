@@ -149,6 +149,7 @@
     "slug": "denver",
     "name": "Denver",
     "state": "CO",
+    "metroLocalities": ["Boulder"],
     "rank": 19,
     "population": 740613,
     "timeZone": "America/Denver"
@@ -221,6 +222,7 @@
     "slug": "raleigh",
     "name": "Raleigh",
     "state": "NC",
+    "metroLocalities": ["Durham"],
     "timeZone": "America/New_York"
   },
   {
@@ -234,5 +236,29 @@
     "name": "Washington",
     "state": "DC",
     "timeZone": "America/New_York"
+  },
+  {
+    "slug": "cincinnati",
+    "name": "Cincinnati",
+    "state": "OH",
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "kansas-city",
+    "name": "Kansas City",
+    "state": "MO",
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "sacramento",
+    "name": "Sacramento",
+    "state": "CA",
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "st-louis",
+    "name": "St. Louis",
+    "state": "MO",
+    "timeZone": "America/Chicago"
   }
 ]
