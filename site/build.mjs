@@ -30,6 +30,16 @@ function readSiteUrl() {
   return url;
 }
 
+function readSubmissionUrl() {
+  if (!process.env.EVENT_SUBMISSION_URL?.trim()) return null;
+  const url = httpUrl(process.env.EVENT_SUBMISSION_URL.trim());
+  const loopback = url && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  if (!url || url.search || url.hash || (url.protocol !== 'https:' && !loopback)) {
+    throw new Error('EVENT_SUBMISSION_URL must be a public HTTPS endpoint or HTTP on loopback for development, without credentials, query, or fragment');
+  }
+  return url.href;
+}
+
 async function readSnapshot() {
   if (process.env.EVENT_API_URL) {
     const url = httpUrl(process.env.EVENT_API_URL);
@@ -136,6 +146,7 @@ function escapeXml(value) {
 const cities = JSON.parse(await readFile(new URL('data/cities.json', root), 'utf8'));
 const citiesBySlug = new Map(cities.map(city => [city.slug, city]));
 const siteUrl = readSiteUrl();
+const submissionUrl = readSubmissionUrl();
 const snapshot = await readSnapshot();
 validateSnapshot(snapshot, citiesBySlug);
 snapshot.events = publicEvents(snapshot.events);
@@ -164,6 +175,7 @@ async function writePage(route, { title, description, kind, events = [], city = 
     base: siteUrl?.pathname || '/', title, description, kind, canonical,
     robots: indexable ? null : 'noindex, follow', city, cities, event, events, now, week,
     calendar: event && listed(event),
+    submissionUrl: kind === 'submit' ? submissionUrl : null,
     updatedAt: snapshot.generatedAt,
     jsonLd: event && ongoing(event) ? eventMarkup(event, canonical) : null,
   }));
@@ -180,6 +192,12 @@ await writePage('cities/', {
   kind: 'cities', events: upcoming,
   title: 'Find AI Events by City | AI Event Scout',
   description: `Browse upcoming AI meetups, workshops, hackathons, and conferences in ${cities.length} U.S. cities.`,
+});
+
+await writePage('submit/', {
+  kind: 'submit', indexable: Boolean(submissionUrl),
+  title: 'Submit an AI Event | AI Event Scout',
+  description: 'Share a public AI meetup, workshop, hackathon, or conference for review by AI Event Scout.',
 });
 
 const week = currentWeek(now);

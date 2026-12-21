@@ -3,12 +3,15 @@ import { extractConfirmedEvent, extractEvents, isAiTopic, mergeEvents } from "./
 import { apiJson, eventUrl, makeCrawler } from "./http.mjs";
 import { feedCandidates } from "./feeds.mjs";
 import { localistCandidates } from "./localist.mjs";
+import { isDirectMeetingUrl } from "./public-events.mjs";
 
 const sourceLinkLimit = 8;
+const submissionLimit = 12;
 const day = 86_400_000;
 const coverageDays = 30;
 const minimumCoverage = 3;
 const activeStatuses = new Set(["scheduled", "rescheduled"]);
+const restrictedSubmission = /\b(?:invit(?:e|ation)[ -]only|by invitation|invitation required|private event|not open to the public|(?:members|employees|students|faculty|staff)[ -]only)\b/i;
 
 const webStrategies = [
   { name: "events", query: place => `${place} ("AI meetup" OR "AI workshop" OR "AI hackathon" OR "AI conference")` },
@@ -263,6 +266,53 @@ async function readSource(source, context) {
   return events;
 }
 
+function planSubmissions(records, cities, now, previousId) {
+  const formatters = new Map([...cities.map(city => [city.slug, city.timeZone]), ["online", "UTC"]]
+    .map(([city, timeZone]) => [city, new Intl.DateTimeFormat("sv-SE", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    })]));
+  const formatDay = (city, time) => formatters.get(city).format(time);
+  const approved = new Set();
+  const eligible = [];
+  for (const { id, city, startDate, url: input } of records) {
+    if (!Number.isSafeInteger(id) || id < 1 || !formatters.has(city) ||
+        typeof startDate !== "string" || !/^\d{4}-\d\d-\d\d$/.test(startDate)) continue;
+    const date = Date.parse(`${startDate}T00:00:00Z`);
+    if (!Number.isFinite(date) || new Date(date).toISOString().slice(0, 10) !== startDate) continue;
+    const url = eventUrl(input);
+    if (!url || isDirectMeetingUrl(url) || approved.has(id)) continue;
+    approved.add(id);
+    if (startDate < formatDay(city, now) || date > now + 366 * day) continue;
+    eligible.push({ id, city, startDate, url });
+  }
+  eligible.sort((first, second) => first.id - second.id);
+  const offset = Math.max(0, eligible.findIndex(record => record.id > previousId));
+  const batch = [...eligible.slice(offset), ...eligible.slice(0, offset)].slice(0, submissionLimit);
+  return { approved, batch, cursor: batch.at(-1)?.id ?? previousId, formatDay };
+}
+
+async function readSubmission(submission, context, formatDay) {
+  if (!context.publishableUrl(submission)) return [];
+  const page = await context.fetchPage(submission.url);
+  if (!context.publishableUrl(page) || isDirectMeetingUrl(page.url)) return [];
+  const destination = new URL(page.url);
+  const path = destination.pathname.replace(/\/$/, "");
+  const matches = new Map();
+  // The registration page itself must describe the event. A calendar's links,
+  // organizer defaults, and manually confirmed dates are insufficient here.
+  for (const event of extractEvents(page, { ...context, detail: true })) {
+    const city = event.city ?? "online";
+    const canonical = new URL(event.url);
+    if (canonical.origin !== destination.origin || canonical.pathname.replace(/\/$/, "") !== path ||
+        (canonical.search && canonical.search !== destination.search) || !context.publishableUrl(event) || city !== submission.city ||
+        !activeStatuses.has(event.status) || Date.parse(event.end ?? event.start) < context.now ||
+        (event.startDate ?? formatDay(city, Date.parse(event.start))) !== submission.startDate ||
+        restrictedSubmission.test(`${event.title} ${event.description ?? ""}`)) continue;
+    matches.set(event.id, event);
+  }
+  return matches.size === 1 ? [...matches.values()] : [];
+}
+
 async function discover(knownEvents, context, config, rotation, coverageCursor, strategyYield) {
   const groups = [];
   const checks = [];
@@ -323,20 +373,46 @@ export async function runCrawl(previous, config) {
   const interval = config.discoveryIntervalMinutes * 60_000;
   const due = (config.braveKey || config.xToken) &&
     (!previous.lastDiscoveryAt || now - Date.parse(previous.lastDiscoveryAt) >= interval);
+  const submissionPlan = planSubmissions(config.submittedEvents ?? [], config.cities, now, previous.submissionCursor ?? 0);
 
   const datedOccurrences = new Set(activeSources.filter(source => source.occurrenceLink).map(source => eventUrl(source.url)));
-  const nearTerm = previous.events.filter(event => publishableUrl(event) && !datedOccurrences.has(event.url) && Date.parse(event.end ?? event.start) >= now &&
+  const nearTerm = previous.events.filter(event => !event.reviewedSubmissionId && publishableUrl(event) &&
+    !datedOccurrences.has(event.url) && Date.parse(event.end ?? event.start) >= now &&
     Date.parse(event.start) <= now + 7 * 86_400_000)
     .sort((first, second) => first.checkedAt.localeCompare(second.checkedAt))
     .slice(0, config.maxRecheckPages);
   const calendars = await boundedMap(activeSources, config.concurrency, source =>
     withSource(source.name, () => readSource(source, context))
   );
+  const submissionPages = new Map();
+  const submissionContext = { ...context, fetchPage: url => {
+    if (!submissionPages.has(url)) submissionPages.set(url, context.fetchPage(url));
+    return submissionPages.get(url);
+  } };
+  const submitted = await boundedMap(submissionPlan.batch, config.concurrency, submission =>
+    withSource("reviewed submission", () => readSubmission(submission, submissionContext, submissionPlan.formatDay))
+  );
+  const verifiedSubmissions = new Map();
+  for (const [index, records] of submitted.entries()) {
+    if (records !== null) verifiedSubmissions.set(submissionPlan.batch[index].id, records[0] ?? null);
+  }
+  const submissionEvents = [...verifiedSubmissions].flatMap(([reviewedSubmissionId, event]) =>
+    event ? [{ ...event, reviewedSubmissionId }] : []);
   const missingConfirmations = new Set(activeSources.flatMap((source, index) =>
     source.confirmedEvent && calendars[index]?.length === 0 ? [source.url] : []));
-  const retained = previous.events.filter(event => publishableUrl(event) && !missingConfirmations.has(event.confirmationSource));
+  const approvalRetained = previous.events.filter(event => {
+    const { reviewedSubmissionId } = event;
+    if (!reviewedSubmissionId) return true;
+    if (verifiedSubmissions.has(reviewedSubmissionId)) {
+      const verified = verifiedSubmissions.get(reviewedSubmissionId);
+      return verified && mergeEvents([event], [verified], now, config.cities).length === 1;
+    }
+    if (!config.submittedEvents || submissionPlan.approved.has(reviewedSubmissionId)) return true;
+    return Date.parse(event.end ?? event.start) < now;
+  });
+  const retained = approvalRetained.filter(event => publishableUrl(event) && !missingConfirmations.has(event.confirmationSource));
   const calendarEvents = calendars.flatMap(result => result ?? []);
-  const knownEvents = due ? mergeEvents(retained, calendarEvents, now, config.cities) : null;
+  const knownEvents = due ? mergeEvents(retained, [...calendarEvents, ...submissionEvents], now, config.cities) : null;
   const strategyYield = loadStrategyYield(previous.braveStrategyYield, config.cities);
   const discovered = due
     ? await discover(knownEvents, context, config, previous.rotation ?? 0, previous.coverageCursor ?? 0, strategyYield)
@@ -349,15 +425,27 @@ export async function runCrawl(previous, config) {
   );
   const calendarCount = calendars.filter(result => result !== null).length;
   const recheckCount = rechecked.filter(result => result !== null).length;
-  const checked = calendarCount + recheckCount + (discovered?.answered ?? 0);
-  if (!checked) return { state: previous, checked };
+  const checked = calendarCount + recheckCount + verifiedSubmissions.size + (discovered?.answered ?? 0);
+  if (!checked) {
+    const changed = approvalRetained.length !== previous.events.length || submissionPlan.cursor !== (previous.submissionCursor ?? 0);
+    return {
+      state: changed ? { ...previous, events: approvalRetained, submissionCursor: submissionPlan.cursor } : previous,
+      checked,
+    };
+  }
 
   const recheckedEvents = rechecked.flatMap(result => result ?? []);
-  const events = mergeEvents(retained, [
+  const independentEvents = mergeEvents(retained, [
     ...calendarEvents,
     ...(discovered?.batches ?? []).flatMap(batch => batch.records ?? []),
     ...recheckedEvents,
   ], now, config.cities);
+  const independentIds = new Set(independentEvents.filter(event => !event.reviewedSubmissionId).map(event => event.id));
+  const events = mergeEvents(independentEvents, submissionEvents, now, config.cities).map(event => {
+    if (!event.reviewedSubmissionId || !independentIds.has(event.id)) return event;
+    const { reviewedSubmissionId, ...independentEvent } = event;
+    return independentEvent;
+  });
   const priorSources = new Map((previous.sourceChecks ?? []).map(check => [check.sourceId, check]));
   const sourceChecks = activeSources.map((source, index) => ({
     city: source.city, alsoCovers: source.alsoCovers, name: source.name, url: source.url, format: source.format ?? "html",
@@ -385,6 +473,7 @@ export async function runCrawl(previous, config) {
     lastDiscoveryAt: discovered?.answered ? new Date(now).toISOString() : previous.lastDiscoveryAt ?? null,
     rotation: (previous.rotation ?? 0) + (discovered?.answered ? 1 : 0),
     coverageCursor: discovered?.coverageCursor ?? previous.coverageCursor ?? 0,
+    ...(config.submittedEvents ? { submissionCursor: submissionPlan.cursor } : {}),
     sourceChecks,
     cityChecks,
     discoveryChecks: discovered?.checks ?? previous.discoveryChecks ?? [],

@@ -48,6 +48,7 @@ function header(base, kind) {
       <a href="${escapeHtml(base)}this-week/"${kind === "week" ? ' aria-current="page"' : ""}>This Week</a>
       <a href="${escapeHtml(base)}online/"${kind === "online" ? ' aria-current="page"' : ""}>Online</a>
       <a href="${escapeHtml(base)}cities/"${kind === "cities" ? ' aria-current="page"' : kind === "city" ? ' aria-current="location"' : ""}>Cities</a>
+      <a href="${escapeHtml(base)}submit/"${kind === "submit" ? ' aria-current="page"' : ""}>Submit</a>
     </nav>
   </div>
 </header>`;
@@ -58,7 +59,10 @@ function footer(base) {
   <div class="wrap footer-inner">
     ${brand(base)}
     <p>Times are local for in-person events and UTC for online events.</p>
-    <a class="text-link" href="${escapeHtml(base)}cities/">Browse cities <span aria-hidden="true">↗</span></a>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a class="text-link" href="${escapeHtml(base)}cities/">Browse cities <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="${escapeHtml(base)}submit/">Submit event <span aria-hidden="true">↗</span></a>
+    </nav>
   </div>
 </footer>`;
 }
@@ -349,9 +353,65 @@ function eventDetail({ event, cities, base, now, calendar }) {
   </article>`;
 }
 
-export function renderPage({ kind, base, title, description, canonical, robots, jsonLd, events = [], cities = [], city = null, event = null, updatedAt = null, now = new Date(), week = null, calendar = false }) {
+function submissionPage({ base, cities, submissionUrl }) {
+  const cityOptions = cities.map(({ slug, name, state }) =>
+    `<option value="${escapeHtml(slug)}">${escapeHtml(name)}, ${escapeHtml(state)}</option>`).join("");
+  return `<section class="wrap submit-page" aria-labelledby="submit-heading">
+    <div class="submit-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="${escapeHtml(base)}#events">All events</a><span aria-hidden="true">/</span><span aria-current="page">Submit an event</span>
+      </nav>
+      <header class="submit-intro">
+        <h1 id="submit-heading">Submit an event</h1>
+        ${submissionUrl ? "<p>We review each submission and verify the details on the organizer’s page before it appears on the board.</p>" : ""}
+      </header>
+      ${submissionUrl ? `<form class="submit-form" method="post" data-event-submission="${escapeHtml(submissionUrl)}" aria-labelledby="submit-heading">
+        <div class="submit-field">
+          <label for="submission-title">Event title</label>
+          <input id="submission-title" name="title" type="text" minlength="3" maxlength="160" required>
+        </div>
+        <div class="submit-field">
+          <label for="submission-url">Official event or registration URL</label>
+          <input id="submission-url" name="url" type="url" inputmode="url" placeholder="https://" maxlength="2048" required>
+        </div>
+        <div class="submit-fields-row">
+          <div class="submit-field select-field">
+            <label for="submission-city">City or online</label>
+            <span class="select-control"><select id="submission-city" name="city" required>
+              <option value="" disabled selected>Select a city or Online</option>
+              <option value="online">Online</option>${cityOptions}
+            </select></span>
+          </div>
+          <div class="submit-field">
+            <label for="submission-start">Event start date</label>
+            <input id="submission-start" name="startDate" type="date" aria-describedby="submission-date-help" required>
+            <small id="submission-date-help">Use the venue’s local date, or UTC for online events.</small>
+          </div>
+        </div>
+        <div hidden>
+          <label for="submission-website">Website</label>
+          <input id="submission-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="submit-feedback" data-submission-feedback role="region" aria-labelledby="submission-feedback-heading" aria-describedby="submission-feedback-text" tabindex="-1" hidden>
+          <h2 id="submission-feedback-heading"></h2>
+          <p id="submission-feedback-text"></p>
+        </div>
+        <button class="button" type="submit" disabled>Submit event</button>
+        <noscript><p>Enable JavaScript to submit an event.</p></noscript>
+      </form>` : `<div class="empty-state">
+        <span class="empty-icon" aria-hidden="true"><i></i></span>
+        <div>
+          <h2>Event submissions are currently unavailable</h2>
+          <a class="text-link" href="${escapeHtml(base)}#events">Browse events <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>`}
+    </div>
+  </section>`;
+}
+
+export function renderPage({ kind, base, title, description, canonical, robots, jsonLd, events = [], cities = [], city = null, event = null, updatedAt = null, now = new Date(), week = null, calendar = false, submissionUrl = null }) {
   const sortedCities = cities.toSorted((first, second) => first.name.localeCompare(second.name));
-  const props = { kind, base, events, cities: sortedCities, city, event, updatedAt, now, week, calendar };
+  const props = { kind, base, events, cities: sortedCities, city, event, updatedAt, now, week, calendar, submissionUrl };
   const shareCity = city ?? (kind === "home" ? cities.find(item => item.slug === "miami") : null);
   const shareImage = shareCity && canonical ? new URL(cityImageUrl(base, shareCity.slug), canonical).href : null;
   let content;
@@ -371,6 +431,9 @@ export function renderPage({ kind, base, title, description, canonical, robots, 
       break;
     case "event":
       content = eventDetail(props);
+      break;
+    case "submit":
+      content = submissionPage(props);
       break;
     default:
       content = `<section class="wrap missing-page"><h1>Page not found</h1><a class="button" href="${escapeHtml(base)}">Back to events <span aria-hidden="true">↗</span></a></section>`;

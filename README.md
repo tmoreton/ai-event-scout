@@ -41,6 +41,33 @@ The service checks calendars and events due for a recheck every three hours by d
 
 Wait for the first collection, then confirm that the hosted snapshot returns JSON with `generatedAt` and `events`.
 
+## Event submissions
+
+The **Submit event** page accepts the event name, city or online format, start date, and public registration link. The backend stores each submission in a private SQLite queue on the persistent volume. A submission appears on the board after a moderator approves it and the crawler verifies the date and location against the registration page.
+
+Set `SCOUT_SUBMISSION_ORIGINS` on the backend to the frontend's origin, such as `https://tmoreton.github.io`. Use comma-separated origins for more than one frontend. Set the GitHub Actions repository variable `EVENT_SUBMISSION_URL` to the complete public HTTPS endpoint, such as `https://your-backend.example/api/submissions`. Run **Publish event board** after setting the variable.
+
+For a local preview, run the backend and frontend in separate terminals.
+
+```sh
+SCOUT_SUBMISSION_ORIGINS=http://127.0.0.1:4173 SCOUT_RUN_ON_START=0 npm run backend
+```
+
+```sh
+EVENT_SUBMISSION_URL=http://127.0.0.1:8787/api/submissions npm run build
+npm run preview
+```
+
+Review submissions through the backend's terminal using its usual `SCOUT_DATA_DIR`. Use the ID shown by `list` to approve or reject a pending submission. To revoke an approval, reject that ID and refresh the board.
+
+```sh
+npm run submissions -- list
+npm run submissions -- approve 1
+npm run submissions -- reject 2
+```
+
+The next collection checks approved submissions. To refresh immediately, run `npm run ingest`. The Pages workflow reads the refreshed snapshot through `EVENT_API_URL`. A local build can read the same snapshot through `EVENT_SNAPSHOT_FILE`.
+
 ## Publish to GitHub Pages
 
 1. Push the project files to a GitHub repository with `main` as the default branch. Include the `.github` directory.

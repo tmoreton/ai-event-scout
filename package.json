@@ -8,6 +8,7 @@
     "build": "node site/build.mjs",
     "preview": "node site/preview.mjs",
     "backend": "node backend/server.mjs",
-    "ingest": "node backend/server.mjs --once"
+    "ingest": "node backend/server.mjs --once",
+    "submissions": "node backend/server.mjs --submissions"
   }
 }

@@ -7,6 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import { runCrawl, socialQuery } from "./discover.mjs";
 import { crawlFormats, eventUrl } from "./http.mjs";
 import { publicEvents } from "./public-events.mjs";
+import { makeSubmissionHandler, moderateSubmissions, readApprovedSubmissions, submissionOrigins } from "./submissions.mjs";
 
 function integer(name, fallback, min, max) {
   const value = Number(process.env[name] ?? fallback);
@@ -76,8 +77,9 @@ async function lockedRefresh(config) {
         .catch(() => console.warn("[scout] Could not save origin cooldowns"));
       return cooldownWrites;
     };
-    const run = await runCrawl(state, { ...config, crawlerOptions: { cooldowns, onCooldown } });
-    if (run.checked) await saveState(statePath, run.state);
+    const submittedEvents = readApprovedSubmissions(directory);
+    const run = await runCrawl(state, { ...config, submittedEvents, crawlerOptions: { cooldowns, onCooldown } });
+    if (run.state !== state) await saveState(statePath, run.state);
     console.info(run.checked
       ? `[scout] ${run.state.events.length} events · ${run.calendarCount} sources · ${run.recheckCount} rechecks · ${run.candidates} search candidates`
       : "[scout] No sources answered. Retaining the last successful snapshot.");
@@ -137,16 +139,30 @@ const config = {
   maxRecheckPages: integer("SCOUT_MAX_RECHECK_PAGES", 24, 1, 120),
 };
 
-if (process.argv.includes("--once")) {
+const args = process.argv.slice(2);
+if (args[0] === "--submissions") {
+  try {
+    console.log(JSON.stringify(moderateSubmissions(dirname(statePath), args.slice(1)), null, 2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+} else if (args.includes("--once")) {
   await lockedRefresh(config);
 } else {
+  const origins = submissionOrigins(process.env.SCOUT_SUBMISSION_ORIGINS);
+  const handleSubmission = makeSubmissionHandler({ directory: dirname(statePath), origins, cities, reply });
   const server = createServer(async (request, response) => {
+    const path = request.url.split("?")[0];
+    if (path === "/api/submissions") {
+      await handleSubmission(request, response);
+      return;
+    }
     if (request.method !== "GET") {
       response.setHeader("Allow", "GET");
       reply(response, 405, { error: "Method not allowed" });
       return;
     }
-    const path = request.url.split("?")[0];
     if (path === "/healthz") {
       reply(response, 200, { ok: true });
       return;

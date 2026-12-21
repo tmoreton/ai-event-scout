@@ -89,3 +89,89 @@ if (cityFilter) {
   cityFilter.hidden = false;
   updateCities();
 }
+
+const submission = document.querySelector("[data-event-submission]");
+
+if (submission) {
+  const title = submission.elements.namedItem("title");
+  const registration = submission.elements.namedItem("url");
+  const button = submission.querySelector('button[type="submit"]');
+  const feedback = submission.querySelector("[data-submission-feedback]");
+  const feedbackHeading = feedback.querySelector("h2");
+  const feedbackText = feedback.querySelector("p");
+
+  title.addEventListener("input", () => title.setCustomValidity(""));
+  registration.addEventListener("input", () => registration.setCustomValidity(""));
+
+  submission.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+
+    if (!title.value.trim()) {
+      title.setCustomValidity("Enter an event title.");
+      title.reportValidity();
+      return;
+    }
+
+    let url;
+    try {
+      url = new URL(registration.value.trim());
+    } catch {
+      // The field validation below also handles URLs the browser cannot parse.
+    }
+    if (url?.protocol !== "https:" || url.username || url.password) {
+      registration.setCustomValidity("Enter a public HTTPS event or registration URL.");
+      registration.reportValidity();
+      return;
+    }
+
+    const values = new FormData(submission);
+    const fields = {
+      title: title.value.trim(),
+      url: url.href,
+      city: values.get("city"),
+      startDate: values.get("startDate"),
+      website: values.get("website") ?? "",
+    };
+
+    feedback.hidden = true;
+    submission.setAttribute("aria-busy", "true");
+    button.disabled = true;
+    button.textContent = "Submitting…";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15_000);
+    let response;
+    let result;
+    try {
+      response = await fetch(submission.dataset.eventSubmission, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "omit",
+        redirect: "error",
+        signal: controller.signal,
+        body: JSON.stringify(fields),
+      });
+      result = await response.json();
+    } catch {
+      // Use the status if the server replied and a default message otherwise.
+    } finally {
+      clearTimeout(timeout);
+      submission.removeAttribute("aria-busy");
+      button.disabled = false;
+      button.textContent = "Submit event";
+    }
+
+    const accepted = response?.status === 202;
+    const message = accepted ? result?.message : result?.error;
+    if (accepted) submission.reset();
+    feedback.dataset.state = accepted ? "success" : "error";
+    feedbackHeading.textContent = accepted ? "Submission received" : "Couldn’t submit the event";
+    feedbackText.textContent = typeof message === "string" && message.trim()
+      ? message
+      : accepted ? "Your event is queued for review." : "Try again in a moment.";
+    feedback.hidden = false;
+    feedback.focus();
+  });
+
+  button.disabled = false;
+}
