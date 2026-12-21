@@ -1,11 +1,13 @@
 import { access, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { publicEvents } from '../backend/public-events.mjs';
 import { currentWeek, makeCalendar, occursInWeek } from './calendar.mjs';
 import { renderPage } from './view.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = join(import.meta.dirname, '..', 'dist');
 const now = new Date();
+const maxSnapshotBytes = 16 * 1024 * 1024;
 const supportedStatuses = new Set(['scheduled', 'rescheduled', 'postponed', 'cancelled']);
 const activeStatuses = new Set(['scheduled', 'rescheduled']);
 const schemaStatuses = {
@@ -31,10 +33,24 @@ function readSiteUrl() {
 async function readSnapshot() {
   if (process.env.EVENT_API_URL) {
     const url = httpUrl(process.env.EVENT_API_URL);
-    if (!url) throw new Error('EVENT_API_URL must be the backend snapshot endpoint');
-    const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+    if (!url || (url.protocol !== 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))) {
+      throw new Error('EVENT_API_URL must use HTTPS or point to a local preview');
+    }
+    const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20_000) });
     if (!response.ok) throw new Error(`Snapshot endpoint returned HTTP ${response.status}`);
-    const snapshot = await response.json();
+    const chunks = [];
+    let bytes = 0;
+    for await (const chunk of response.body) {
+      bytes += chunk.length;
+      if (bytes > maxSnapshotBytes) throw new Error('Snapshot response exceeds 16 MB');
+      chunks.push(chunk);
+    }
+    let snapshot;
+    try {
+      snapshot = JSON.parse(Buffer.concat(chunks));
+    } catch {
+      throw new Error('Snapshot endpoint returned invalid JSON');
+    }
     if (!snapshot?.generatedAt) throw new Error('Backend has yet to publish its first snapshot');
     return snapshot;
   }
@@ -122,6 +138,7 @@ const citiesBySlug = new Map(cities.map(city => [city.slug, city]));
 const siteUrl = readSiteUrl();
 const snapshot = await readSnapshot();
 validateSnapshot(snapshot, citiesBySlug);
+snapshot.events = publicEvents(snapshot.events);
 const ongoing = event => Date.parse(event.end || event.start) >= now.getTime();
 const listed = event => ongoing(event) && activeStatuses.has(event.status);
 const upcoming = snapshot.events.filter(listed);

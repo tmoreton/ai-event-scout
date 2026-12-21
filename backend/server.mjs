@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { runCrawl, socialQuery } from "./discover.mjs";
 import { crawlFormats, eventUrl } from "./http.mjs";
+import { publicEvents } from "./public-events.mjs";
 
 function integer(name, fallback, min, max) {
   const value = Number(process.env[name] ?? fallback);
@@ -158,7 +159,7 @@ if (process.argv.includes("--once")) {
       const { generatedAt, events } = await readState();
       reply(response, 200, {
         generatedAt,
-        events: events.map(({ aliases, direct, confirmationSource, ...event }) => event),
+        events: publicEvents(events),
       }, "public, max-age=60");
     } catch (error) {
       console.error(`[scout] Reading snapshot failed: ${error.message}`);

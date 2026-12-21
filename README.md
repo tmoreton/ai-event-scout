@@ -67,3 +67,9 @@ Add `format` to a source for an iCalendar feed (`ical`), an RSS or Atom feed (`r
 The source registry also supports selected organizer indexes that link to their event pages and specific conference editions whose dates and location are verified against visible organizer text. Those dated entries expire after their editions. `excludedEvents` records exact event pages already reviewed as closed, private, or duplicate listings. The [source audit](SOURCE-AUDIT.md) records the live crawl and remaining gaps for every city.
 
 Cities without a dedicated calendar use web discovery. An explicit list of nearby municipalities in `data/cities.json` lets a city board cover its metro area. Event pages and structured addresses show the organizer's actual venue municipality. City pages with no confirmed upcoming listings are still browsable and gain sitemap coverage once they have an upcoming event. Online and hybrid listings also appear at `/online/`. The service keeps past event detail records for 30 days.
+
+## Credits
+
+Event listings link to the organizer or registration page. Organizer pages supply the dates, venues, and short description excerpts. Use the registration page to obtain access for online events.
+
+AI Event Scout's pixel artwork and icon were made for the site. The display font adapts Bitcount and includes the SIL Open Font License and copyright notice. [Bitcount project](https://github.com/petrvanblokland/TYPETR-Bitcount) · [Font license](site/fonts/OFL-Bitcount.txt)

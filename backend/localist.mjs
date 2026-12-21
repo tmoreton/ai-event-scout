@@ -33,7 +33,12 @@ function isUpcoming(event, now) {
 export function localistCandidates({ body, url, now, limit }) {
   const pageUrl = eventUrl(url);
   if (!pageUrl || !Number.isInteger(limit) || limit < 1) return [];
-  const result = JSON.parse(body);
+  let result;
+  try {
+    result = JSON.parse(body);
+  } catch {
+    throw new Error("Malformed Localist event feed");
+  }
   if (!Array.isArray(result?.events)) throw new Error("Malformed Localist event feed");
 
   const origin = new URL(pageUrl).origin;

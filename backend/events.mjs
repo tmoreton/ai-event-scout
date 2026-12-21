@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { eventUrl } from "./http.mjs";
+import { isDirectMeetingUrl, stripDirectMeetingLinks } from "./public-events.mjs";
 
 const day = 86_400_000;
 const htmlEntities = { amp: "&", quot: '"', apos: "'", nbsp: " ", lt: "<", gt: ">" };
@@ -197,12 +198,12 @@ function normalize(raw, inheritedUrl, page, context) {
   if (Date.parse(start) < context.now - 30 * day && /\b(?:weekly|monthly|recurring)\b/i.test(title)) return null;
   if (context.source?.occurrenceLink && (page.url !== eventUrl(context.source.url) || Date.parse(end ?? start) - Date.parse(start) > 7 * day)) return null;
 
-  const description = plain(raw.description, 440);
+  const description = plain(stripDirectMeetingLinks(raw.description), 440);
   if ((!context.source || context.source.requireAiTopic) && !isAiTopic(`${title} ${description ?? ""}`)) return null;
 
   const url = context.source?.occurrenceLink ? page.url
     : eventUrl(raw.url ?? inheritedUrl ?? raw["@id"] ?? (context.detail ? page.url : null), page.url);
-  if (!url) return null;
+  if (!url || isDirectMeetingUrl(url)) return null;
   if (context.source && !context.detail && new URL(url).hostname !== new URL(page.url).hostname) return null;
   if (context.detail && new URL(url).hostname !== new URL(page.url).hostname) return null;
   const organizer = plain([raw.organizer].flat()[0]?.name ?? raw.organizer ?? context.source?.name);
