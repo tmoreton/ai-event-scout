@@ -1,0 +1,43 @@
+name: Publish event board
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name != 'schedule' || vars.EVENT_API_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Build static site
+        run: npm run build
+        env:
+          PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          EVENT_API_URL: ${{ vars.EVENT_API_URL }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deploy

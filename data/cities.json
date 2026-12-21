@@ -1,0 +1,234 @@
+[
+  {
+    "slug": "new-york",
+    "name": "New York",
+    "state": "NY",
+    "rank": 1,
+    "population": 8584629,
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "los-angeles",
+    "name": "Los Angeles",
+    "state": "CA",
+    "rank": 2,
+    "population": 3869089,
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "chicago",
+    "name": "Chicago",
+    "state": "IL",
+    "rank": 3,
+    "population": 2731585,
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "houston",
+    "name": "Houston",
+    "state": "TX",
+    "rank": 4,
+    "population": 2397315,
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "phoenix",
+    "name": "Phoenix",
+    "state": "AZ",
+    "rank": 5,
+    "population": 1665481,
+    "timeZone": "America/Phoenix"
+  },
+  {
+    "slug": "philadelphia",
+    "name": "Philadelphia",
+    "state": "PA",
+    "rank": 6,
+    "population": 1574281,
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "san-antonio",
+    "name": "San Antonio",
+    "state": "TX",
+    "rank": 7,
+    "population": 1548422,
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "san-diego",
+    "name": "San Diego",
+    "state": "CA",
+    "rank": 8,
+    "population": 1406106,
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "dallas",
+    "name": "Dallas",
+    "state": "TX",
+    "rank": 9,
+    "population": 1329491,
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "fort-worth",
+    "name": "Fort Worth",
+    "state": "TX",
+    "rank": 10,
+    "population": 1028117,
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "jacksonville",
+    "name": "Jacksonville",
+    "state": "FL",
+    "rank": 11,
+    "population": 1017689,
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "austin",
+    "name": "Austin",
+    "state": "TX",
+    "rank": 12,
+    "population": 1002632,
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "san-jose",
+    "name": "San Jose",
+    "state": "CA",
+    "rank": 13,
+    "population": 989814,
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "charlotte",
+    "name": "Charlotte",
+    "state": "NC",
+    "rank": 14,
+    "population": 964784,
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "columbus",
+    "name": "Columbus",
+    "state": "OH",
+    "rank": 15,
+    "population": 938396,
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "indianapolis",
+    "name": "Indianapolis",
+    "state": "IN",
+    "rank": 16,
+    "population": 901116,
+    "timeZone": "America/Indiana/Indianapolis"
+  },
+  {
+    "slug": "san-francisco",
+    "name": "San Francisco",
+    "state": "CA",
+    "rank": 17,
+    "population": 826079,
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "seattle",
+    "name": "Seattle",
+    "state": "WA",
+    "rank": 18,
+    "population": 784777,
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "denver",
+    "name": "Denver",
+    "state": "CO",
+    "rank": 19,
+    "population": 740613,
+    "timeZone": "America/Denver"
+  },
+  {
+    "slug": "nashville",
+    "name": "Nashville",
+    "state": "TN",
+    "rank": 20,
+    "population": 721074,
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "miami",
+    "name": "Miami",
+    "state": "FL",
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "atlanta",
+    "name": "Atlanta",
+    "state": "GA",
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "boston",
+    "name": "Boston",
+    "state": "MA",
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "detroit",
+    "name": "Detroit",
+    "state": "MI",
+    "timeZone": "America/Detroit"
+  },
+  {
+    "slug": "las-vegas",
+    "name": "Las Vegas",
+    "state": "NV",
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "minneapolis",
+    "name": "Minneapolis",
+    "state": "MN",
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "new-orleans",
+    "name": "New Orleans",
+    "state": "LA",
+    "timeZone": "America/Chicago"
+  },
+  {
+    "slug": "pittsburgh",
+    "name": "Pittsburgh",
+    "state": "PA",
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "portland",
+    "name": "Portland",
+    "state": "OR",
+    "timeZone": "America/Los_Angeles"
+  },
+  {
+    "slug": "raleigh",
+    "name": "Raleigh",
+    "state": "NC",
+    "timeZone": "America/New_York"
+  },
+  {
+    "slug": "salt-lake-city",
+    "name": "Salt Lake City",
+    "state": "UT",
+    "timeZone": "America/Denver"
+  },
+  {
+    "slug": "washington-dc",
+    "name": "Washington",
+    "state": "DC",
+    "timeZone": "America/New_York"
+  }
+]

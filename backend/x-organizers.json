@@ -1,0 +1,67 @@
+[
+  {
+    "handle": "aidotengineer",
+    "name": "AI Engineer",
+    "url": "https://ai.engineer/"
+  },
+  {
+    "handle": "aiemiami",
+    "name": "AI Engineer Miami",
+    "url": "https://www.ai.engineer/miami/2027"
+  },
+  {
+    "handle": "ReactMiamiConf",
+    "name": "React Miami",
+    "url": "https://www.reactmiami.com/"
+  },
+  {
+    "handle": "aitinkerers",
+    "name": "AI Tinkerers",
+    "url": "https://aitinkerers.org/"
+  },
+  {
+    "handle": "LangChain",
+    "name": "LangChain",
+    "url": "https://www.langchain.com/"
+  },
+  {
+    "handle": "voxel51",
+    "name": "Voxel51",
+    "url": "https://voxel51.com/"
+  },
+  {
+    "handle": "allthingsailive",
+    "name": "All Things AI",
+    "url": "https://events.allthingsai.org/events/all-things-ai-2027"
+  },
+  {
+    "handle": "ATLTechVillage",
+    "name": "Atlanta Tech Village",
+    "url": "https://atlantatechvillage.com/events"
+  },
+  {
+    "handle": "AtlantaTechWeek",
+    "name": "Atlanta Tech Week",
+    "url": "https://www.atl.tech/"
+  },
+  {
+    "handle": "scsp_ai",
+    "name": "SCSP AI+ Expo",
+    "url": "https://expo.scsp.ai/exhibit/"
+  },
+  {
+    "handle": "bioitworld",
+    "name": "Bio-IT World",
+    "url": "https://www.bio-itworldexpo.com/"
+  },
+  {
+    "handle": "PyData",
+    "name": "PyData",
+    "url": "https://pydata.org/"
+  },
+  {
+    "handle": "pycon",
+    "name": "PyCon US",
+    "url": "https://us.pycon.org/2027/"
+  }
+]
