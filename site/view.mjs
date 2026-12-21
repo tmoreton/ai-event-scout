@@ -47,7 +47,7 @@ function header(base, kind) {
       <a href="${escapeHtml(base)}#events"${kind === "home" ? ' aria-current="page"' : ""}>Events</a>
       <a href="${escapeHtml(base)}this-week/"${kind === "week" ? ' aria-current="page"' : ""}>This Week</a>
       <a href="${escapeHtml(base)}online/"${kind === "online" ? ' aria-current="page"' : ""}>Online</a>
-      <a href="${escapeHtml(base)}#cities"${kind === "city" ? ' aria-current="page"' : ""}>Cities</a>
+      <a href="${escapeHtml(base)}cities/"${kind === "cities" ? ' aria-current="page"' : kind === "city" ? ' aria-current="location"' : ""}>Cities</a>
     </nav>
   </div>
 </header>`;
@@ -58,7 +58,7 @@ function footer(base) {
   <div class="wrap footer-inner">
     ${brand(base)}
     <p>Times are local for in-person events and UTC for online events.</p>
-    <a class="text-link" href="${escapeHtml(base)}#cities">Browse cities <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="${escapeHtml(base)}cities/">Browse cities <span aria-hidden="true">↗</span></a>
   </div>
 </footer>`;
 }
@@ -72,7 +72,7 @@ function hero({ base, cities, events }) {
     <p>Meetups, workshops, hackathons, and conferences in your city and online.</p>
     <div class="hero-actions">
       <a class="button" data-event-search-link href="#events">${events.length ? "Search events" : "Browse events"} <span aria-hidden="true">↓</span></a>
-      <a class="text-link" href="#cities">Explore cities <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="${escapeHtml(base)}cities/">Explore cities <span aria-hidden="true">↗</span></a>
     </div>
     <dl class="hero-stats">
       <div><dt>Upcoming events</dt><dd>${events.length}</dd></div>
@@ -89,22 +89,29 @@ function hero({ base, cities, events }) {
 </section>`;
 }
 
-function cityDirectory(cities, currentCity, base) {
-  const links = cities.map(({ slug, name, state }) => `<li data-directory-city="${escapeHtml(`${name} ${state}`)}"><a class="city-link" href="${escapeHtml(base)}cities/${escapeHtml(slug)}/"${slug === currentCity?.slug ? ' aria-current="page"' : ""}>
+function cityDirectory({ cities, city, base, events = [], kind }) {
+  const standalone = kind === "cities";
+  const counts = new Map();
+  if (standalone) for (const event of events) counts.set(event.city, (counts.get(event.city) ?? 0) + 1);
+  const tag = standalone ? "section" : "aside";
+  const links = cities.map(({ slug, name, state }) => {
+    const count = counts.get(slug) ?? 0;
+    return `<li data-directory-city="${escapeHtml(`${name} ${state}`)}"><a class="city-link" href="${escapeHtml(base)}cities/${escapeHtml(slug)}/"${slug === city?.slug ? ' aria-current="page"' : ""}>
     <img class="city-thumb" src="${escapeHtml(cityImageUrl(base, slug))}" alt="" width="320" height="188" loading="lazy" decoding="async">
-    <span>${escapeHtml(name)}</span><small>${escapeHtml(state)}</small><i aria-hidden="true">↗</i>
-  </a></li>`).join("");
-  return `<aside id="cities" class="city-directory" aria-labelledby="cities-heading">
-  <h2 id="cities-heading"><span class="section-icon section-icon--cities" aria-hidden="true"></span>Browse by city</h2>
+    <span>${escapeHtml(name)}</span><small>${escapeHtml(state)}${standalone ? ` <b aria-hidden="true">·</b> ${count} ${count === 1 ? "event" : "events"}` : ""}</small><i aria-hidden="true">↗</i>
+  </a></li>`;
+  }).join("");
+  return `<${tag} id="cities" class="city-directory${standalone ? " city-directory--full" : ""}" aria-labelledby="cities-heading" tabindex="-1">
+  ${standalone ? '<h1 id="cities-heading">Browse by <em>city</em></h1>' : '<h2 id="cities-heading"><span class="section-icon section-icon--cities" aria-hidden="true"></span>Browse by city</h2>'}
   <form class="city-search" data-city-filter role="search" aria-label="Find a city" hidden>
     <label class="search-field"><span class="sr-only">Find a city</span>
       <span class="search-icon" aria-hidden="true"></span>
       <input type="search" name="city-search" placeholder="Find a city" autocomplete="off">
     </label>
   </form>
-  <ul class="city-list">${links}</ul>
+  <ul class="city-list" role="list">${links}</ul>
   <p class="city-no-matches" data-city-no-matches role="status" hidden>No cities match your search.</p>
-</aside>`;
+</${tag}>`;
 }
 
 function eventStatus(event, now) {
@@ -159,17 +166,19 @@ function eventCard(event, cities, base, now) {
       <strong>${formatDate(calendarDate, calendarZone, { day: "numeric" })}</strong>
     </time>
     <div class="event-card-content">
-      <p class="event-type">${escapeHtml(event.category)} <span aria-hidden="true">·</span> ${escapeHtml(formats[event.format])}</p>
+      <div class="event-kicker">
+        <p class="event-type">${event.category && event.category !== "Other" ? `${escapeHtml(event.category)} <span aria-hidden="true">·</span> ` : ""}${escapeHtml(formats[event.format])}</p>
+        ${event.status !== "scheduled" || event.price ? `<div class="event-badges">
+          ${event.status === "scheduled" ? "" : statusBadge(event, now)}
+          ${event.price ? `<span class="event-price">${escapeHtml(event.price)}</span>` : ""}
+        </div>` : ""}
+      </div>
       <h3><a href="${escapeHtml(href)}">${escapeHtml(event.title)}</a></h3>
       <p class="event-meta">${timing ? `${timing} <span aria-hidden="true">·</span> ` : ""}${escapeHtml(place)}</p>
       ${event.organizer ? `<p class="event-organizer">${escapeHtml(event.organizer)}</p>` : ""}
       ${calendarLink(event, base, true)}
     </div>
-    <div class="event-side">
-      ${event.status === "scheduled" ? "" : statusBadge(event, now)}
-      ${event.price ? `<span class="event-price">${escapeHtml(event.price)}</span>` : ""}
-      <span class="event-arrow" aria-hidden="true">↗</span>
-    </div>
+    <span class="event-arrow" aria-hidden="true">↗</span>
   </li>`;
 }
 
@@ -183,17 +192,22 @@ function filters(events, cities, currentCity) {
     `<option value="${escapeHtml(format)}">${escapeHtml(formats[format])}</option>`).join("");
   const showCities = !currentCity && eventCitySlugs.size > 1;
 
-  return `<form class="event-filters" data-event-filters role="search" aria-label="Browse events" hidden>
-    <label class="search-field"><span class="sr-only">Search events</span>
-      <span class="search-icon" aria-hidden="true"></span>
-      <input id="event-search" type="search" name="search" placeholder="Search events or organizers" autocomplete="off">
+  return `<form class="event-filters" data-event-filters role="search" aria-label="Filter events" hidden>
+    <label class="search-field"><span class="select-label">Search events</span>
+      <span class="search-control"><span class="search-icon" aria-hidden="true"></span>
+      <input id="event-search" type="search" name="search" placeholder="Event or organizer" autocomplete="off"></span>
     </label>
-    ${showCities ? `<label class="select-field"><span class="sr-only">City</span>
-      <select name="city"><option value="">All cities</option>${cityOptions}${eventCitySlugs.has(null) ? '<option value="online">Online</option>' : ""}</select></label>` : ""}
-    ${involvedFormats.size > 1 ? `<label class="select-field"><span class="sr-only">Format</span>
-      <select name="format"><option value="">All formats</option>${formatOptions}</select></label>` : ""}
-    <label class="select-field"><span class="sr-only">Price</span>
-      <select name="price"><option value="">All prices</option><option value="free">Free</option></select></label>
+    <div class="event-selectors">
+      ${showCities ? `<label class="select-field"><span class="select-label">City</span>
+        <span class="select-control"><select name="city"><option value="">All cities</option>${cityOptions}${eventCitySlugs.has(null) ? '<option value="online">Online</option>' : ""}</select></span>
+      </label>` : ""}
+      ${involvedFormats.size > 1 ? `<label class="select-field"><span class="select-label">Format</span>
+        <span class="select-control"><select name="format"><option value="">All formats</option>${formatOptions}</select></span>
+      </label>` : ""}
+      <label class="select-field"><span class="select-label">Price</span>
+        <span class="select-control"><select name="price"><option value="">All prices</option><option value="free">Free</option></select></span>
+      </label>
+    </div>
   </form>`;
 }
 
@@ -205,12 +219,12 @@ function emptyState(city, base, kind) {
   return `<div class="empty-state">
     <span class="empty-icon" aria-hidden="true"><i></i></span>
     <div><h3>No verified upcoming ${online ? "online " : ""}events${place}${weekly ? " this week" : " yet"}</h3>
-    <a class="text-link" href="${escapeHtml(focused ? `${base}#events` : "#cities")}">${focused ? "See all events" : "Browse cities"} <span aria-hidden="true">↗</span></a></div>
+    <a class="text-link" href="${escapeHtml(focused ? `${base}#events` : `${base}cities/`)}">${focused ? "See all events" : "Browse cities"} <span aria-hidden="true">↗</span></a></div>
   </div>`;
 }
 
 function eventBoard({ kind, events, cities, base, city, updatedAt, now }) {
-  return `<section class="event-board" id="events" aria-labelledby="events-heading">
+  return `<section class="event-board" id="events" aria-labelledby="events-heading" tabindex="-1">
   <div class="section-heading">
     <h2 id="events-heading"><span class="section-icon" aria-hidden="true"></span>Upcoming events</h2>
     <div class="section-meta">
@@ -219,10 +233,14 @@ function eventBoard({ kind, events, cities, base, city, updatedAt, now }) {
     </div>
   </div>
   ${events.length ? `${filters(events, cities, city)}
-    <p class="filter-count" data-filter-count aria-live="polite" hidden></p>
-    <ul class="event-list">${events.map((event) => eventCard(event, cities, base, now)).join("")}</ul>
+    <div class="filter-toolbar" data-filter-toolbar hidden>
+      <p class="filter-count" data-filter-count role="status" aria-atomic="true"></p>
+      <button type="button" class="text-link filter-reset" data-clear-filters data-toolbar-clear hidden>Clear filters</button>
+    </div>
+    <ul class="event-list" role="list" data-event-list>${events.map((event) => eventCard(event, cities, base, now)).join("")}</ul>
     <div class="empty-state" data-no-matches hidden>
-      <div><h3>No events match these filters</h3><button type="button" class="text-link" data-clear-filters>Clear filters</button></div>
+      <span class="empty-icon" aria-hidden="true"><i></i></span>
+      <div><h3>No events match your filters</h3><button type="button" class="text-link filter-reset" data-clear-filters>Clear filters</button></div>
     </div>` : emptyState(city, base, kind)}
 </section>`;
 }
@@ -230,12 +248,12 @@ function eventBoard({ kind, events, cities, base, city, updatedAt, now }) {
 function boardLayout(props) {
   return `<div class="wrap board-layout">
   ${eventBoard(props)}
-  ${cityDirectory(props.cities, props.city, props.base)}
+  ${cityDirectory(props)}
 </div>`;
 }
 
 function cityPage(props) {
-  const { city, base } = props;
+  const { city, base, events } = props;
   const place = city ? `${city.name}, ${city.state}` : "Online";
   const cityHeading = city?.state === "DC" ? place : city?.name;
   return `<section class="city-hero${city ? " city-hero--illustrated" : ""}" aria-labelledby="city-heading">
@@ -247,6 +265,7 @@ function cityPage(props) {
       <div class="city-intro">
         <h1 id="city-heading">${city ? `AI events in <em>${escapeHtml(cityHeading)}</em>` : "<em>Online</em> AI events"}</h1>
         <p>Upcoming meetups, workshops, hackathons, and conferences ${city ? `in and around ${escapeHtml(place)}` : "you can attend remotely"}.</p>
+        ${city && events.length ? '<a class="text-link city-events-link" href="#events">Browse events <span aria-hidden="true">↓</span></a>' : ""}
       </div>
     </div>
   </section>
@@ -312,22 +331,20 @@ function eventDetail({ event, cities, base, now, calendar }) {
       <h1>${escapeHtml(event.title)}</h1>
       ${event.organizer ? `<p>Organized by ${escapeHtml(event.organizer)}</p>` : ""}
     </div>
-    <div class="detail-grid">
-      <div>
+    <div class="detail-grid${source ? " detail-grid--registration" : ""}">
         <dl class="event-facts">
           <div><dt>${event.status === "postponed" ? "Original date" : "When"}</dt><dd>${eventWhen(event, zone)}</dd></div>
           <div><dt>Where</dt><dd>${eventWhere(event, city)}${event.format === "hybrid" ? '<span class="minor-detail">Online attendance available</span>' : ""}</dd></div>
           <div><dt>Price</dt><dd>${escapeHtml(event.price ?? "See organizer")}</dd></div>
           <div><dt>Last source check</dt><dd>${dateMarkup(event.checkedAt, "UTC", refreshOptions)}</dd></div>
         </dl>
-        ${description}
-      </div>
       ${source ? `<aside class="registration" aria-labelledby="registration-heading">
         <h2 id="registration-heading">Organizer's listing</h2>
         <p>${escapeHtml(sourceName)}</p>
         <a class="button" href="${escapeHtml(source)}" rel="noreferrer">${registrationOpen ? "Check registration" : "View official listing"} <span aria-hidden="true">↗</span></a>
         ${calendar ? calendarLink(event, base) : ""}
       </aside>` : ""}
+      ${description}
     </div>
   </article>`;
 }
@@ -345,6 +362,9 @@ export function renderPage({ kind, base, title, description, canonical, robots, 
     case "city":
     case "online":
       content = cityPage(props);
+      break;
+    case "cities":
+      content = `<div class="wrap directory-page">${cityDirectory(props)}</div>`;
       break;
     case "week":
       content = weekPage(props);
@@ -383,7 +403,7 @@ export function renderPage({ kind, base, title, description, canonical, robots, 
 </head>
 <body data-page="${escapeHtml(kind)}">
   ${header(base, kind)}
-  <main id="main">${content}</main>
+  <main id="main" tabindex="-1">${content}</main>
   ${footer(base)}
 </body>
 </html>

@@ -176,6 +176,12 @@ await writePage('', {
   description: `Find upcoming AI meetups, workshops, hackathons, and conferences across ${cities.length} U.S. cities. Check dates and follow official registration links.`,
 });
 
+await writePage('cities/', {
+  kind: 'cities', events: upcoming,
+  title: 'Find AI Events by City | AI Event Scout',
+  description: `Browse upcoming AI meetups, workshops, hackathons, and conferences in ${cities.length} U.S. cities.`,
+});
+
 const week = currentWeek(now);
 const thisWeek = upcoming.filter(event => occursInWeek(event, citiesBySlug.get(event.city)?.timeZone ?? 'UTC', week));
 await writePage('this-week/', {

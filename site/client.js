@@ -5,15 +5,18 @@ const filters = document.querySelector("[data-event-filters]");
 
 if (filters) {
   const cards = [...document.querySelectorAll("[data-event]")];
+  const toolbar = document.querySelector("[data-filter-toolbar]");
   const count = document.querySelector("[data-filter-count]");
+  const list = document.querySelector("[data-event-list]");
   const noMatches = document.querySelector("[data-no-matches]");
-  const clear = document.querySelector("[data-clear-filters]");
+  const toolbarClear = document.querySelector("[data-toolbar-clear]");
   const search = filters.elements.namedItem("search");
 
   const names = cards.map((card) => compareText(card.dataset.search));
 
   function update() {
-    const terms = searchTerms(search.value);
+    const query = search.value.trim();
+    const terms = searchTerms(query);
     const city = filters.elements.namedItem("city")?.value;
     const format = filters.elements.namedItem("format")?.value;
     const freeOnly = filters.elements.namedItem("price").value === "free";
@@ -28,25 +31,35 @@ if (filters) {
       if (matches) visible++;
     });
 
-    count.textContent = `${visible} ${visible === 1 ? "event" : "events"}`;
+    const label = `${visible} ${visible === 1 ? "event" : "events"}`;
+    if (count.textContent !== label) count.textContent = label;
+    toolbarClear.hidden = !visible || !(query || city || format || freeOnly);
+    list.hidden = visible === 0;
     noMatches.hidden = visible > 0;
   }
 
-  filters.addEventListener("input", update);
+  filters.addEventListener("input", (event) => {
+    if (!event.isComposing) update();
+  });
+  filters.addEventListener("compositionend", update);
   filters.addEventListener("submit", (event) => {
     event.preventDefault();
     update();
   });
-  clear.addEventListener("click", () => {
+  function clearFilters() {
     filters.reset();
     update();
     search.focus();
-  });
+  }
+  document.querySelectorAll("[data-clear-filters]").forEach((button) => button.addEventListener("click", clearFilters));
 
-  filters.hidden = false;
-  count.hidden = false;
-  document.querySelector("[data-event-search-link]")?.setAttribute("href", "#event-search");
   update();
+  filters.hidden = false;
+  toolbar.hidden = false;
+  document.querySelector("[data-event-search-link]")?.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    requestAnimationFrame(() => search.focus({ preventScroll: true }));
+  });
 }
 
 const cityFilter = document.querySelector("[data-city-filter]");
