@@ -239,6 +239,22 @@ em { color: var(--accent); font-style: normal; }
 .board-layout::before { left: 0; }
 .event-board, .city-directory { min-width: 0; }
 .event-board { container: event-board / inline-size; }
+.board-city-link {
+  display: none;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  margin-bottom: 19px;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.board-city-link:hover { border-color: var(--field-line); background: var(--raised); }
+.board-city-arrow { margin-inline-start: auto; color: var(--highlight); }
 .section-heading {
   display: flex;
   flex-wrap: wrap;
@@ -659,10 +675,12 @@ body[data-page="online"] .city-hero h1 em { color: var(--highlight); }
   background: var(--surface);
 }
 .submit-feedback[data-state="error"] { --feedback-color: var(--highlight); }
-.submit-feedback[data-state="success"] { --feedback-color: var(--accent); }
+.submit-feedback[data-state="success"], .submit-feedback[data-state="draft"] { --feedback-color: var(--accent); }
 .submit-feedback:focus-visible { outline: 2px solid var(--feedback-color); outline-offset: 3px; }
 .submit-feedback h2, .submit-page .empty-state h2 { font-size: 1.12rem; }
 .submit-feedback p { margin-top: 4px; color: var(--secondary); overflow-wrap: anywhere; }
+.submit-email { margin-top: 16px; color: var(--secondary); overflow-wrap: anywhere; }
+.submit-email a { color: var(--accent); text-underline-offset: 3px; }
 
 .site-footer { position: relative; border-top: 1px solid var(--line); background: var(--header); }
 .site-footer::before { left: max(var(--page-gutter), calc((100% - 1216px) / 2)); opacity: .73; }
@@ -678,6 +696,7 @@ body[data-page="online"] .city-hero h1 em { color: var(--highlight); }
 }
 @media (max-width: 940px) {
   .board-layout { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 29px 44px; }
+  .board-city-link { display: flex; }
   .city-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {

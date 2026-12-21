@@ -93,12 +93,21 @@ if (cityFilter) {
 const submission = document.querySelector("[data-event-submission]");
 
 if (submission) {
+  const draftAddress = submission.dataset.submissionMailto;
   const title = submission.elements.namedItem("title");
   const registration = submission.elements.namedItem("url");
   const button = submission.querySelector('button[type="submit"]');
   const feedback = submission.querySelector("[data-submission-feedback]");
   const feedbackHeading = feedback.querySelector("h2");
   const feedbackText = feedback.querySelector("p");
+
+  function showFeedback(state, heading, text) {
+    feedback.dataset.state = state;
+    feedbackHeading.textContent = heading;
+    feedbackText.textContent = text;
+    feedback.hidden = false;
+    feedback.focus();
+  }
 
   title.addEventListener("input", () => title.setCustomValidity(""));
   registration.addEventListener("input", () => registration.setCustomValidity(""));
@@ -134,6 +143,20 @@ if (submission) {
       website: values.get("website") ?? "",
     };
 
+    if (draftAddress) {
+      const city = submission.elements.namedItem("city").selectedOptions[0].textContent.trim();
+      const subject = encodeURIComponent("AI Event Scout event submission");
+      const body = encodeURIComponent([
+        `Event title: ${fields.title}`,
+        `Start date: ${fields.startDate}`,
+        `Location: ${city}`,
+        `Official URL: ${fields.url}`,
+      ].join("\r\n"));
+      showFeedback("draft", "Finish in your email app", "Send the draft to submit your event for review.");
+      window.location.href = `${draftAddress}?subject=${subject}&body=${body}`;
+      return;
+    }
+
     feedback.hidden = true;
     submission.setAttribute("aria-busy", "true");
     button.disabled = true;
@@ -164,13 +187,14 @@ if (submission) {
     const accepted = response?.status === 202;
     const message = accepted ? result?.message : result?.error;
     if (accepted) submission.reset();
-    feedback.dataset.state = accepted ? "success" : "error";
-    feedbackHeading.textContent = accepted ? "Submission received" : "Couldn’t submit the event";
-    feedbackText.textContent = typeof message === "string" && message.trim()
+    const text = typeof message === "string" && message.trim()
       ? message
       : accepted ? "Your event is queued for review." : "Try again in a moment.";
-    feedback.hidden = false;
-    feedback.focus();
+    showFeedback(
+      accepted ? "success" : "error",
+      accepted ? "Submission received" : "Couldn’t submit the event",
+      text,
+    );
   });
 
   button.disabled = false;

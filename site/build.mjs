@@ -40,6 +40,18 @@ function readSubmissionUrl() {
   return url.href;
 }
 
+function readSubmissionEmail() {
+  const value = process.env.EVENT_SUBMISSION_EMAIL;
+  const address = value?.trim();
+  if (!address) return null;
+  const mailbox = /^([a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*)@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+  const local = mailbox.exec(address)?.[1];
+  if (/[\r\n]/.test(value) || address.length > 254 || !local || local.length > 64) {
+    throw new Error('EVENT_SUBMISSION_EMAIL must be a single public email address');
+  }
+  return address;
+}
+
 async function readSnapshot() {
   if (process.env.EVENT_API_URL) {
     const url = httpUrl(process.env.EVENT_API_URL);
@@ -147,6 +159,7 @@ const cities = JSON.parse(await readFile(new URL('data/cities.json', root), 'utf
 const citiesBySlug = new Map(cities.map(city => [city.slug, city]));
 const siteUrl = readSiteUrl();
 const submissionUrl = readSubmissionUrl();
+const submissionEmail = submissionUrl ? null : readSubmissionEmail();
 const snapshot = await readSnapshot();
 validateSnapshot(snapshot, citiesBySlug);
 snapshot.events = publicEvents(snapshot.events);
@@ -176,6 +189,7 @@ async function writePage(route, { title, description, kind, events = [], city = 
     robots: indexable ? null : 'noindex, follow', city, cities, event, events, now, week,
     calendar: event && listed(event),
     submissionUrl: kind === 'submit' ? submissionUrl : null,
+    submissionEmail: kind === 'submit' ? submissionEmail : null,
     updatedAt: snapshot.generatedAt,
     jsonLd: event && ongoing(event) ? eventMarkup(event, canonical) : null,
   }));
@@ -195,7 +209,7 @@ await writePage('cities/', {
 });
 
 await writePage('submit/', {
-  kind: 'submit', indexable: Boolean(submissionUrl),
+  kind: 'submit', indexable: Boolean(submissionUrl || submissionEmail),
   title: 'Submit an AI Event | AI Event Scout',
   description: 'Share a public AI meetup, workshop, hackathon, or conference for review by AI Event Scout.',
 });

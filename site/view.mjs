@@ -229,6 +229,10 @@ function emptyState(city, base, kind) {
 
 function eventBoard({ kind, events, cities, base, city, updatedAt, now }) {
   return `<section class="event-board" id="events" aria-labelledby="events-heading" tabindex="-1">
+  <a class="board-city-link" href="${escapeHtml(base)}cities/">
+    <span class="section-icon section-icon--cities" aria-hidden="true"></span>
+    <span>Browse by city</span><span class="board-city-arrow" aria-hidden="true">→</span>
+  </a>
   <div class="section-heading">
     <h2 id="events-heading"><span class="section-icon" aria-hidden="true"></span>Upcoming events</h2>
     <div class="section-meta">
@@ -353,7 +357,10 @@ function eventDetail({ event, cities, base, now, calendar }) {
   </article>`;
 }
 
-function submissionPage({ base, cities, submissionUrl }) {
+function submissionPage({ base, cities, submissionUrl, submissionEmail }) {
+  const [local, domain] = submissionEmail?.split("@") ?? [];
+  const mailto = submissionEmail ? `mailto:${encodeURIComponent(local)}@${domain}` : null;
+  const enabled = submissionUrl || mailto;
   const cityOptions = cities.map(({ slug, name, state }) =>
     `<option value="${escapeHtml(slug)}">${escapeHtml(name)}, ${escapeHtml(state)}</option>`).join("");
   return `<section class="wrap submit-page" aria-labelledby="submit-heading">
@@ -363,9 +370,9 @@ function submissionPage({ base, cities, submissionUrl }) {
       </nav>
       <header class="submit-intro">
         <h1 id="submit-heading">Submit an event</h1>
-        ${submissionUrl ? "<p>We review each submission and verify the details on the organizer’s page before it appears on the board.</p>" : ""}
+        ${enabled ? `<p>${mailto ? "Open a draft with your event details, then send it from your email app for review." : "We review each submission and verify the details on the organizer’s page before it appears on the board."}</p>` : ""}
       </header>
-      ${submissionUrl ? `<form class="submit-form" method="post" data-event-submission="${escapeHtml(submissionUrl)}" aria-labelledby="submit-heading">
+      ${enabled ? `<form class="submit-form" method="post" data-event-submission="${escapeHtml(submissionUrl)}"${mailto ? ` data-submission-mailto="${escapeHtml(mailto)}"` : ""} aria-labelledby="submit-heading">
         <div class="submit-field">
           <label for="submission-title">Event title</label>
           <input id="submission-title" name="title" type="text" minlength="3" maxlength="160" required>
@@ -388,17 +395,18 @@ function submissionPage({ base, cities, submissionUrl }) {
             <small id="submission-date-help">Use the venue’s local date, or UTC for online events.</small>
           </div>
         </div>
-        <div hidden>
+        ${submissionUrl ? `<div hidden>
           <label for="submission-website">Website</label>
           <input id="submission-website" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
+        </div>` : ""}
         <div class="submit-feedback" data-submission-feedback role="region" aria-labelledby="submission-feedback-heading" aria-describedby="submission-feedback-text" tabindex="-1" hidden>
           <h2 id="submission-feedback-heading"></h2>
           <p id="submission-feedback-text"></p>
         </div>
-        <button class="button" type="submit" disabled>Submit event</button>
-        <noscript><p>Enable JavaScript to submit an event.</p></noscript>
-      </form>` : `<div class="empty-state">
+        <button class="button" type="submit" disabled>${mailto ? "Open email draft" : "Submit event"}</button>
+        ${submissionUrl ? "<noscript><p>Enable JavaScript to submit an event.</p></noscript>" : ""}
+      </form>
+      ${mailto ? `<p class="submit-email">You can also email the event details to <a href="${escapeHtml(mailto)}">${escapeHtml(submissionEmail)}</a>.</p>` : ""}` : `<div class="empty-state">
         <span class="empty-icon" aria-hidden="true"><i></i></span>
         <div>
           <h2>Event submissions are currently unavailable</h2>
@@ -409,9 +417,9 @@ function submissionPage({ base, cities, submissionUrl }) {
   </section>`;
 }
 
-export function renderPage({ kind, base, title, description, canonical, robots, jsonLd, events = [], cities = [], city = null, event = null, updatedAt = null, now = new Date(), week = null, calendar = false, submissionUrl = null }) {
+export function renderPage({ kind, base, title, description, canonical, robots, jsonLd, events = [], cities = [], city = null, event = null, updatedAt = null, now = new Date(), week = null, calendar = false, submissionUrl = null, submissionEmail = null }) {
   const sortedCities = cities.toSorted((first, second) => first.name.localeCompare(second.name));
-  const props = { kind, base, events, cities: sortedCities, city, event, updatedAt, now, week, calendar, submissionUrl };
+  const props = { kind, base, events, cities: sortedCities, city, event, updatedAt, now, week, calendar, submissionUrl, submissionEmail };
   const shareCity = city ?? (kind === "home" ? cities.find(item => item.slug === "miami") : null);
   const shareImage = shareCity && canonical ? new URL(cityImageUrl(base, shareCity.slug), canonical).href : null;
   let content;

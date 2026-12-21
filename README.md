@@ -43,7 +43,15 @@ Wait for the first collection, then confirm that the hosted snapshot returns JSO
 
 ## Event submissions
 
-The **Submit event** page accepts the event name, city or online format, start date, and public registration link. The backend stores each submission in a private SQLite queue on the persistent volume. A submission appears on the board after a moderator approves it and the crawler verifies the date and location against the registration page.
+The **Submit event** page asks for the event name, city or online format, start date, and public registration link.
+
+### Email submissions
+
+Set `EVENT_SUBMISSION_EMAIL` to the public email address that should receive submissions. For GitHub Pages, add it as an Actions repository variable and run **Publish event board**. Leave `EVENT_SUBMISSION_URL` empty for email mode. The form opens a prefilled draft, and the visitor sends it from their email app. Review the registration link before adding an emailed event to the source registry in `backend/sources.json`.
+
+### Private review queue
+
+The backend stores submissions in a private SQLite queue on the persistent volume. A submitted event appears on the board after a moderator approves it and the crawler verifies the date and location against the registration page.
 
 Set `SCOUT_SUBMISSION_ORIGINS` on the backend to the frontend's origin, such as `https://tmoreton.github.io`. Use comma-separated origins for more than one frontend. Set the GitHub Actions repository variable `EVENT_SUBMISSION_URL` to the complete public HTTPS endpoint, such as `https://your-backend.example/api/submissions`. Run **Publish event board** after setting the variable.
 
